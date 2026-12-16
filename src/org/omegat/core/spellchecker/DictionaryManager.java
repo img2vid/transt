@@ -27,19 +27,12 @@
 package org.omegat.core.spellchecker;
 
 import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import java.util.regex.Matcher;
 
 import org.apache.commons.io.FilenameUtils;
 import org.omegat.util.OConsts;
-import org.omegat.util.PatternConsts;
-import org.omegat.util.Preferences;
-import org.omegat.util.HttpConnectionUtils;
 
 /**
  * Dictionary manager. Spell checking dictionaries' utility functions.
@@ -166,80 +159,4 @@ public class DictionaryManager {
 
         return dicFile.delete();
     }
-
-    /**
-     * return a list of names of installable dictionaries (e.g. en_US - english
-     * (USA))
-     */
-    public List<String> getInstallableDictionaryNameList() throws IOException {
-        return getDictionaryNameList(getInstallableDictionaryCodeList());
-    }
-
-    /**
-     * returns a list of codes (xx_YY) of installable dictionaries
-     */
-    public List<String> getInstallableDictionaryCodeList() throws IOException {
-        List<String> localDicList = getLocalDictionaryCodeList();
-
-        List<String> remoteDicList = getRemoteDictionaryCodeList();
-
-        List<String> result = new ArrayList<String>();
-
-        // compare the two lists
-        for (String dicCode : remoteDicList) {
-            if (!localDicList.contains(dicCode)) {
-                result.add(dicCode);
-            }
-        }
-
-        return result;
-    }
-
-    /**
-     * downloads the list of available dictionaries from the net
-     */
-    private List<String> getRemoteDictionaryCodeList() throws IOException {
-        List<String> result = new ArrayList<String>();
-
-        // download the file
-        URL url = new URL(Preferences.getPreference(Preferences.SPELLCHECKER_DICTIONARY_URL));
-        String htmlfile = HttpConnectionUtils.getURL(url);
-
-        // build a list of available language codes
-        Matcher matcher = PatternConsts.DICTIONARY_ZIP.matcher(htmlfile);
-
-        while (matcher.find()) {
-            // strip the quotes from the ends
-            String match = matcher.group();
-            int dotPosition = match.indexOf(".");
-            // delete the '.zip"'
-            result.add(match.substring(1, dotPosition));
-        }
-
-        return result;
-    }
-
-    /**
-     * installs a remote dictionary by downloading the corresponding zip file
-     * from the net and by installing the aff and dic file to the dictionary
-     * directory.
-     *
-     * @param langCode
-     *            : the language code (xx_YY)
-     */
-    public void installRemoteDictionary(String langCode) throws IOException {
-        String from = Preferences.getPreference(Preferences.SPELLCHECKER_DICTIONARY_URL) + "/" + langCode + ".zip";
-
-        // Dirty hack for the French dictionary. Since it is named
-        // fr_FR_1-3-2.zip, we remove the "_1-3-2" portion
-        // [ 2138846 ] French dictionary cannot be downloaded and installed
-        int pos = langCode.indexOf("_1-3-2", 0);
-        if (pos != -1) {
-            langCode = langCode.substring(0, pos);
-        }
-        List<String> expectedFiles = Arrays.asList(langCode + OConsts.SC_AFFIX_EXTENSION,
-                langCode + OConsts.SC_DICTIONARY_EXTENSION);
-        HttpConnectionUtils.downloadZipFileAndExtract(new URL(from), dir, expectedFiles);
-    }
-
 }

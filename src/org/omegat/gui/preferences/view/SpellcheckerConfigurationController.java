@@ -30,10 +30,7 @@
 package org.omegat.gui.preferences.view;
 
 import java.io.File;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JComponent;
@@ -47,7 +44,6 @@ import org.omegat.core.Core;
 import org.omegat.core.spellchecker.DictionaryManager;
 import org.omegat.core.spellchecker.ISpellChecker;
 import org.omegat.core.spellchecker.SpellChecker;
-import org.omegat.gui.dialogs.DictionaryInstallerDialog;
 import org.omegat.gui.preferences.BasePreferencesController;
 import org.omegat.util.Language;
 import org.omegat.util.OStrings;
@@ -62,11 +58,6 @@ import org.omegat.util.gui.StaticUIUtils;
  * @author Aaron Madlon-Kay
  */
 public class SpellcheckerConfigurationController extends BasePreferencesController {
-
-    public static final List<String> OLD_DICT_URLS = Collections.unmodifiableList(
-            Arrays.asList("http://ftp.services.openoffice.org/pub/OpenOffice.org/contrib/dictionaries/",
-                    "http://download.services.openoffice.org/files/contrib/dictionaries/"));
-    public static final String DICT_URL = "https://sourceforge.net/projects/openofficeorg.mirror/files/contrib/dictionaries/";
 
     private SpellcheckerConfigurationPanel panel;
 
@@ -94,34 +85,17 @@ public class SpellcheckerConfigurationController extends BasePreferencesControll
         panel.directoryTextField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
-                directoryChanged();
+                updateLanguageList();
             }
 
             @Override
             public void removeUpdate(DocumentEvent e) {
-                directoryChanged();
+                updateLanguageList();
             }
 
             @Override
             public void changedUpdate(DocumentEvent e) {
-                directoryChanged();
-            }
-        });
-
-        panel.dictionaryUrlTextField.getDocument().addDocumentListener(new DocumentListener() {
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                dictUrlChanged();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                dictUrlChanged();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                dictUrlChanged();
+                updateLanguageList();
             }
         });
 
@@ -132,45 +106,7 @@ public class SpellcheckerConfigurationController extends BasePreferencesControll
         panel.languageList.addListSelectionListener(e -> listSelectionChanged());
         panel.languageList.setModel(new DefaultListModel<>());
 
-        panel.installButton.addActionListener(e -> doInstall());
-
         panel.uninstallButton.addActionListener(e -> doUninstall());
-    }
-
-    private void doInstall() {
-        File dicDir = getDictDir();
-        if (dicDir == null) {
-            JOptionPane.showMessageDialog(panel, OStrings.getString("GUI_SPELLCHECKER_INSTALL_UNABLE"),
-                    OStrings.getString("GUI_SPELLCHECKER_INSTALL_UNABLE_TITLE"), JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        if (!dicDir.exists()) {
-            int doCreateDir = JOptionPane.showConfirmDialog(panel,
-                    OStrings.getString("GUI_SPELLCHECKER_DIR_NOT_PRESENT"),
-                    OStrings.getString("GUI_SPELLCHECKER_DIR_NOT_PRESENT_TITLE"), JOptionPane.OK_CANCEL_OPTION);
-            if (doCreateDir != JOptionPane.OK_OPTION) {
-                return;
-            }
-            if (!dicDir.mkdirs()) {
-                JOptionPane.showMessageDialog(panel, OStrings.getString("GUI_SPELLCHECKER_COULD_NOT_CREATE_DIR"),
-                        OStrings.getString("ERROR_TITLE"), JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-        }
-
-        // TODO: We shouldn't be persisting anything here.
-        Preferences.setPreference(Preferences.SPELLCHECKER_DICTIONARY_URL, panel.dictionaryUrlTextField.getText());
-
-        try {
-            DictionaryInstallerDialog installerDialog = new DictionaryInstallerDialog(
-                    SwingUtilities.getWindowAncestor(panel), dicMan);
-            installerDialog.setVisible(true);
-            updateLanguageList();
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(panel, ex.getLocalizedMessage(), OStrings.getString("ERROR_TITLE"),
-                    JOptionPane.ERROR_MESSAGE);
-        }
     }
 
     private void doUninstall() {
@@ -229,23 +165,12 @@ public class SpellcheckerConfigurationController extends BasePreferencesControll
         return dir;
     }
 
-    private void directoryChanged() {
-        dictUrlChanged();
-        updateLanguageList();
-    }
-
     /**
      * Updates the state of the detail panel based on the check box state
      */
     private void updateDetailPanel() {
         StaticUIUtils.setHierarchyEnabled(panel.detailPanel, panel.autoSpellcheckCheckBox.isSelected());
-        directoryChanged();
-    }
-
-    private void dictUrlChanged() {
-        File dictDir = getDictDir();
-        panel.installButton.setEnabled(panel.autoSpellcheckCheckBox.isSelected() && dictDir != null
-                && dictDir.canWrite() && !panel.dictionaryUrlTextField.getText().isEmpty());
+        updateLanguageList();
     }
 
     /**
@@ -279,22 +204,13 @@ public class SpellcheckerConfigurationController extends BasePreferencesControll
         panel.autoSpellcheckCheckBox.setSelected(Preferences.isPreferenceDefault(Preferences.ALLOW_AUTO_SPELLCHECKING, true));
         // initialize things from the preferences
         updateDetailPanel();
-        String dictionaryUrl = Preferences.getPreference(Preferences.SPELLCHECKER_DICTIONARY_URL);
-        if (dictionaryUrl.isEmpty() || // string below was default prior to
-                                       // 2.5.0 update 5, but is not working.
-                                       // Override with new default.
-                OLD_DICT_URLS.contains(dictionaryUrl.toLowerCase(Locale.ENGLISH))) {
-            dictionaryUrl = DICT_URL;
-        }
-        panel.dictionaryUrlTextField.setText(dictionaryUrl);
-        directoryChanged();
         listSelectionChanged();
 
         String dictDirPath = Preferences.getPreferenceDefault(Preferences.SPELLCHECKER_DICTIONARY_DIRECTORY,
                 SpellChecker.DEFAULT_DICTIONARY_DIR.getPath());
         panel.directoryTextField.setText(dictDirPath);
 
-        // Create dict dir if it doesn't exist, so user can install immediately
+        // Keep the local dictionary directory available for adding files.
         File dictDir = new File(dictDirPath);
         if (!dictDir.exists()) {
             dictDir.mkdirs();
@@ -304,12 +220,11 @@ public class SpellcheckerConfigurationController extends BasePreferencesControll
     @Override
     public void restoreDefaults() {
         panel.autoSpellcheckCheckBox.setSelected(true);
-        panel.dictionaryUrlTextField.setText(DICT_URL);
-        directoryChanged();
+        updateDetailPanel();
         listSelectionChanged();
         File dictDir = SpellChecker.DEFAULT_DICTIONARY_DIR;
         panel.directoryTextField.setText(dictDir.getPath());
-        // Create dict dir if it doesn't exist, so user can install immediately
+        // Keep the local dictionary directory available for adding files.
         if (!dictDir.exists()) {
             dictDir.mkdirs();
         }
@@ -320,7 +235,6 @@ public class SpellcheckerConfigurationController extends BasePreferencesControll
         boolean isNeedToSpell = panel.autoSpellcheckCheckBox.isSelected();
         Preferences.setPreference(Preferences.ALLOW_AUTO_SPELLCHECKING, isNeedToSpell);
         Preferences.setPreference(Preferences.SPELLCHECKER_DICTIONARY_DIRECTORY, panel.directoryTextField.getText());
-        Preferences.setPreference(Preferences.SPELLCHECKER_DICTIONARY_URL, panel.dictionaryUrlTextField.getText());
         if (isNeedToSpell && Core.getProject().isProjectLoaded()) {
             ISpellChecker sc = Core.getSpellChecker();
             sc.destroy();

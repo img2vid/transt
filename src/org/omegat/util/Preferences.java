@@ -291,11 +291,6 @@ public final class Preferences {
      */
     public static final String SPELLCHECKER_DICTIONARY_DIRECTORY = "spellcheker_dir";
 
-    /**
-     * URL of the dictionary repository
-     */
-    public static final String SPELLCHECKER_DICTIONARY_URL = "dictionary_url";
-
     /** LanguageTool implementation to use */
     public static final String LANGUAGETOOL_BRIDGE_TYPE = "lt_bridgeType";
     /** URL of remote LanguageTool server */

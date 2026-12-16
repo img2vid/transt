@@ -1,6 +1,6 @@
 # Trans-T
 
-Read documents, look up words, build a vocabulary list and export study sheets. Use Studio for translation projects and PDF for extracting text from PDFs.
+Select any characters in a document, add your own meanings and export study sheets. The reading room works offline with saved vocabulary and local glossaries. It makes no online dictionary or pronunciation requests. Use Studio for translation projects and PDF to extract text from PDFs.
 
 ## Download for Windows 10 or 11 (64-bit)
 
@@ -16,34 +16,48 @@ Studio and PDF use their own bundled Java 21 runtime. Setup installs for your Wi
 
 For the reader alone, [download Trans-T.exe](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe). Double-click it to open the reader without installing the desktop tools. It stores the reader files under `%LOCALAPPDATA%\Trans-T\Reader`.
 
-The Windows executables are unsigned. [Releases](https://github.com/img2vid/transt/releases/latest) includes SHA-256 checksums. Use **Help & backup** before switching browsers or editions. Keep a copy of imported dictionaries separately.
+The Windows executables are unsigned. [Releases](https://github.com/img2vid/transt/releases/latest) includes SHA-256 checksums. Use **Help & backup** before switching browsers or editions. Keep a copy of imported glossaries separately.
 
 ## Run the reader from source
 
 Open **Trans-T.html** in a current Chrome or Edge browser. No installation, account or Java is needed for the reader. Extract the ZIP first. Keep the reader in a stable location. Local file storage can depend on the browser, profile and file path.
 
-## Read your first document
+## Save a meaning
 
-1. Try the two Spanish passages. Hover over niña, then click it and choose Save. The first document import replaces these samples.
-2. Choose Dictionaries. Select a source code and a meaning language. English is en, Bengali is bn and Hindi is hi. The list contains 7,910 ISO language identifiers. A code does not guarantee a dictionary, specialised segmentation or a speech voice.
-3. For immediate online help, enable Online hover in the inspector or Aa. This sends individual missing words to Wiktionary after a short pause. It is off by default. Click a word to try a manual lookup. A successful result can be edited and saved for exports. Network restrictions, ambiguous entries, case, inflections and differences between Wiktionary editions can prevent matches.
-4. For offline lookup, use the individual Kaikki JSONL download or language page in Dictionaries. Download to disk, then choose Install with the matching source and en as target. Wait for the installed count before exporting. Some download links are retired or use different spellings. The combined English Wiktionary raw dump is another option. The importer filters by lang_code. Combined files can take a long time and require ample disk space. Use the English edition for English definitions. Some entries describe grammatical forms instead of giving a translation. Repeated headwords may replace earlier definitions.
-5. For any language pair, import a UTF-8 TSV glossary with a word, one tab and its meaning per line, without headers. Try the files in Examples. Keep each language pair in its own file. Click Use for new files to change the default source and global meaning language. Apply to all files also reassigns sources. The built-in 16 starter lists are very small examples.
-6. Add documents or paste a passage. Use Edit to reorder, rename or change individual source codes. Select a sentence and use Notes to add your own translation. The reader does not automatically translate whole sentences. Text is extracted without original formatting. Each input line is a segmentation boundary. For long books, work in chapters to limit memory use.
-7. Use Export. Clear filters to include everything. A dash indicates an unresolved word. PDF uses the browser print dialog and Save as PDF. Install fonts for the scripts you read. Review line breaks and complex scripts in print preview.
-8. Under Help & backup save a JSON copy before clearing data, moving the reader or changing browser. Restore replaces the current collection. Keep imported dictionary files separately. Avoid editing the same workspace in several tabs.
+1. Choose **Languages & glossaries**. Set the source language and the language for your meanings. For example, use `zh` for Chinese, `ja` for Japanese, `bn` for Bengali or `en` for English. **Use for new files** changes the default source and the collection's meaning language. **Apply to all files** also changes the source of existing documents.
+2. Choose **Paste text** or **Add documents**. The first import replaces the two Spanish samples. Use **Edit** to change the language of an individual document.
+3. Drag over any characters in the source. On a touch screen, adjust the selection handles and tap **Define selection**. You can also type or paste text using **Vocabulary → Enter text**.
+4. Check the selected text in the **Meaning** panel, type your definition and choose **Save**. Hover over a saved range to see its meaning, or click to edit it. **Reset** removes that entry.
+
+| Passage | Selection | What you can save |
+| --- | --- | --- |
+| 我喜**欢学**习中文。 | 欢学 | The end of 喜欢 and the start of 学习 |
+| 東京大学で日本**語**を学ぶ。 | 語 | A single character inside 日本語 |
+| 東京大学 | 東京大学 and 京大 | Two overlapping entries. Click the overlap and choose **Also here** to switch between them. |
+| alpha**bet so**up | `bet so` | Part of each word and the space between them |
+
+Dragging saves an exact, case-sensitive sequence, including spaces and punctuation. It matches inside longer words throughout documents with the same source and meaning languages. A selection spanning consecutive sentences in one document uses a newline between sentences. Sentence numbers, translations and notes stay out of the selection.
+
+A single click still selects a whole word. These entries keep the original case-insensitive matching. Existing vocabulary and backups continue to work. Exact selections and whole words can have separate meanings.
+
+## Study and back up your work
+
+- **Languages & glossaries** includes small starter lists and accepts local files. For a UTF-8 TSV glossary, put a term, one tab and its meaning on each line without a header. Keep each language pair in a separate file. Try the files in **Examples**. Local JSONL files with English glosses and gzip-compressed glossaries are also supported.
+- **Aa** can show meanings beneath sentences. **Saved terms** filters the reading room. Use **Notes** to add a sentence translation. The reader extracts plain text. For long books, work in chapters to limit memory use.
+- **Export** follows the current filters. Clear them to include everything. A dash marks a missing meaning. For PDF, use the print dialog and choose **Save as PDF**. Check line breaks and fonts in print preview.
+- **Help & backup** saves a JSON copy of your documents, notes and vocabulary. Back up before moving the reader, clearing data or changing browsers. Restore replaces the collection. Keep original glossary files separately. Avoid editing the same workspace in several tabs.
 
 ## Studio and PDF
 
 On Windows, use the Start menu shortcuts after installation. For the source ZIP, install 64-bit Java 21 with desktop support on your system path. The precompiled classes and original dependency jars are included. On Windows run Studio.bat or PDF.bat. On Linux run sh Studio.sh or sh PDF.sh. On macOS these shell scripts require a suitable Java desktop environment. Launchers use relative paths within the extracted folder.
 
-Studio opens the modified OmegaT translation editor. Open a local project and use Tools → Trans-T • Send project to reader. Save a .trans file and drop it into the reader. Each project file retains its segment order and existing translations. Inline tags can remain. This is a one-way reading copy. The reader does not change the original project. Some upstream branding and menus remain. Use a separate copy of important projects and only open trusted files.
+Studio opens the modified OmegaT translation editor. For spell checking, choose a local folder with matching .aff and .dic files in Preferences. Studio also supports local project dictionaries. Open a local project and use Tools → Trans-T • Send project to reader. Save a .trans file and drop it into the reader. Each project file retains its segment order and existing translations. Inline tags can remain. This is a one-way reading copy. The reader does not change the original project. Some upstream branding and menus remain. Use a separate copy of important projects and only open trusted files.
 
 PDF accepts one or more text PDFs and creates a .trans file. Set the reader's source before dropping it in. No OCR. Some PDF font encodings, especially complex scripts, can return wrong characters even if the page looks correct. Prefer original DOCX, EPUB or UTF-8 text in those cases. Scans require separate OCR.
 
 ## Source and checks
 
-This is an independent modification of the supplied OmegaT 5.8.0 Beta source distribution dated 16 December 2026 for the Trans-T changes. The reader source is the self-contained HTML. Studio changes are in MainWindow.java, MainWindowMenu.java and org/omegat/TransT.java. Original reference materials remain in OmegaT-README.md, docs and release. The original Gradle configuration is retained for reference and does not package the reader. Use build.sh with JDK 21 to rebuild the classes, or build.bat on Windows. Run node check.cjs with Node 24 for the reader logic checks. An optional output path writes a sample DOCX.
+This is an independent modification of the supplied OmegaT 5.8.0 Beta source distribution dated 16 December 2026 for the Trans-T changes. The reader source is the self-contained HTML. Studio includes the Trans-T project bridge and local dictionary settings. Original reference materials remain in OmegaT-README.md, docs and release. The original Gradle configuration is retained for reference and does not package the reader. Use build.sh with JDK 21 to rebuild the classes, or build.bat on Windows. Run node check.cjs with Node 24 for the reader logic checks. An optional output path writes a sample DOCX.
 
 ### Build the Windows installer
 
@@ -57,4 +71,4 @@ The two executables appear in `dist`. [GitHub Actions](https://github.com/img2vi
 
 ## Credits
 
-Trans-T code is distributed under GPL v3 or later, without warranty. See release/OmegaT-license.txt, release/contributors.txt and lib/licenses. The ISO language names were adapted from Debian iso-codes under LGPL 2.1 or later. See ISO-CODES-NOTICE.txt and LGPL-2.1.txt. Third-party dictionaries are downloaded separately and retain their own terms. Credit Wiktionary contributors and the relevant entry pages for reused definitions. Kaikki.org uses Wiktextract by Tatu Ylonen and contributors. See https://kaikki.org/dictionary/rawdata.html and https://creativecommons.org/licenses/by-sa/4.0/. Retain source and licence information when sharing adapted material.
+Trans-T code is distributed under GPL v3 or later, without warranty. See release/OmegaT-license.txt, release/contributors.txt and lib/licenses. The ISO language names were adapted from Debian iso-codes under LGPL 2.1 or later. See ISO-CODES-NOTICE.txt and LGPL-2.1.txt. Keep the source and licence information when sharing imported definitions. For material derived from Wiktionary, credit its contributors and the original entries, and retain the [CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).

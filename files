@@ -571,7 +571,6 @@ src/org/omegat/gui/dialogs/LogDialog.java
 src/org/omegat/gui/dialogs/ChoosePluginFile.java
 src/org/omegat/gui/dialogs/KeyStrokeEditorDialog.java
 src/org/omegat/gui/dialogs/FilenamePatternsEditor.java
-src/org/omegat/gui/dialogs/DictionaryInstallerDialog.java
 src/org/omegat/gui/common/EntryInfoPane.java
 src/org/omegat/gui/common/EntryInfoThreadPane.java
 src/org/omegat/gui/common/EntryInfoSearchThread.java

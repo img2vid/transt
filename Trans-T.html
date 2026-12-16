@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://*.wiktionary.org; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'">
 <title>Trans-T • Reading room</title>
 <style>
 *{box-sizing:border-box}body{--paper:#fcfaf5;--card:white;--ink:#172e36;--dim:#61737a;--line:#dfe4df;--accent:#126f64;--tint:#dff1e9;--gold:#a55c12;margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,sans-serif}
 body.dark{--paper:#162329;--card:#1e3038;--ink:#eff4ef;--dim:#afc3ca;--line:#354952;--accent:#77dcca;--tint:#24473f;--gold:#ffc97a}body.sepia{--paper:#f4e5ca;--card:#fff3df;--line:#dfcbab;--ink:#473727}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}button{font-weight:550;font-size:14px}button:hover,a:hover{color:var(--accent);background:var(--tint)}button:disabled{opacity:.4;cursor:default}button.primary{background:#10776a;color:white;border-color:transparent}button.primary:hover{background:#09574e}
-h1,h2,h3,p{margin:0 0 14px}h1,h2{font:600 32px/1.2 Georgia,serif;overflow-wrap:anywhere}h2{font-size:26px}a{color:var(--accent)}small,.muted{color:var(--dim);font-size:13px}b.label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);display:block;margin:20px 0 10px}
+h1,h2,h3,p{margin:0 0 14px}h1,h2{font:600 32px/1.2 Georgia,serif;overflow-wrap:anywhere}h2{font-size:26px}#side h2.term{max-height:25vh;overflow:auto}a{color:var(--accent)}small,.muted{color:var(--dim);font-size:13px}b.label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);display:block;margin:20px 0 10px}
 .flex,header,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1;min-width:0}.wide,textarea{width:100%}textarea{resize:vertical;min-height:85px}hr{border:none;border-top:1px solid var(--line);margin:18px 0}
 #app{display:grid;grid-template-columns:245px minmax(0,1fr) 290px;height:100dvh}nav,aside,main,dialog{overflow:auto}
 nav{background:#122f38;color:#f1f7f5;padding:25px 16px;display:flex;flex-direction:column;gap:7px}nav b.label,nav small{color:#a6c1c4}nav button{background:transparent;border:0;text-align:left;color:inherit}nav button:hover,nav .active{background:#244953;color:#acede0}nav .primary{text-align:center;background:#318f80}nav .file{overflow-wrap:anywhere;width:100%;display:block}nav .file small{display:block;font-weight:400;margin-top:4px}
@@ -15,7 +15,13 @@ section{min-width:0;display:flex;flex-direction:column}header,footer,aside,dialo
 main{scrollbar-gutter:stable;flex:1;padding:18px clamp(18px,4vw,76px) 50vh}article{max-width:850px;margin:auto}article+article{border-top:1px solid var(--line);margin-top:42px}
 .row{position:relative;margin:12px 0;padding:13px 12px 13px 42px;border-radius:10px;border-left:3px solid transparent;content-visibility:auto;contain-intrinsic-size:auto 100px}
 .row.current{background:var(--card);border-color:var(--accent);box-shadow:0 2px 9px #16252709}.num{position:absolute;left:2px;top:16px;background:none;border:none;color:var(--dim);font:13px system-ui;padding:6px}.star{color:var(--gold)}
-.sentence{font:var(--size,23px)/var(--leading,1.75) var(--face,Georgia),serif;overflow-wrap:anywhere;white-space:pre-wrap}.word{cursor:pointer;border-radius:4px}.word:hover,.word.picked,.word:focus{background:var(--tint);color:var(--accent)}.saved{text-decoration:underline 2px #d79945;text-underline-offset:4px}.unknown{border-bottom:1px dotted var(--dim)}.known{color:var(--accent)}.gloss{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}.pair{font:14px/1.5 system-ui;overflow-wrap:anywhere;max-width:100%}.pair strong{color:var(--accent);display:block}.translation{color:var(--dim);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}.note{color:var(--gold);font-size:14px;overflow-wrap:anywhere}
+.sentence{font:var(--size,23px)/var(--leading,1.75) var(--face,Georgia),serif;overflow-wrap:anywhere;white-space:pre-wrap}.word{cursor:text;border-radius:4px}.word:hover,.word.picked,.word:focus{background:var(--tint);color:var(--accent)}.saved{text-decoration:underline 2px #d79945;text-underline-offset:4px}.unknown{border-bottom:1px dotted var(--dim)}.known{color:var(--accent)}
+.sentence::selection,.sentence ::selection{color:#fff;background:#176b67}
+.sentence{user-select:text;-webkit-user-select:text}
+.term,.pair strong,#tip strong{white-space:pre-wrap;overflow-wrap:anywhere}
+#inspectText.ready{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+#side .option{margin:3px 4px 3px 0}
+.gloss{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}.pair{font:14px/1.5 system-ui;overflow-wrap:anywhere;max-width:100%}.pair strong{color:var(--accent);display:block}.translation{color:var(--dim);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}.note{color:var(--gold);font-size:14px;overflow-wrap:anywhere}
 #tip,#toast{position:fixed;background:#102e37;color:white;border-radius:12px;padding:12px 17px;box-shadow:0 6px 24px #0003;z-index:5;max-width:min(340px,90vw);overflow-wrap:anywhere;pointer-events:none}#tip strong{color:#91e3ca;display:block}#toast{bottom:64px;left:50%;transform:translateX(-50%)}dialog{color:inherit;border:1px solid var(--line);border-radius:20px;padding:26px;width:min(560px,95vw);max-height:90vh}dialog::backdrop{background:#081f2980}dialog label{display:block;margin:12px 0}dialog button{margin:3px 0}.box{background:var(--tint);padding:15px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}progress{accent-color:var(--accent);height:6px;width:100%}#app.focus{grid-template-columns:1fr}.focus nav,.focus aside,[hidden]{display:none!important}
 @media(min-width:1051px){.hideSide{display:none}}@media(max-width:1050px){#app{grid-template-columns:215px minmax(0,1fr)}aside{display:none}aside.open{display:block;position:fixed;right:0;top:0;bottom:0;width:min(320px,92vw);box-shadow:-5px 0 20px #0002;z-index:3}}
 @media(max-width:740px){#app{grid-template-columns:1fr}nav{display:none}nav.open{display:flex;position:fixed;top:0;bottom:0;left:0;width:260px;z-index:4}header,footer{padding:9px;gap:5px}header input{min-width:85px}main{padding:10px 10px 40vh}h1{font-size:26px}.row{padding-left:34px}}
@@ -26,17 +32,17 @@ main{scrollbar-gutter:stable;flex:1;padding:18px clamp(18px,4vw,76px) 50vh}artic
 <button class="primary" onclick="openFiles()">＋　Add documents</button><button onclick="paste()">＋　Paste text</button>
 <div class="flex"><b class="label grow">Reading order</b><button onclick="manage()">Edit</button></div><div id="files"></div>
 <div style="margin-top:auto"></div><b class="label">Study tools</b>
-<button onclick="packs()">▤　Dictionaries</button><button onclick="vocab()">☆　Vocabulary</button><button onclick="review()">↻　Flashcards</button><button onclick="stats()">▥　Reading statistics</button><button onclick="help()">?　Help &amp; backup</button>
+<button onclick="packs()">▤　Languages &amp; glossaries</button><button onclick="vocab()">☆　Vocabulary</button><button onclick="review()">↻　Flashcards</button><button onclick="stats()">▥　Reading statistics</button><button onclick="help()">?　Help &amp; backup</button>
 </nav>
-<section><header><button title="Library or focus mode" onclick="toggleNav()">☰</button><input id="search" class="grow" placeholder="Find a sentence…" type="search" oninput="draw()"><select id="filter" onchange="draw()" aria-label="Filter sentences"><option>All</option><option>Bookmarks</option><option>Notes</option><option>Unread</option><option>Saved words</option><option>Missing meanings</option></select><span class="grow" style="flex:.2"></span><button onclick="settings()">Aa</button><button onclick="showSide()">Word</button><button class="primary" onclick="exportsUI()">Export ↗</button></header>
+<section><header><button title="Library or focus mode" onclick="toggleNav()">☰</button><input id="search" class="grow" placeholder="Find a sentence…" type="search" oninput="draw()"><select id="filter" onchange="draw()" aria-label="Filter sentences"><option>All</option><option>Bookmarks</option><option>Notes</option><option>Unread</option><option>Saved terms</option><option>Missing meanings</option></select><span class="grow" style="flex:.2"></span><button onclick="settings()">Aa</button><button id="inspectText" title="Inspect a word or selected text" onmousedown="event.preventDefault()" onclick="inspectSelection()">Meaning</button><button class="primary" onclick="exportsUI()">Export ↗</button></header>
 <main id="page"></main>
-<footer><button onclick="move(-1)" title="Previous sentence">↑</button><button onclick="move(1)" title="Next sentence">↓</button><div class="grow"><small id="count"></small><progress id="progress"></progress></div><button onclick="mark()" id="mark">✓ Read</button><button onclick="editLine()">Notes</button><button onclick="speakLine()" title="Read sentence aloud">▷</button></footer>
+<footer><button onclick="move(-1)" title="Previous sentence">↑</button><button onclick="move(1)" title="Next sentence">↓</button><div class="grow"><small id="count"></small><progress id="progress"></progress></div><button onclick="mark()" id="mark">✓ Read</button><button onclick="editLine()">Notes</button></footer>
 </section><aside id="side"></aside></div>
 <dialog id="modal"><button style="float:right" onclick="closeModal()">✕</button><div id="body"></div></dialog><div id="tip" hidden></div><div id="toast" hidden></div><div id="print"></div>
 <input type="file" hidden multiple id="upload"><input type="file" hidden id="pack">
 <script>
 'use strict';
-// Trans-T, GPL-3.0-or-later. Data stays in this browser unless exported or looked up online.
+// Trans-T, GPL-3.0-or-later. Documents and meanings stay in this browser unless exported.
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const el=(tag,html)=>'<'+tag+'>'+html+'</'+tag+'>'
 let timer
@@ -65,27 +71,179 @@ hi:'मैं=I|किताब=book|पानी=water|नमस्ते=hello
 ta:'நான்=I|புத்தகம்=book|வணக்கம்=hello|வீடு=home',ja:'私=I|は=topic marker|本=book|を=object marker|読む=read|猫=cat|こんにちは=hello|世界=world',zh:'我=I|爱=love|你=you|书=book|读=read|你好=hello|世界=world|猫=cat',ko:'안녕하세요=hello|책=book|세계=world',ar:'مرحبا=hello|كتاب=book|بيت=house|العالم=the world|أنا=I|شكرا=thanks',ru:'привет=hello|мир=world|я=I|книга=book|дом=house|спасибо=thanks',la:'salve=hello|mundus=world|liber=book|est=is|et=and',en:'book=a written work|hello=a greeting|world=the earth'}
 const starter=new Map()
 for(let [l,s] of Object.entries(seed))for(let p of s.split('|')){let [w,m]=p.split('=');starter.set(l+'|en|'+w.normalize('NFC'),m)}
-let S={docs:[],src:'es',target:'en',size:23,leading:1.75,face:'Georgia',theme:'paper',words:{},packs:{},rate:1,numbers:true},selected='',pick='',rows=[],visible=[],cache=new Map(),samples=false
+let S={docs:[],src:'es',target:'en',size:23,leading:1.75,face:'Georgia',theme:'paper',words:{},packs:{},numbers:true},selected='',pick='',rows=[],visible=[],cache=new Map(),samples=false
 const db=new Promise((resolve,reject)=>{let r=indexedDB.open('TransT',1);r.onupgradeneeded=()=>{r.result.createObjectStore('state');r.result.createObjectStore('dict')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
 async function transaction(store,mode,fn){let d=await db;return new Promise((ok,no)=>{let t=d.transaction(store,mode),result=fn(t.objectStore(store));t.oncomplete=()=>ok(result?.result);t.onabort=()=>no(t.error||Error('Storage failure'))})}
 function save(){transaction('state','readwrite',s=>s.put(S,'book')).catch(()=>toast('Could not save locally. Export a backup.'))}
 const segs=new Map()
 function segment(l,g){let k=l+g;if(!segs.has(k))segs.set(k,new Intl.Segmenter(l,{granularity:g}));return segs.get(k)}
-function doc(name,text,l=S.src,segments,translations=[]){l=lang(l);let a=segments||text.split(/\r?\n/).flatMap(p=>Array.from(segment(l,'sentence').segment(p),v=>v.segment.trim()).filter(Boolean));if(!a.length)throw Error('No readable text in '+name);return {id:crypto.randomUUID(),name,lang:l,lines:a.map((s,i)=>({s:String(s),tr:String(translations[i]||'')}))}}
-function key(l,w){return l+'|'+S.target+'|'+w.normalize('NFC').toLocaleLowerCase(l)}
-function rebuild(){rows=[];for(let d of S.docs)d.lines.forEach((line,i)=>{let parts=Array.from(segment(d.lang,'word').segment(line.s),x=>({w:x.segment,k:x.isWordLike?key(d.lang,x.segment):''}));rows.push({d,line,i,id:d.id+'_'+i,parts,words:parts.filter(p=>p.k),n:rows.length})});selected=rows.some(r=>r.id===S.pos)?S.pos:rows[0]?.id;pick='';draw();side();hydrate()}
-function meaning(k){return S.words[k]?.m||cache.get(k)||starter.get(k)||''}
+function doc(name,text,l=S.src,segments,translations=[]){l=lang(l);let a=segments||text.split(/\r?\n/).flatMap(p=>Array.from(segment(l,'sentence').segment(p),v=>v.segment.trim()).filter(Boolean));if(!a.length)throw Error('No readable text in '+name);return {id:crypto.randomUUID(),name,lang:l,lines:a.map((s,i)=>({s:String(s).replace(/\r\n?/g,'\n'),tr:String(translations[i]||'')}))}}
+// Keep legacy whole words case-insensitive. A different separator makes literal
+// selections independent of word keys, even when the text contains "|" or "=".
+function key(l,w,t=S.target){return l+'|'+t+'|'+w.normalize('NFC').toLocaleLowerCase(l)}
+function literalKey(l,w){return l+'|'+S.target+'='+w}
+function term(k){
+  let match=/^([a-z]{2,3})\|([a-z]{2,3})([|=])([\s\S]+)$/.exec(k)
+  if(!match)throw Error('Invalid vocabulary entry')
+  return {l:match[1],t:match[2],literal:match[3]==='=',w:match[4]}
+}
+function meaning(k){
+  if(!k)return ''
+  if(S.words[k]?.m)return S.words[k].m
+  let {l,t,literal,w}=term(k)
+  if(literal)return meaning(key(l,w,t))
+  return cache.get(k)||starter.get(k)||''
+}
+
+// Imported glossaries can contain phrases that were never tokenised as words.
+// Read just the selected entry, without overwriting edits made while it loads.
+async function fillFromGlossary(k,field){
+  let {l,t,w,literal}=term(k),base=key(l,w,t)
+  if(!literal||!S.packs[l+'|'+t]||S.words[k]?.m||S.words[base]?.m||cache.has(base))return
+  let before=field.value,g=generation
+  let value=await transaction('dict','readonly',s=>s.get(base))
+  if(!value||generation!==g)return
+  cache.set(base,value)
+  if(k===pick&&field===$('meaning')&&field.value===before&&document.activeElement!==field)field.value=value
+}
+
+// A prefix tree per source language lets us find overlapping selections in one
+// walk through each document. Offsets use the same UTF-16 units as DOM ranges.
+function selectionTrees(){
+  let trees=new Map()
+  for(let k of Object.keys(S.words)){
+    let {l,t,literal,w}=term(k)
+    if(!literal||t!==S.target)continue
+    if(!trees.has(l))trees.set(l,new Map())
+    let node=trees.get(l)
+    for(let i=0;i<w.length;i++){
+      if(!node.has(w[i]))node.set(w[i],new Map())
+      node=node.get(w[i])
+    }
+    node.entry={w,k}
+  }
+  return trees
+}
+const sources=new Map()
+function indexSelections(){
+  let trees=selectionTrees()
+  for(let [d,{text,lines}] of sources){
+    for(let r of lines)r.hits=[]
+    let root=trees.get(d.lang)
+    if(root){
+      let line=0
+      for(let start=0;start<text.length;start++){
+        while(line+1<lines.length && lines[line+1].start<=start)line++
+        let node=root
+        for(let i=start;i<text.length;i++){
+          node=node.get(text[i])
+          if(!node)break
+          if(!node.entry)continue
+          let hit={...node.entry,start,end:i+1}
+          for(let j=line;j<lines.length && lines[j].start<hit.end;j++)lines[j].hits.push(hit)
+        }
+      }
+    }
+    for(let r of lines)layoutTerms(r)
+  }
+}
+
+// Split only the display at selection boundaries. Keep complete terms for
+// glosses and exports, never artificial words made from leftover fragments.
+function layoutTerms(r){
+  r.words=r.tokens.filter(p=>p.k)
+  if(!r.hits.length){r.parts=r.tokens;return}
+  r.parts=[]
+  let active=[],i=0
+  for(let token of r.tokens){
+    let pos=token.start
+    while(pos<token.end){
+      active=active.filter(h=>h.end>pos)
+      while(i<r.hits.length && r.hits[i].start<=pos){
+        active.push(r.hits[i++])
+      }
+      let end=Math.min(token.end,r.hits[i]?.start??Infinity)
+      for(let h of active)end=Math.min(end,h.end)
+      let text=r.line.s.slice(pos-r.start,end-r.start)
+      let prev=r.parts.at(-1)
+      if(active.length){
+        let choices=active.slice().sort((a,b)=>b.w.length-a.w.length)
+        if(prev?.choices?.length===choices.length && choices.every((h,j)=>h===prev.choices[j]))prev.text+=text
+        else r.parts.push({...choices[0],text,choices})
+      }else r.parts.push({...token,text})
+      pos=end
+    }
+  }
+  // A multi-sentence selection counts once, where it starts. Keep partially
+  // covered words available and avoid duplicating fully replaced words.
+  let n=0,coveredUntil=r.start
+  r.words=r.words.filter(p=>{
+    while(n<r.hits.length && r.hits[n].start<=p.start)coveredUntil=Math.max(coveredUntil,r.hits[n++].end)
+    return p.end>coveredUntil
+  }).concat(r.hits.filter(h=>h.start>=r.start)).sort((a,b)=>a.start-b.start)
+}
+function rebuild(){
+  rows=[]
+  sources.clear()
+  for(let d of S.docs){
+    let lines=[],start=0
+    for(let [i,line] of d.lines.entries()){
+      let tokens=Array.from(segment(d.lang,'word').segment(line.s),x=>({
+        w:x.segment,k:x.isWordLike?key(d.lang,x.segment):'',
+        start:start+x.index,end:start+x.index+x.segment.length
+      }))
+      let r={d,line,i,id:d.id+'_'+i,n:rows.length,tokens,start,end:start+line.s.length}
+      rows.push(r)
+      lines.push(r)
+      start=r.end+1
+    }
+    // Only source text participates. A single newline separates reader rows.
+    sources.set(d,{lines,text:d.lines.map(line=>line.s).join('\n')})
+  }
+  indexSelections()
+  selected=rows.some(r=>r.id===S.pos)?S.pos:rows[0]?.id
+  pick=''
+  alternatives=[]
+  draw()
+  side()
+  hydrate()
+}
 let generation=0
-async function hydrate(){let g=++generation,keys=[...new Set(rows.flatMap(r=>r.words.map(p=>p.k)))].filter(k=>S.packs[k.split('|').slice(0,2).join('|')]);for(let i=0;i<keys.length;i+=1500){if(g!==generation)return;await transaction('dict','readonly',s=>{for(let k of keys.slice(i,i+1500)){let req=s.get(k);req.onsuccess=()=>{if(req.result)cache.set(k,req.result)}}})}if(keys.length&&g===generation){draw();if(document.activeElement!==$('meaning'))side()}}
-
-
-function lineHTML(r){return '<div class="row '+(r.id===selected?'current':'')+'" id="r'+r.n+'" data-n="'+r.n+'"><button class="num '+(r.line.star?'star':'')+'" title="Bookmark sentence">'+(r.line.star?'★':r.line.read?'✓':S.numbers?r.n+1:'☆')+'</button><div dir="auto" class="sentence" lang="'+r.d.lang+'">'+r.parts.map((p,i)=>p.k?'<span tabindex="0" data-i="'+i+'" class="word '+(S.words[p.k]?.status||'')+(p.k===pick?' picked':'')+(S.missing&&!meaning(p.k)?' unknown':'')+'">'+esc(p.w)+'</span>':esc(p.w)).join('')+'</div>'+extra(r,S.inline)+'</div>'}
+async function hydrate(){
+  let g=++generation,keys=new Set()
+  for(let r of rows)if(S.packs[r.d.lang+'|'+S.target])for(let p of r.tokens)if(p.k)keys.add(p.k)
+  let list=[...keys]
+  for(let i=0;i<list.length;i+=1500){
+    if(g!==generation)return
+    await transaction('dict','readonly',s=>{
+      for(let k of list.slice(i,i+1500)){
+        let req=s.get(k)
+        req.onsuccess=()=>{if(req.result&&g===generation)cache.set(k,req.result)}
+      }
+    })
+  }
+  if(list.length&&g===generation){
+    draw()
+    if(document.activeElement!==$('meaning'))side()
+  }
+}
+function lineHTML(r){
+  let source=r.parts.map((p,i)=>{
+    let text=esc(p.text??p.w)
+    if(!p.k)return text
+    let k=p.choices?.find(h=>h.k===pick)?.k||p.k
+    let state=S.words[k]?.status
+    let style=(state==='saved'||state==='known'?state:'')+(k===pick?' picked':'')+(S.missing&&!meaning(k)?' unknown':'')
+    return '<span tabindex="0" data-i="'+i+'" class="word '+style+'">'+text+'</span>'
+  }).join('')
+  return '<div class="row '+(r.id===selected?'current':'')+'" id="r'+r.n+'" data-n="'+r.n+'"><button class="num '+(r.line.star?'star':'')+'" title="Bookmark sentence">'+(r.line.star?'★':r.line.read?'✓':S.numbers?r.n+1:'☆')+'</button><div dir="auto" class="sentence" lang="'+esc(r.d.lang)+'">'+source+'</div>'+extra(r,S.inline)+'</div>'
+}
 function extra(r,gloss){return (r.line.tr?'<div dir="auto" class="translation">'+esc(r.line.tr)+'</div>':'')+(gloss?'<div class="gloss">'+r.words.map(p=>'<div class="pair"><strong dir="auto">'+esc(p.w)+'</strong>'+esc(meaning(p.k)||'—')+'</div>').join('')+'</div>':'')+(r.line.note?'<div class="note">✎ '+esc(r.line.note)+'</div>':'')}
 function current(){return visible.find(r=>r.id===selected)}
 function draw(){
 document.body.className=S.theme;for(let p of ['size','leading','face'])document.body.style.setProperty('--'+p,S[p]+(p==='size'?'px':''))
 let q=$('search').value.toLowerCase(),f=$('filter').selectedIndex
-visible=rows.filter(r=> (!q||[r.line.s,r.line.tr,r.line.note].join(' ').toLowerCase().includes(q))&&(!f||[true,r.line.star,r.line.note,!r.line.read,f===4&&r.words.some(p=>S.words[p.k]?.status==='saved'),f===5&&r.words.some(p=>!meaning(p.k))][f]))
+visible=rows.filter(r=> (!q||[r.line.s,r.line.tr,r.line.note].join(' ').toLowerCase().includes(q))&&(!f||[true,r.line.star,r.line.note,!r.line.read,f===4&&(r.words.some(p=>S.words[p.k]?.status==='saved')||r.hits.some(p=>S.words[p.k]?.status==='saved')),f===5&&r.words.some(p=>!meaning(p.k))][f]))
 if(!current())selected=visible[0]?.id
 $('files').innerHTML=S.docs.map((d,i)=>'<button class="file '+(current()?.d===d?'active':'')+'" onclick="jump('+i+')">'+String(i+1).padStart(2,'0')+'　'+esc(d.name)+'<small>'+esc(nameOf(d.lang))+' · '+d.lines.length+' sentences</small></button>').join('')
 let html=[],last
@@ -99,39 +257,178 @@ function jump(i){hideNav();clearFilter();draw();select(rows.find(r=>r.d===S.docs
 function move(n){select(visible[visible.indexOf(current())+n],true)}
 function mark(){let r=current();if(!r)return;r.line.read=!r.line.read;let next=visible[visible.indexOf(r)+1];draw();select(r.line.read&&next?next:current(),true);save()}
 function editLine(){let r=current();if(!r)return;modal('Sentence notes','<p dir="auto">'+esc(r.line.s)+'</p>Translation<textarea id="tr">'+esc(r.line.tr)+'</textarea>Note<textarea id="note">'+esc(r.line.note)+'</textarea><button class="primary" id="apply">Save changes</button> <button onclick="navigator.clipboard.writeText(current().line.s)">Copy sentence</button>');$('apply').onclick=()=>{r.line.tr=$('tr').value;r.line.note=$('note').value;save();closeModal();draw()}}
-function speak(text,l){if(!window.speechSynthesis)return toast('Speech unavailable');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=l;u.rate=S.rate;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('Speech unavailable for this language')};speechSynthesis.speak(u)}
-function speakLine(){let r=current();if(r)speak(r.line.s,r.d.lang)}
-let hoverTimer,onlineCache=new Map()
-function wordAt(e){let w=e.target.closest('.word');if(w)return rows[w.closest('.row').dataset.n].parts[w.dataset.i]}
-$('page').onclick=e=>{let row=e.target.closest('.row');if(!row)return;let r=rows[row.dataset.n];select(r);if(e.target.closest('.num')){r.line.star=!r.line.star;draw();save();return}let p=wordAt(e);if(p){pick=p.k;document.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'));e.target.classList.add('picked');side();showSide();$('tip').hidden=true}}
-$('page').onkeydown=e=>{if(e.key==='Enter'&&wordAt(e))e.target.click()}
-function tip(e,p,m){let t=$('tip');t.innerHTML='<strong>'+esc(p.w)+'</strong>'+esc(m||'No entry · click to add a meaning');t.hidden=false;t.style.left=Math.max(4,Math.min(innerWidth-t.offsetWidth-8,e.clientX+12))+'px';t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-8,e.clientY+20))+'px'}
-$('page').onpointerover=e=>{let p=wordAt(e);if(!p)return;let m=meaning(p.k)||onlineCache.get(p.k);tip(e,p,m);if(!m&&S.online&&e.pointerType!=='touch')hoverTimer=setTimeout(async()=>{let m=await lookup(p.k);if(e.target.matches(':hover'))tip(e,p,m)},550)}
-$('page').onpointerout=$('page').onscroll=()=>{clearTimeout(hoverTimer);$('tip').hidden=true}
-async function lookup(k){if(onlineCache.has(k))return onlineCache.get(k)
-let [l,t,w]=k.split('|')
-try{
-let url='https://'+t+'.wiktionary.org/w/api.php?action=parse&format=json&origin=*&redirects=1&prop=text&page='+encodeURIComponent(w)
-let data=await(await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(9000)})).json()
-let template=document.createElement('template');template.innerHTML=data.parse.text['*']
-let hs=[...template.content.querySelectorAll('h2')],h=hs.find(x=>x.id===nameOf(l).replaceAll(' ','_')||x.textContent.trim()===nameOf(l)||x.id===new Intl.DisplayNames(t,{type:'language'}).of(l))
-if(!h)return ''
-let range=document.createRange();range.setStartAfter(h);let next=hs[hs.indexOf(h)+1];if(next)range.setEndBefore(next);else range.setEnd(template.content,template.content.childNodes.length)
-let a=[...range.cloneContents().querySelectorAll('ol > li')].slice(0,3).map(x=>{x.querySelectorAll('ul,dl,ol,sup,style').forEach(n=>n.remove());return x.textContent.trim().slice(0,210)}).filter(Boolean).join(' / ')
-if(a)onlineCache.set(k,a);return a
-}catch{return ''}}
-function side(){let html='<button class="hideSide" style="float:right" onclick="$(\'side\').classList.remove(\'open\')">✕</button><b class="label">Word inspector</b>'
-if(!pick){$('side').innerHTML=html+'<h2>Read at your pace</h2><p>Hover over a word for its meaning. Select it to listen, edit or save it.</p><div class="box">'+esc(nameOf(S.src))+' → '+esc(nameOf(S.target))+'<br><small>Default for new documents</small></div><button onclick="packs()">Choose dictionaries</button><hr><label><input type="checkbox" onchange="S.online=this.checked;save()" '+(S.online?'checked':'')+'> Online hover</label><p class="muted">Send missing words to Wiktionary for lookup.</p><p class="muted">Use ↑ and ↓ to move. Select a sentence number to bookmark it.</p>';return}
-let [l,t,w]=pick.split('|'),a=S.words[pick]||{}
-$('side').innerHTML=html+'<h2 dir="auto">'+esc(w)+'</h2><small>'+esc(nameOf(l))+' → '+esc(nameOf(t))+'</small><div class="box" dir="auto">'+esc(meaning(pick)||onlineCache.get(pick)||'No local meaning')+'</div><div class="flex"><button id="say">▷ Listen</button><button id="web">Look up online</button></div><p><small><a target="_blank" rel="noopener noreferrer" href="https://'+t+'.wiktionary.org/wiki/'+encodeURIComponent(w)+'">Wiktionary contributors ↗</a> · CC BY-SA</small></p><b class="label">Your meaning</b><textarea id="meaning" dir="auto">'+esc(meaning(pick)||onlineCache.get(pick))+'</textarea><div class="flex"><button class="primary" onclick="learn(\'saved\')">☆ Save</button><button onclick="learn(\'known\')">✓ Known</button><button onclick="learn(\'\')">Reset</button></div><hr><b class="label">In this collection</b><div id="uses"></div>'
-$('say').onclick=()=>speak(w,l);$('web').onclick=async()=>{let k=pick;$('web').textContent='Looking…';let m=await lookup(k);if(pick===k){$('web').textContent='Look up online';if(m)$('meaning').value=m;else toast('No result or network unavailable. Try the entry link.')}}
-let uses=rows.filter(r=>r.words.some(p=>p.k===pick));$('uses').innerHTML=uses.length+' sentences<br>'+uses.slice(0,30).map(r=>'<button style="margin-top:6px;text-align:start" onclick="go('+r.n+')">'+esc(r.line.s.slice(0,100))+'</button>').join('')
+let dragging=false,alternatives=[]
+function wordAt(e){
+  let w=e.target.closest('.word')
+  if(w)return rows[w.closest('.row').dataset.n].parts[w.dataset.i]
+}
+function sourcePoint(node,offset){
+  let el=node.nodeType===1?node:node.parentElement
+  let sentence=el?.closest('#page .sentence')
+  if(!sentence)return
+  let row=rows[sentence.closest('.row').dataset.n]
+  let prefix=document.createRange()
+  prefix.selectNodeContents(sentence)
+  prefix.setEnd(node,offset)
+  return {row,offset:row.start+prefix.toString().length}
+}
+function selectedText(){
+  let sel=window.getSelection()
+  if(!sel?.rangeCount||sel.isCollapsed)return
+  // Range endpoints are in document order even for a backwards drag.
+  let range=sel.getRangeAt(0)
+  let a=sourcePoint(range.startContainer,range.startOffset)
+  let b=sourcePoint(range.endContainer,range.endOffset)
+  if(!a||!b)return
+  if(a.row.d!==b.row.d)return {error:'Select text from one document at a time.'}
+  if(a.row!==b.row && visible.indexOf(b.row)-visible.indexOf(a.row)!==b.row.n-a.row.n)
+    return {error:'Clear the filters to select across hidden sentences.'}
+  let {text}=sources.get(a.row.d)
+  let start=a.offset,end=b.offset
+  // DOM offsets can be between UTF-16 surrogates after a keyboard selection.
+  if(/[\uDC00-\uDFFF]/.test(text[start]))start--
+  if(/[\uDC00-\uDFFF]/.test(text[end]))end++
+  if(end>start)return {row:a.row,k:literalKey(a.row.d.lang,text.slice(start,end))}
+}
+function openTerm(k,choices=[],show=true){
+  pick=k
+  alternatives=[...new Set(choices)]
+  $('tip').hidden=true
+  document.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'))
+  side()
+  if(show)showSide()
+  $('side').scrollTop=0
+}
+function useSelection(selection,show){
+  if(selection.error){if(show)toast(selection.error);return}
+  if(current()!==selection.row)select(selection.row)
+  if(pick!==selection.k)openTerm(selection.k,[],show)
+  else if(show)showSide()
+}
+function inspectSelection(){
+  let selection=selectedText()
+  if(selection)useSelection(selection,true)
+  else showSide()
+}
+$('page').onpointerdown=e=>{
+  $('tip').hidden=true
+  dragging=e.button===0 && !!e.target.closest('.sentence')
+}
+window.addEventListener('pointerup',e=>{
+  if(!dragging)return
+  dragging=false
+  updateSelection(e.pointerType!=='touch')
+})
+window.addEventListener('pointercancel',()=>dragging=false)
+document.onselectionchange=()=>{if(!dragging)updateSelection(false)}
+function updateSelection(show){
+  let selection=selectedText()
+  $('inspectText').classList.toggle('ready',!!selection)
+  $('inspectText').textContent=selection?'Define selection':'Meaning'
+  // Leave touch selection handles accessible until the reader opens the panel.
+  if(selection)useSelection(selection,show)
+}
+$('page').onclick=e=>{
+  let row=e.target.closest('.row')
+  if(!row)return
+  let r=rows[row.dataset.n]
+  if(e.target.closest('.num')){select(r);r.line.star=!r.line.star;draw();save();return}
+  let selection=selectedText()
+  if(selection){useSelection(selection,true);return}
+  select(r)
+  let p=wordAt(e)
+  if(p){
+    let choices=p.choices?.map(h=>h.k)
+    openTerm(choices?.includes(pick)?pick:p.k,choices)
+    e.target.closest('.word').classList.add('picked')
+  }
+}
+$('page').onkeydown=e=>{
+  if(e.key!=='Enter')return
+  let selection=selectedText()
+  if(selection){
+    e.preventDefault()
+    useSelection(selection,true)
+    if(!selection.error)$('meaning').focus()
+  }else if(wordAt(e)){e.preventDefault();e.target.click()}
+}
+function tip(e,p){
+  let t=$('tip'),entries=new Map((p.choices||[p]).map(h=>[h.k,h]))
+  t.innerHTML=[...entries.values()].map(h=>
+    '<strong dir="auto">'+esc(h.w)+'</strong>'+esc(meaning(h.k)||'Click to add a meaning')).join('')
+  t.hidden=false
+  t.style.left=Math.max(4,Math.min(innerWidth-t.offsetWidth-8,e.clientX+12))+'px'
+  t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-8,e.clientY+20))+'px'
+}
+$('page').onpointerover=e=>{let p=wordAt(e);if(p&&!dragging&&e.pointerType!=='touch')tip(e,p)}
+$('page').onpointerout=$('page').onscroll=()=>$('tip').hidden=true
+
+function usesOf(k){
+  let {l,t,w,literal}=term(k)
+  if(t!==S.target)return []
+  if(!literal)return rows.filter(r=>r.tokens.some(p=>p.k===k))
+  let uses=[]
+  for(let [d,{text,lines}] of sources){
+    if(l!==d.lang)continue
+    let i=0
+    for(let pos=text.indexOf(w);pos!==-1;pos=text.indexOf(w,lines[i].end+1)){
+      while(i+1<lines.length&&lines[i+1].start<=pos)i++
+      uses.push(lines[i])
+    }
+  }
+  return uses
+}
+function enterTerm(){
+  let l=current()?.d.lang||S.src
+  modal('Define exact text','<label>Source '+language('l',l)+' → '+esc(nameOf(S.target))+'</label>'+
+    '<label>Type or paste the characters<textarea id="expression" dir="auto"></textarea></label><button id="apply" class="primary">Add meaning</button>')
+  $('expression').focus()
+  $('apply').onclick=()=>{
+    let w=$('expression').value
+    if(!w)return $('expression').focus()
+    let k=literalKey(lang($('l').value),w)
+    closeModal()
+    openTerm(k)
+    $('meaning').focus()
+  }
+}
+function side(){
+  let html='<button class="hideSide" style="float:right" onclick="$(\'side\').classList.remove(\'open\')">✕</button><b class="label">Meaning</b>'
+  if(!pick){
+    $('side').innerHTML=html+'<h2>Read at your pace</h2><p>Click a word or drag across any characters to add a meaning. On a touch screen, select the text and tap <b>Define selection</b>.</p>'+
+      '<button class="primary" onclick="enterTerm()">Enter text</button><div class="box">'+esc(nameOf(S.src))+' → '+esc(nameOf(S.target))+
+      '<br><small>Default for new documents</small></div><button onclick="packs()">Languages &amp; glossaries</button>'+
+      '<hr><p class="muted">Use ↑ and ↓ to move. Select a sentence number to bookmark it.</p>'
+    return
+  }
+  let {l,t,w,literal}=term(pick)
+  let others=alternatives.map((k,i)=>k===pick||!S.words[k]?'':'<button class="option term" dir="auto" onclick="openTerm(alternatives['+i+'],alternatives)">'+esc(term(k).w)+'</button>').join('')
+  $('side').innerHTML=html+'<h2 class="term" dir="auto">'+esc(w)+'</h2><small>'+esc(nameOf(l))+' → '+esc(nameOf(t))+' · '+(literal?'Exact text':'Whole word')+'</small>'+
+    (others?'<b class="label">Also here</b>'+others:'')+
+    '<label for="meaning"><b class="label">Your meaning</b></label><textarea id="meaning" dir="auto" placeholder="Add a meaning…"></textarea>'+
+    '<div class="flex"><button class="primary" onclick="learn(\'saved\')">☆ Save</button><button onclick="learn(\'known\')">✓ Known</button><button onclick="learn(\'\')">Reset</button></div>'+
+    '<p class="muted" id="savedState"></p><button onclick="enterTerm()">Enter other text</button><hr><b class="label">In this collection</b><div id="uses"></div>'
+  $('meaning').value=meaning(pick)
+  fillFromGlossary(pick,$('meaning'))
+  $('savedState').textContent=({saved:'Saved in vocabulary',known:'Marked as known'})[S.words[pick]?.status]||''
+  let uses=usesOf(pick)
+  $('uses').innerHTML=uses.length+(uses.length===1?' matching sentence':' matching sentences')+'<br>'+uses.slice(0,30).map(r=>
+    '<button style="margin-top:6px;text-align:start" dir="auto" onclick="go('+r.n+')">'+esc(r.line.s.slice(0,100))+'</button>').join('')
 }
 function go(n){clearFilter();draw();select(rows[n],true);$('side').classList.remove('open')}
-function learn(status){if(status)S.words[pick]={status,m:$('meaning').value.trim()};else delete S.words[pick];save();draw();side()}
-function settings(){modal('Reading preferences','<label>Colour theme <select id="theme"><option>paper</option><option>sepia</option><option>dark</option></select></label><label>Typeface <select id="face"><option>Georgia</option><option>system-ui</option><option>monospace</option><option>Arial</option></select></label>'+[['size','Text size',14,44,1],['leading','Line spacing',1.1,2.5,.05],['rate','Speech speed',.5,2,.1]].map(([k,t,min,max,step])=>'<label>'+t+' <input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+S[k]+'" oninput="this.nextElementSibling.textContent=this.value"><span>'+S[k]+'</span></label>').join('')+[['inline','Show word meanings under sentences'],['missing','Underline missing meanings'],['numbers','Show sentence numbers'],['online','Online hover for missing words (sends words to Wiktionary)']].map(([k,t])=>'<label><input type="checkbox" id="'+k+'" '+(S[k]?'checked':'')+'> '+t+'</label>').join('')+'<button class="primary" id="apply">Apply</button> <button onclick="closeModal();document.getElementById(\'app\').classList.toggle(\'focus\')">Focus mode</button>')
+function learn(status){
+  if(!pick)return
+  let changed=!!status!==!!S.words[pick]
+  if(status)S.words[pick]={status,m:$('meaning').value.trim()}
+  else delete S.words[pick]
+  if(changed&&term(pick).literal)indexSelections()
+  save()
+  draw()
+  side()
+}
+function settings(){modal('Reading preferences','<label>Colour theme <select id="theme"><option>paper</option><option>sepia</option><option>dark</option></select></label><label>Typeface <select id="face"><option>Georgia</option><option>system-ui</option><option>monospace</option><option>Arial</option></select></label>'+[['size','Text size',14,44,1],['leading','Line spacing',1.1,2.5,.05]].map(([k,t,min,max,step])=>'<label>'+t+' <input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+S[k]+'" oninput="this.nextElementSibling.textContent=this.value"><span>'+S[k]+'</span></label>').join('')+[['inline','Show meanings under sentences'],['missing','Underline missing meanings'],['numbers','Show sentence numbers']].map(([k,t])=>'<label><input type="checkbox" id="'+k+'" '+(S[k]?'checked':'')+'> '+t+'</label>').join('')+'<button class="primary" id="apply">Apply</button> <button onclick="closeModal();document.getElementById(\'app\').classList.toggle(\'focus\')">Focus mode</button>')
 for(let k of ['theme','face'])$(k).value=S[k]
-$('apply').onclick=()=>{for(let k of ['theme','face','size','leading','rate'])S[k]=['theme','face'].includes(k)?$(k).value:+$(k).value;for(let k of ['numbers','inline','missing','online'])S[k]=$(k).checked;save();draw();closeModal()}}
+$('apply').onclick=()=>{for(let k of ['theme','face','size','leading'])S[k]=['theme','face'].includes(k)?$(k).value:+$(k).value;for(let k of ['numbers','inline','missing'])S[k]=$(k).checked;save();draw();closeModal()}}
 
 
 function add(docs){if(!docs.length)return;if(S.demo){S.docs=[];S.demo=false}let i=S.docs.length;S.docs.push(...docs);clearFilter();rebuild();jump(i);save();hideNav()}
@@ -169,13 +466,13 @@ function openFiles(){modal('Add documents','<p>Choose multiple files or drop the
 $('upload').onchange=()=>{importFiles([...$('upload').files]);$('upload').value=''}
 document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if(!$('modal').open)importFiles([...e.dataTransfer.files])}
 function packs(){
-modal('Dictionaries','<p>Choose a language pair. Search by name or enter a two or three letter code. The 7910 language codes identify texts. Dictionary availability varies.</p><label>From '+language('l',S.src)+'　To '+language('t',S.target)+'</label><button class="primary" id="apply">Use for new files</button> <button id="all">Apply to all files</button><hr><div id="links"></div><p>Direct URLs are suggested from the language name. If unavailable, check the language page or combined dump. Individual downloads may be large or discontinued. Then import it below. You can also use a tab-separated glossary with one word and meaning per row.</p><button onclick="$(\'pack\').click()">Install TSV, JSONL or .gz…</button> <button onclick="starterFile()">Save starter TSV</button><div id="status"></div><b class="label">Installed pairs</b>'+Object.entries(S.packs).map(([k,v])=>'<div>'+esc(k.replace('|',' → '))+' · '+esc(v)+' rows <button data-pair="'+esc(k)+'" onclick="removePack(this.dataset.pair)">Remove</button></div>').join('')+'<p class="muted">Starter vocabulary · '+Object.keys(seed).join(', ')+' → en. Kaikki data comes from Wiktionary contributors via Wiktextract. Check the source licence before sharing.</p>')
-function links(){let l=$('l').value.toLowerCase(),n=nameOf(l),slug=encodeURIComponent(n.replaceAll(' ','_'));$('links').innerHTML='<a target="_blank" rel="noreferrer" href="https://kaikki.org/dictionary/'+slug+'/kaikki.org-dictionary-'+slug+'.jsonl">Download '+esc(n)+' JSONL ↗</a><br><b>'+esc(n)+'</b> · <a target="_blank" rel="noreferrer" href="https://kaikki.org/dictionary/'+encodeURIComponent(n.replaceAll(' ','_'))+'/index.html">English dictionary download page ↗</a><br><a target="_blank" rel="noreferrer" href="https://kaikki.org/dictionary/">All available languages</a> · <a target="_blank" rel="noreferrer" href="https://kaikki.org/dictionary/rawdata.html">Combined raw dump</a>'}
-$('l').oninput=links;links()
+modal('Languages & glossaries','<p>Search by language name or enter a two or three letter code. The meaning language applies to all documents.</p><label>From '+language('l',S.src)+'　To '+language('t',S.target)+'</label><button class="primary" id="apply">Use for new files</button> <button id="all">Apply to all files</button><hr>'+
+'<p>Import a glossary from this device for the pair above. For TSV, put a word, a tab and its meaning on each line. JSONL and compressed .gz files are also supported.</p><button onclick="$(\'pack\').click()">Import local file…</button> <button onclick="starterFile()">Export starter TSV</button><div id="status"></div><b class="label">Local glossaries</b>'+
+Object.entries(S.packs).map(([k,v])=>'<div>'+esc(k.replace('|',' → '))+' · '+esc(v)+' rows <button data-pair="'+esc(k)+'" onclick="removePack(this.dataset.pair)">Remove</button></div>').join('')+'<p class="muted">Starter vocabulary · '+Object.keys(seed).join(', ')+' → en.</p>')
 function apply(all){let l=lang($('l').value),t=lang($('t').value);S.src=l;S.target=t;if(all)S.docs.forEach(d=>d.lang=l);closeModal();save();rebuild()}
 $('apply').onclick=()=>apply(false);$('all').onclick=()=>apply(true)}
 function starterFile(){let l=lang($('l').value);if(!seed[l])return alert('No built-in starter for this language.');download(l+'-en.tsv',seed[l].replaceAll('|','\n').replaceAll('=','\t'))}
-async function removePack(pair){if(!confirm('Remove this imported dictionary?'))return;await transaction('dict','readwrite',s=>s.delete(IDBKeyRange.bound(pair+'|',pair+'|\uffff')));delete S.packs[pair];cache.clear();save();rebuild();packs()}
+async function removePack(pair){if(!confirm('Remove this local glossary?'))return;await transaction('dict','readwrite',s=>s.delete(IDBKeyRange.bound(pair+'|',pair+'|\uffff')));delete S.packs[pair];cache.clear();save();rebuild();packs()}
 let installing=false
 $('pack').onchange=async()=>{let file=$('pack').files[0];$('pack').value='';if(!file||installing)return
 let l=lang($('l').value),t=lang($('t').value),pair=l+'|'+t,report=s=>{if($('status'))$('status').textContent=s;else toast(s)}
@@ -187,7 +484,7 @@ async function flush(){if(!batch.size)return;await transaction('dict','readwrite
 while(true){let {done,value}=await reader.read();let lines=(tail+(value||'')).split(/\r?\n/);tail=done?'':lines.pop()
 for(let line of lines){if(!line.trim())continue
 let w,m
-if(line.trimStart().startsWith('{')){if(t!=='en')throw Error('Use English (en) for English Wiktionary packs. For other targets import TSV.')
+if(line.trimStart().startsWith('{')){if(t!=='en')throw Error('JSONL glosses use English (en). For other targets import TSV.')
 let j;try{j=JSON.parse(line)}catch{skipped++;continue}if(j.lang_code&&j.lang_code!==l)continue
 w=j.word;m=j.senses?.flatMap(s=>s.glosses||[]).slice(0,4).join(' / ')
 }else [w,m]=line.split('\t')
@@ -208,7 +505,7 @@ parts.push(record(30,[0,32,0x04034b50],...fields),a,b);central.push(record(46,[0
 offset+=30+a.length+b.length;cs+=46+a.length}
 let n=central.length/2
 return new Blob([...parts,...central,record(22,[0,32,0x06054b50],[8,16,n],[10,16,n],[12,32,cs],[16,32,offset])])}
-const credit='Dictionary sources where used • Wiktionary contributors (https://en.wiktionary.org) via Kaikki.org / Wiktextract or live lookup. Selected glosses, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/'
+const credit='For entries derived from Wiktionary, credit the contributors and retain the entry source and CC BY-SA 4.0 licence (https://creativecommons.org/licenses/by-sa/4.0/). Keep the attribution for other imported glossaries.'
 function docx(list){
 let w='http://schemas.openxmlformats.org/wordprocessingml/2006/main',s='<w:document xmlns:w="'+w+'"><w:body>',last
 function para(text,size=22,bold=false,color='213743',keep=false){s+='<w:p><w:pPr>'+(keep?'<w:keepNext/>':'')+(/^[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(text)?'<w:bidi/>':'')+'<w:spacing w:after="90"/></w:pPr><w:r><w:rPr>'+(bold?'<w:b/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/></w:rPr><w:t xml:space="preserve">'+esc(text).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/\n/g,'</w:t><w:br/><w:t>')+'</w:t></w:r></w:p>'}
@@ -219,7 +516,7 @@ if(r.line.note)para(r.line.note,21,false,'905218');para(' ',10)}
 para(credit,16);s+='</w:body></w:document>'
 return zip({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':s})}
 function exportsUI(){let missing=visible.reduce((n,r)=>n+r.words.filter(p=>!meaning(p.k)).length,0)
-modal('Export reading copy','<p>'+visible.length+' visible sentences · '+missing+' word occurrences without local meanings. A dash marks each gap. Online results must be saved first.</p><button class="primary" onclick="output(0)">PDF / Print</button> <button onclick="output(1)">Word DOCX</button> <button onclick="output(2)">HTML</button> <button onclick="output(3)">Plain text</button><hr><button onclick="wordList(false)">Word frequency TSV</button> <button onclick="wordList(true)">Missing words TSV</button><p class="muted">Exports follow your current search and filters. For a PDF select Save as PDF in the print dialog.</p>')}
+modal('Export reading copy','<p>'+visible.length+' visible sentences · '+missing+' terms without meanings. A dash marks each gap.</p><button class="primary" onclick="output(0)">PDF / Print</button> <button onclick="output(1)">Word DOCX</button> <button onclick="output(2)">HTML</button> <button onclick="output(3)">Plain text</button><hr><button onclick="wordList(false)">Term frequency TSV</button> <button onclick="wordList(true)">Missing terms TSV</button><p class="muted">Exports follow your current search and filters. For a PDF select Save as PDF in the print dialog.</p>')}
 function output(mode){if(!visible.length)return alert('No visible sentences');let list=visible;closeModal()
 if(mode===1)return download('Trans-T.docx',docx(list),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
 let last,html='',txt=''
@@ -228,32 +525,39 @@ html+='<div class="block"><div class="sentence" dir="auto">'+esc(r.line.s)+'</di
 txt+=[r.line.s,r.line.tr,...r.words.map(p=>p.w+' — '+(meaning(p.k)||'—')),r.line.note].filter(Boolean).join('\n')+'\n\n'}
 html+=el('small',credit)
 if(mode===3)return download('Trans-T.txt',txt+credit)
-if(mode===2)return download('Trans-T-reading.html','<!doctype html><meta charset="utf-8"><title>Trans-T</title><style>body{max-width:780px;margin:4% auto;padding:16px;font:18px/1.6 Georgia;color:#18353d}.block{margin-bottom:30px;break-inside:avoid}.gloss{display:flex;flex-wrap:wrap;gap:14px}.pair,small,.translation,.note{font:14px/1.6 system-ui}.pair strong{display:block;color:#107465}.translation{color:#678}.note{color:#975}</style>'+html,'text/html')
+if(mode===2)return download('Trans-T-reading.html','<!doctype html><meta charset="utf-8"><title>Trans-T</title><style>body{max-width:780px;margin:4% auto;padding:16px;font:18px/1.6 Georgia;color:#18353d}.block{margin-bottom:30px;break-inside:avoid}.gloss{display:flex;flex-wrap:wrap;gap:14px}.pair,small,.translation,.note{font:14px/1.6 system-ui}.pair strong{display:block;color:#107465;white-space:pre-wrap}.sentence{white-space:pre-wrap}.translation{color:#678}.note{color:#975}</style>'+html,'text/html')
 $('print').innerHTML=html;window.print()}
 window.onafterprint=()=>$('print').innerHTML=''
 function frequencies(){let a=new Map();for(let r of visible)for(let p of r.words)a.set(p.k,(a.get(p.k)||0)+1);return [...a].sort((a,b)=>b[1]-a[1])}
 function tsv(name,rows){download(name+'.tsv',rows.map(a=>a.map(x=>String(x).replace(/[\r\n\t]/g,' ').replace(/^[=+@-]/,"'$&")).join('\t')).join('\n'))}
-function wordList(missing){tsv(missing?'Missing':'Frequency',frequencies().filter(([k])=>!missing||!meaning(k)).map(([k,n])=>[k.split('|')[2],meaning(k),k.split('|')[0],S.target,n]))}
+function wordList(missing){tsv(missing?'Missing':'Frequency',frequencies().filter(([k])=>!missing||!meaning(k)).map(([k,n])=>[term(k).w,meaning(k),term(k).l,S.target,n]))}
 function stats(){let a=frequencies(),n=a.reduce((x,v)=>x+v[1],0),hits=a.reduce((x,[k,v])=>x+(meaning(k)?v:0),0)
-modal('Reading statistics','<div class="box">'+visible.length+' sentences · '+n+' words · '+a.length+' distinct words<br>'+Math.round(100*hits/(n||1))+'% dictionary coverage · '+Math.ceil(n/180)+' min at 180 wpm</div><b class="label">Most frequent in this view</b>'+a.slice(0,30).map(([k,n])=>'<div><strong>'+esc(k.split('|')[2])+'</strong> × '+n+'　'+esc(meaning(k))+'</div>').join(''))}
-function vocab(){modal('Vocabulary','<input class="wide" id="q" placeholder="Search words or meanings"><button onclick="exportVocab()">Export vocabulary TSV</button><div id="list"></div>')
-$('q').oninput=()=>{$('list').innerHTML=Object.entries(S.words).filter(([k,v])=>(k+' '+v.m).toLowerCase().includes($('q').value.toLowerCase())).map(([k,v])=>'<hr><button data-key="'+esc(k)+'" onclick="inspect(this.dataset.key)">'+esc(k.split('|')[2])+'</button> '+esc(v.m||meaning(k))+'<br><small>'+esc(k.split('|').slice(0,2).join(' → '))+' · '+esc(v.status)+'</small>').join('')||'Select a word and save it to start.'};$('q').oninput()}
-function inspect(k){closeModal();hideNav();pick=k;side();showSide()}
-function exportVocab(){tsv('Vocabulary',Object.entries(S.words).map(([k,v])=>[k.split('|')[2],meaning(k),...k.split('|').slice(0,2),v.status]))}
+modal('Reading statistics','<div class="box">'+visible.length+' sentences · '+n+' terms · '+a.length+' distinct terms<br>'+Math.round(100*hits/(n||1))+'% with meanings · '+Math.ceil(n/180)+' min at 180 wpm</div><b class="label">Most frequent in this view</b>'+a.slice(0,30).map(([k,n])=>'<div><strong>'+esc(term(k).w)+'</strong> × '+n+'　'+esc(meaning(k))+'</div>').join(''))}
+function vocab(){modal('Vocabulary','<input class="wide" id="q" placeholder="Search terms or meanings"><button onclick="enterTerm()">Enter text</button> <button onclick="exportVocab()">Export vocabulary TSV</button><div id="list"></div>')
+$('q').oninput=()=>{$('list').innerHTML=Object.entries(S.words).filter(([k,v])=>(k+' '+v.m).toLowerCase().includes($('q').value.toLowerCase())).map(([k,v])=>'<hr><button class="term" dir="auto" data-key="'+esc(k)+'" onclick="inspect(this.dataset.key)">'+esc(term(k).w)+'</button> '+esc(v.m||meaning(k))+'<br><small>'+esc([term(k).l,term(k).t].join(' → '))+' · '+esc(v.status)+'</small>').join('')||'Save a word or selected text to start.'};$('q').oninput()}
+function inspect(k){closeModal();openTerm(k)}
+function exportVocab(){tsv('Vocabulary',Object.entries(S.words).map(([k,v])=>[term(k).w,meaning(k),term(k).l,term(k).t,v.status]))}
 function review(){let cards=Object.keys(S.words).filter(k=>S.words[k].status==='saved'&&meaning(k));for(let i=cards.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
-function next(){let k=cards.shift();if(!k)return modal('Flashcards','No more cards. Save words with meanings to practise them.')
-modal('Flashcards','<small>'+esc(k.split('|')[0])+' → '+esc(k.split('|')[1])+' · '+cards.length+' remaining</small><div class="box"><h2>'+esc(k.split('|')[2])+'</h2><div hidden id="answer">'+esc(meaning(k))+'</div></div><button onclick="$(\'answer\').hidden=false">Reveal</button> <button id="again">Again</button> <button id="known" class="primary">Known</button>')
+function next(){let k=cards.shift();if(!k)return modal('Flashcards','No more cards. Save terms with meanings to practise them.')
+modal('Flashcards','<small>'+esc(term(k).l)+' → '+esc(term(k).t)+' · '+cards.length+' remaining</small><div class="box"><h2 class="term" dir="auto">'+esc(term(k).w)+'</h2><div hidden id="answer">'+esc(meaning(k))+'</div></div><button onclick="$(\'answer\').hidden=false">Reveal</button> <button id="again">Again</button> <button id="known" class="primary">Known</button>')
 $('again').onclick=()=>{cards.push(k);next()};$('known').onclick=()=>{S.words[k].status='known';save();draw();next()}}
 next()}
-function help(){modal('Trans-T','<p>Set the source language before importing. Change individual files with Edit. Select the sentence number to bookmark, or press ↑ / ↓ to navigate. Press Esc to exit focus mode.</p><p>Saved vocabulary, documents and notes stay in this browser profile. Backups exclude imported dictionaries. Keep the original packs.</p><button onclick="download(\'Trans-T-backup.json\',JSON.stringify({...S,packs:{}}))">Back up workspace</button> <button onclick="$(\'restore\').click()">Restore…</button><input id="restore" type="file" hidden><hr><small>Trans-T • based on OmegaT 5.8.0 Beta. GPL v3 or later. '+credit+'</small>')
-$('restore').onchange=async e=>{let a=JSON.parse(await e.target.files[0].text());lang(a.src);lang(a.target);for(let d of a.docs){lang(d.lang);if(!Array.isArray(d.lines)||!d.lines.every(x=>typeof x.s==='string'))throw Error('Invalid backup')}for(let k of Object.keys(a.words))if(!/^[a-z]{2,3}\|[a-z]{2,3}\|.+$/.test(k))throw Error('Invalid word')
-if(confirm('Replace documents and vocabulary with this backup?')){S={...a,packs:S.packs,online:false};clearFilter();rebuild();save();closeModal()}}}
-document.onkeydown=e=>{if($('modal').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Escape'){$('app').classList.remove('focus');hideNav();$('side').classList.remove('open')}if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();move(e.key==='ArrowDown'?1:-1)}}
+function help(){modal('Trans-T','<p>Set the source language before importing. Change individual files with Edit. Click a word or select any part of the source text, then choose Meaning. You can include punctuation, spaces and parts of adjacent words. Select the sentence number to bookmark, or press ↑ / ↓ to navigate. Press Esc to exit focus mode.</p><p>Saved vocabulary, documents and notes stay in this browser profile. Backups exclude imported glossaries. Keep the original files.</p><button onclick="download(\'Trans-T-backup.json\',JSON.stringify({...S,packs:{}}))">Back up workspace</button> <button onclick="$(\'restore\').click()">Restore…</button><input id="restore" type="file" hidden><hr><small>Trans-T • based on OmegaT 5.8.0 Beta. GPL v3 or later. '+credit+'</small>')
+$('restore').onchange=async e=>{let a=JSON.parse(await e.target.files[0].text());lang(a.src);lang(a.target);for(let d of a.docs){lang(d.lang);if(!Array.isArray(d.lines)||!d.lines.every(x=>typeof x.s==='string'))throw Error('Invalid backup')}for(let k of Object.keys(a.words))term(k)
+if(confirm('Replace documents and vocabulary with this backup?')){S=localState({...a,packs:S.packs});clearFilter();rebuild();save();closeModal()}}}
+document.onkeydown=e=>{if($('modal').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Escape'){$('app').classList.remove('focus');hideNav();$('side').classList.remove('open')}if(!e.shiftKey&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();move(e.key==='ArrowDown'?1:-1)}}
 window.addEventListener('error',e=>alert(e.message))
 window.addEventListener('unhandledrejection',e=>alert(e.reason?.message||e.reason))
+// Older workspaces may still have preferences for discontinued services.
+function localState(state){
+  delete state.online
+  delete state.rate
+  for(let d of state.docs||[])for(let line of d.lines)line.s=line.s.replace(/\r\n?/g,'\n')
+  return state
+}
 async function init(){let prev
 try{prev=await transaction('state','readonly',s=>s.get('book'))}catch{toast('Local storage unavailable. Use backups.')}
-if(prev)S=prev;else{S.demo=true;S.docs=[doc('La ventana','La niña lee un libro junto a la ventana. Fuera, llueve suavemente. El gato duerme sobre la mesa.'),doc('Después de la lluvia','La luz del sol entra por la ventana. Después, la niña abre la puerta.')]}
+if(prev)S=localState(prev);else{S.demo=true;S.docs=[doc('La ventana','La niña lee un libro junto a la ventana. Fuera, llueve suavemente. El gato duerme sobre la mesa.'),doc('Después de la lluvia','La luz del sol entra por la ventana. Después, la niña abre la puerta.')]}
 rebuild();if(S.pos)$('r'+current()?.n)?.scrollIntoView({block:'center'})}
 init()
 </script>

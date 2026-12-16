@@ -68,11 +68,6 @@ public class SpellcheckerConfigurationPanel extends javax.swing.JPanel {
         languageList = new javax.swing.JList<>();
         jPanel4 = new javax.swing.JPanel();
         uninstallButton = new javax.swing.JButton();
-        jPanel5 = new javax.swing.JPanel();
-        dictionaryUrlLabel = new javax.swing.JLabel();
-        dictionaryUrlTextField = new javax.swing.JTextField();
-        jPanel6 = new javax.swing.JPanel();
-        installButton = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         setLayout(new javax.swing.BoxLayout(this, javax.swing.BoxLayout.PAGE_AXIS));
@@ -124,23 +119,6 @@ public class SpellcheckerConfigurationPanel extends javax.swing.JPanel {
 
         detailPanel.add(jPanel3, java.awt.BorderLayout.CENTER);
 
-        jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 10, 10));
-        jPanel5.setLayout(new java.awt.BorderLayout());
-
-        org.openide.awt.Mnemonics.setLocalizedText(dictionaryUrlLabel, OStrings.getString("GUI_SPELLCHECKER_URL_LABEL")); // NOI18N
-        jPanel5.add(dictionaryUrlLabel, java.awt.BorderLayout.NORTH);
-        jPanel5.add(dictionaryUrlTextField, java.awt.BorderLayout.CENTER);
-
-        jPanel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 0, 0, 0));
-        jPanel6.setLayout(new java.awt.BorderLayout());
-
-        org.openide.awt.Mnemonics.setLocalizedText(installButton, OStrings.getString("GUI_SPELLCHECKER_INSTALLBUTTON")); // NOI18N
-        jPanel6.add(installButton, java.awt.BorderLayout.WEST);
-
-        jPanel5.add(jPanel6, java.awt.BorderLayout.SOUTH);
-
-        detailPanel.add(jPanel5, java.awt.BorderLayout.SOUTH);
-
         add(detailPanel);
     }// </editor-fold>//GEN-END:initComponents
 
@@ -148,17 +126,12 @@ public class SpellcheckerConfigurationPanel extends javax.swing.JPanel {
     javax.swing.JCheckBox autoSpellcheckCheckBox;
     private javax.swing.JLabel contentLabel;
     javax.swing.JPanel detailPanel;
-    private javax.swing.JLabel dictionaryUrlLabel;
-    javax.swing.JTextField dictionaryUrlTextField;
     javax.swing.JButton directoryChooserButton;
     private javax.swing.JLabel directoryLabel;
     javax.swing.JTextField directoryTextField;
-    javax.swing.JButton installButton;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel8;
     javax.swing.JList<String> languageList;
     private javax.swing.JScrollPane languageScrollPane;
