@@ -166,6 +166,8 @@ internal sealed class ReaderWindow : Form
         store = new StudyStore(data);
         if(existing) store.Backup(false);
         Text = "Trans-T — Reading room"; Width = 1280; Height = 850;
+        using (var iconStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Trans-T.ico")!)
+        using (var icon = new Icon(iconStream)) Icon = (Icon)icon.Clone();
         MinimumSize = new Size(700, 500);
         Controls.Add(web);
         Shown += async (_, _) => await StartAsync();
@@ -184,6 +186,9 @@ internal sealed class ReaderWindow : Form
             string path = Path.Combine(assets, "Trans-T.html");
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Trans-T.html")!)
             using (var file = File.Create(path)) stream.CopyTo(file);
+            Directory.CreateDirectory(Path.Combine(assets,"branding"));
+            using (var logo = Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.jpg")!)
+            using (var target = File.Create(Path.Combine(assets,"branding","logo.jpg"))) logo.CopyTo(target);
             foreach (string name in new[] { "ISO-CODES-NOTICE.txt", "LGPL-2.1.txt", "GPL.txt", "ThirdPartyNotices.txt" })
             {
                 using var source = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);

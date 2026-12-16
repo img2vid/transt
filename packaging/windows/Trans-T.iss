@@ -17,6 +17,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\Trans-T.exe
+SetupIconFile=Desktop\Trans-T.ico
 OutputDir=..\..\dist
 OutputBaseFilename=Trans-T-Setup-x64
 Compression=lzma2/fast

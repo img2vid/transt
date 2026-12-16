@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>Trans-T</AssemblyName>
+    <ApplicationIcon>Trans-T.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
@@ -18,6 +19,8 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.22" />
     <PackageReference Include="PdfPig" Version="0.1.11" />
     <EmbeddedResource Include="../../../Trans-T.html" LogicalName="Trans-T.html" />
+    <EmbeddedResource Include="../../../branding/logo.jpg" LogicalName="logo.jpg" />
+    <EmbeddedResource Include="Trans-T.ico" LogicalName="Trans-T.ico" />
     <EmbeddedResource Include="../../../ISO-CODES-NOTICE.txt" LogicalName="ISO-CODES-NOTICE.txt" />
     <EmbeddedResource Include="../../../LGPL-2.1.txt" LogicalName="LGPL-2.1.txt" />
     <EmbeddedResource Include="../../../release/OmegaT-license.txt" LogicalName="GPL.txt" />

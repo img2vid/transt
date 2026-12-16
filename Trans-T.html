@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'">
-<title>Trans-T • Reading room</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: file:; base-uri 'none'; object-src 'none'">
+<title>Trans-T • Reading room</title><link rel="icon" href="branding/logo.jpg">
 <style>
 *{box-sizing:border-box}body{--paper:#fcfaf5;--card:white;--ink:#172e36;--dim:#61737a;--line:#dfe4df;--accent:#126f64;--tint:#dff1e9;--gold:#a55c12;margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,sans-serif}
 body.dark{--paper:#162329;--card:#1e3038;--ink:#eff4ef;--dim:#afc3ca;--line:#354952;--accent:#77dcca;--tint:#24473f;--gold:#ffc97a}body.sepia{--paper:#f4e5ca;--card:#fff3df;--line:#dfcbab;--ink:#473727}
@@ -72,13 +72,33 @@ header{padding:10px 16px}
 @media(max-width:740px){#bibleBar{padding:6px 10px}#bibleBar .flex,.verseActions{gap:4px}#bibleBar button,.verseActions button{font-size:12px;padding:5px 7px}.verseGrid button{min-width:34px}}
 @media(max-height:580px){#bibleBar{max-height:24vh;overflow:auto}.verseActions{position:static}}
 .aligned{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:2px 4px 5px 0;max-width:100%;line-height:1.45;text-decoration:none}.aligned.saved .base{border-bottom:2px solid #d79945}.under{font:14px/1.35 system-ui;color:var(--accent,#107465);white-space:pre-wrap;user-select:none;-webkit-user-select:none;max-width:min(19em,100%);overflow-wrap:anywhere}.base{max-width:100%;overflow-wrap:anywhere}
+
+.logo{display:flex;align-items:center;gap:10px;font:700 23px system-ui;letter-spacing:-.8px}.logo img{width:64px;height:64px;object-fit:contain;border-radius:12px}.logo small{display:block;font:11px system-ui;letter-spacing:0}
+.toolGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}.toolGrid button{text-align:start;white-space:normal}.toolTable{width:100%;border-collapse:collapse;font-size:13px}.toolTable td,.toolTable th{padding:7px;border-bottom:1px solid var(--line);text-align:start;overflow-wrap:anywhere}.toolTable th{background:var(--tint)}.toolTableWrap{overflow:auto;max-height:52vh}.toolsTitle{display:flex;align-items:center;gap:10px}.toolsTitle img{width:48px;border-radius:8px}.toolMeta{font-size:12px;color:var(--dim)}
+body.studioContrast{--paper:#fff;--card:#fff;--ink:#080808;--dim:#222;--line:#888;--accent:#004d50;--tint:#e1f5ef}
+body.studioCompact .row{margin:3px 0;padding-top:5px;padding-bottom:5px}
+body.studioWide article{max-width:1300px}body.studioNarrow article{max-width:520px}
+body.studioNoNotes #page .note{display:none}body.studioNoTranslations #page .translation{display:none}
+body.studioNoHighlights #page .saved{text-decoration:none}body.studioNoHighlights #page .known{color:inherit}
+body.studioCentre #page .sentence{text-align:center}body.studioJustify #page .sentence{text-align:justify}
+body.studioRtl #page .sentence{direction:rtl}body.studioLtr #page .sentence{direction:ltr}
+body.studioLargeGloss .under,body.studioLargeGloss .pair{font-size:19px}
+body.studioLargeNote #page .note{font-size:19px}body.studioLargeTranslation #page .translation{font-size:21px}
+body.studioNoGloss #page .gloss,body.studioNoGloss #page .under{display:none}
+body.studioStrongSource #page .sentence{font-weight:bold}body.studioLetterSpace #page .sentence{letter-spacing:.07em}
+body.studioNoMotion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+body.studioNoTooltip #tip{display:none!important}
+body.studioQuiet #page .row:not(.current){opacity:.45}
+body.studioNoBookmark #page .num{visibility:hidden}
+body.studioBlue nav{background:#11345b}body.studioLargeNav nav button{font-size:17px}
+body.studioLargeControls header button,body.studioLargeControls footer button{font-size:17px}
 </style>
 <div id="app">
-<nav><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#90e0c4" d="M2 5Q10 3 17 9V33Q10 27 2 29Z"/><path fill="#fff" d="M34 5Q26 3 19 9V33Q26 27 34 29Z"/><path fill="#edac62" d="M24 5V18L27 15L30 17V3Z"/></svg>Trans-T</div>
+<nav><div class="logo"><img src="branding/logo.jpg" alt="Trans-T" width="80" height="80"><span>Trans-T<small>Reading &amp; study</small></span></div>
 <button class="primary" onclick="openFiles()">＋　Add documents</button><button onclick="paste()">＋　Paste text</button>
 <button id="bibleToggle" onclick="S.bibleMode?closeBible():openBible()">✝　Bible mode</button>
 <div class="flex"><b class="label grow">Reading order</b><button onclick="manage()">Edit</button></div><div id="files"></div>
-<div style="margin-top:auto"></div><b class="label">Study tools</b>
+<div style="margin-top:auto"></div><b class="label">Study tools</b><button class="primary" onclick="studyCentre()">✦　Study Centre</button>
 <button onclick="dashboard()">◫　My languages</button><button onclick="notebook()">✎　Notebook</button><button onclick="packs()">▤　Languages &amp; glossaries</button><button onclick="vocab()">☆　Vocabulary</button><button onclick="review()">↻　Flashcards</button><button onclick="stats()">▥　Reading statistics</button><button onclick="help()">?　Help &amp; backup</button>
 </nav>
 <section>
@@ -102,7 +122,7 @@ header{padding:10px 16px}
 <input type="file" hidden multiple id="upload"><input type="file" hidden id="pack">
 <script>
 'use strict';
-// Trans-T, GPL-3.0-or-later. Documents and meanings stay in this browser unless exported.
+// Trans-T, GPL-3.0-or-later. Desktop data uses SQLite; browser fallback uses IndexedDB.
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const el=(tag,html)=>'<'+tag+'>'+html+'</'+tag+'>'
 let timer
@@ -950,6 +970,7 @@ function bibleTools(){
   }
 }
 function rebuild(){
+  repeatCache=null
   bibleControls()
   collectAnnotations(S.docs,S.target)
   let scope=$('scope').value
@@ -1063,11 +1084,11 @@ function matchesFilter(r,f){
   }
 }
 function draw(){
-  document.body.className=S.theme
+  document.body.className=[S.theme,...Object.keys(S.studyViews||{}).filter(k=>S.studyViews[k]&&studyViews.some(v=>v[0]===k))].join(' ')
   for(let p of ['size','leading','face'])document.body.style.setProperty('--'+p,S[p]+(p==='size'?'px':''))
   let q=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex,scope=S.bibleMode?'':$('scope').value
   visible=rows.filter(r=>{
-    if(scope&&scope!==r.d.id||!matchesFilter(r,f))return false
+    if(scope&&scope!==r.d.id||!matchesFilter(r,f)||studyRowFilter&&!studyRowFilter(r))return false
     if(!q)return true
     return [r.line.s,r.line.ref,r.memo.tr,r.memo.note,r.memo.tags].some(x=>x?.toLowerCase().includes(q))||
       r.words.some(p=>[meaning(p.k),S.words[p.k]?.tags].some(x=>x?.toLowerCase().includes(q)))
@@ -1137,7 +1158,7 @@ function select(r,scroll=false){
   footer()
   save()
 }
-function clearFilter(){$('search').value='';$('filter').selectedIndex=0;$('scope').value=''}
+function clearFilter(){studyRowFilter=null;$('search').value='';$('filter').selectedIndex=0;$('scope').value=''}
 function jump(i){
   hideNav()
   if(S.bibleMode)closeBible()
@@ -1707,7 +1728,7 @@ if(S.bibleMode){
 }
 closeModal()
 if(mode===1)return download('Trans-T.docx',docx(list),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-let last,html='',txt=''
+let last,html='<div style="font:700 20px system-ui;margin-bottom:16px">Trans-T · Reading copy</div>',txt='Trans-T · Reading copy\n'
 for(let r of list){if(last!==(r.d.bible?r.d.name:r.d)){html+=el('h2',esc(r.d.name));txt+='\n'+r.d.name+'\n\n';last=r.d.bible?r.d.name:r.d}
 html+='<div class="block">'+(r.d.bible?el('small',esc(r.line.ref+' · '+codeName(r.d.lang))):'')+renderSource(r,false)+extra(r,true)+'</div>'
 txt+=[sourceText(r),r.memo.tr,...r.words.map(p=>p.w+' — '+(meaning(p.k)||'—')),r.memo.note].filter(Boolean).join('\n')+'\n\n'}
@@ -1894,7 +1915,7 @@ function mergeStudy(a,workspace=false){
       let old=S.verses[k]
       studyChange('verses',k,{s:old?.s||v.s,star:!!(v.star||old?.star),read:!!(v.read||old?.read)})
     }
-    for(let field of ['src','target','docs','pos','demo','bibleMode','bible','stack','stackOrder','wordView','numbers','inline','hideSaved','missing','encoding','theme','face','size','leading']){
+    for(let field of ['src','target','docs','pos','demo','bibleMode','bible','stack','stackOrder','wordView','numbers','inline','hideSaved','missing','encoding','theme','face','size','leading','studyViews','studyGoal','studyCollections']){
       if(field in a)S[field]=a[field]
     }
     S.demo=!!a.demo
@@ -1942,7 +1963,7 @@ function databaseHeader(){
   let marks={}
   for(let [k,v] of Object.entries(S.verses))if(v.star||v.read)marks[k]={star:!!v.star,read:!!v.read}
   let header={...studyData(),format:'Trans-T databases 1',marks,positions:readingInfo()}
-  for(let f of ['src','target','editions','bible','stack','stackOrder','wordView','theme','face','size','leading','inline','hideSaved','missing','numbers','encoding']){
+  for(let f of ['src','target','editions','bible','stack','stackOrder','wordView','theme','face','size','leading','inline','hideSaved','missing','numbers','encoding','studyViews','studyGoal','studyCollections']){
     if(f in S)header[f]=S[f]
   }
   return header
@@ -2042,7 +2063,7 @@ async function restoreDatabase(file,confirmImport=true){
   }
   S.positions={...a.positions,...S.positions}
   for(let d of S.docs)attachProgress(d)
-  for(let f of ['src','target','bible','stack','stackOrder','wordView','theme','face','size','leading','inline','hideSaved','missing','numbers','encoding']){
+  for(let f of ['src','target','bible','stack','stackOrder','wordView','theme','face','size','leading','inline','hideSaved','missing','numbers','encoding','studyViews','studyGoal','studyCollections']){
     if(f in a)S[f]=a[f]
   }
   cache.clear()
@@ -2077,7 +2098,7 @@ function databaseActions(){
 }
 
 function help(){
-  modal('Help & backup',(desktop?'<div class="box"><strong>Desktop SQLite storage</strong><p>Data is independent of browser history and cookies. Local daily backups retain seven snapshots. To move data from the old reader, export both workspace and database backups in the original browser, then restore both here.</p><button onclick="nativeCall(\'folder\')">Open data folder</button> <button onclick="nativeCall(\'legacy\')">Open old browser reader</button> <button onclick="nativeCall(\'backup\').then(()=>toast(\'SQLite snapshot saved\')).catch(e=>alert(e.message))">Create SQLite snapshot</button></div>':'')+'<p>Click a word or drag over characters to save a meaning. Use <b>Notes</b> for a sentence. Your <b>Notebook</b> and <b>Vocabulary</b> work even with an empty reading room.</p>'+
+  modal('Help & backup','<div class="toolsTitle"><img src="branding/logo.jpg" alt="Trans-T"><strong>Trans-T · Offline reading and study</strong></div>'+(desktop?'<div class="box"><strong>Desktop SQLite storage</strong><p>Data is independent of browser history and cookies. Local daily backups retain seven snapshots. To move data from the old reader, export both workspace and database backups in the original browser, then restore both here.</p><button onclick="nativeCall(\'folder\')">Open data folder</button> <button onclick="nativeCall(\'legacy\')">Open old browser reader</button> <button onclick="nativeCall(\'backup\').then(()=>toast(\'SQLite snapshot saved\')).catch(e=>alert(e.message))">Create SQLite snapshot</button></div>':'')+'<p>Click a word or drag over characters to save a meaning. Use <b>Notes</b> for a sentence. Your <b>Notebook</b> and <b>Vocabulary</b> work even with an empty reading room.</p>'+
     '<div class="box"><strong>All databases without the books</strong><p>Back up every language pair, your meanings, examples, notebook, review history, imported glossaries, Bible bookmarks and reading progress. Your documents and pasted Bible verses stay out of this file.</p>'+
     '<button id="dbSave" class="primary">Back up databases</button> <button id="dbRestore">Restore databases…</button><input type="file" accept=".ttdb" id="dbFile" hidden><div role="status" id="dbStatus"></div></div>'+
     '<p class="muted">Restore merges your data, keeps your current meanings and applies the saved reading preferences. Import your original texts separately. Saved terms, examples and sentences attached to notes are included.</p>'+
@@ -2111,6 +2132,238 @@ document.onkeydown=e=>{
 }
 window.addEventListener('error',e=>alert(e.message))
 window.addEventListener('unhandledrejection',e=>alert(e.reason?.message||e.reason))
+
+// Study Centre: reusable reports, explicit filters, export presets and local tools.
+let studyRowFilter=null
+const studyViews=[
+ ['studioContrast','High-contrast reading'],['studioCompact','Compact sentence spacing'],['studioWide','Wide reading column'],['studioNarrow','Narrow reading column'],
+ ['studioNoNotes','Hide notes in reader'],['studioNoTranslations','Hide translations in reader'],['studioNoHighlights','Hide vocabulary highlighting'],
+ ['studioCentre','Centre source text'],['studioJustify','Justify source text'],['studioRtl','Force right-to-left source'],['studioLtr','Force left-to-right source'],
+ ['studioLargeGloss','Large word meanings'],['studioLargeNote','Large notes'],['studioLargeTranslation','Large translations'],['studioNoGloss','Hide all word glosses'],
+ ['studioStrongSource','Bold source text'],['studioLetterSpace','Extra letter spacing'],['studioNoMotion','Disable motion'],['studioNoTooltip','Disable hover tooltips'],
+ ['studioQuiet','Dim inactive sentences'],['studioNoBookmark','Hide bookmark controls'],['studioBlue','Blue navigation theme'],['studioLargeNav','Large navigation buttons'],['studioLargeControls','Large reader buttons']
+]
+const rowPresets=[
+ ['Fully explained sentences',r=>r.words.length>0&&r.words.every(p=>meaning(p.k))],
+ ['Partly explained sentences',r=>r.words.some(p=>meaning(p.k))&&r.words.some(p=>!meaning(p.k))],
+ ['Sentences with no meanings',r=>r.words.length>0&&r.words.every(p=>!meaning(p.k))],
+ ['Sentences with overlapping entries',r=>r.parts.some(p=>(p.choices||[]).length>1)],
+ ['Sentences with exact selections',r=>r.hits.some(p=>term(p.k).literal)],
+ ['Sentences with learnt terms',r=>r.words.some(p=>S.words[p.k]?.status==='known')],
+ ['Sentences with both learnt and unlearnt terms',r=>r.words.some(p=>S.words[p.k]?.status==='known')&&r.words.some(p=>S.words[p.k]?.status==='saved')],
+ ['Sentences with tags',r=>!!r.memo.tags],
+ ['Sentences with earlier note versions',r=>!!r.memo.history?.length],
+ ['Bookmarked but unread',r=>r.line.star&&!r.line.read],
+ ['Read but untranslated',r=>r.line.read&&!r.memo.tr],
+ ['Translated but unread',r=>!!r.memo.tr&&!r.line.read],
+ ['Translations without notes',r=>!!r.memo.tr&&!r.memo.note],
+ ['Notes without translations',r=>!!r.memo.note&&!r.memo.tr],
+ ['Long sentences (40+ words)',r=>r.tokens.filter(p=>p.k).length>=40],
+ ['Short sentences (1–5 words)',r=>r.tokens.filter(p=>p.k).length>0&&r.tokens.filter(p=>p.k).length<=5],
+ ['Questions',r=>/[?？؟]/u.test(r.line.s)],
+ ['Sentences with numbers',r=>/\p{N}/u.test(r.line.s)],
+ ['Sentences with Latin and non-Latin text',r=>/\p{Script=Latin}/u.test(r.line.s)&&[...r.line.s].some(x=>/\p{L}/u.test(x)&&!/\p{Script=Latin}/u.test(x))],
+ ['Sentences containing punctuation',r=>/\p{P}/u.test(r.line.s)],
+ ['Repeated sentences',r=>studyRepeated().has(r.memoKey)],
+ ['Bible verses with no pasted text',r=>r.d.bible&&!r.line.s],
+ ['Bible verses with text',r=>r.d.bible&&!!r.line.s],
+ ['Bible verses with translation and notes',r=>r.d.bible&&!!r.memo.tr&&!!r.memo.note]
+]
+let repeatCache=null
+function studyRepeated(){
+  if(repeatCache)return repeatCache
+  let seen=new Set(),again=new Set()
+  for(let r of rows){if(seen.has(r.memoKey))again.add(r.memoKey);seen.add(r.memoKey)}
+  return repeatCache=again
+}
+function studyFilterAt(i){
+  closeModal();clearFilter();repeatCache=null
+  studyRowFilter=rowPresets[i][1];draw()
+  toast(rowPresets[i][0]+' · '+visible.length+' matching lines')
+}
+function studyReset(){closeModal();clearFilter();draw()}
+function reportRows(list){return list.map(r=>[r.d.name,r.line.ref||r.i+1,r.d.lang,r.line.s,r.memo.tr||'',r.memo.note||''])}
+function reportWords(entries){return entries.map(([k,v])=>[term(k).w,v.m||'',pairLabel(pairOf(k)),v.status==='known'?'Learnt':'Unlearnt',v.tags||'',v.example||''])}
+function wordReport(pred){return reportWords(Object.entries(S.words).filter(([k,v])=>pred(k,v)))}
+function noteReport(pred){return Object.entries(S.notes).filter(([k,v])=>pred(k,v)).map(([k,v])=>[term(k).w,pairLabel(pairOf(k)),v.tr||'',v.note||'',v.tags||'',v.history?.length||0])}
+const wordHeaders=['Term','Meaning','Language pair','Status','Tags','Example']
+const noteHeaders=['Sentence / reference','Language pair','Translation','Note','Tags','Versions']
+const rowHeaders=['Document','Line / verse','Language','Source','Translation','Note']
+function wordCounts(list=rows){
+ let map=new Map()
+ for(let r of list)for(let p of r.words)map.set(p.k,(map.get(p.k)||0)+1)
+ return map
+}
+function documentMetrics(d){
+ let list=rows.filter(r=>r.d===d),tokens=list.flatMap(r=>r.words)
+ return [d.name,nameOf(d.lang),list.length,list.filter(r=>r.line.read).length,list.filter(r=>r.line.star).length,list.filter(r=>r.memo.tr).length,list.filter(r=>r.memo.note).length,tokens.length,tokens.filter(p=>meaning(p.k)).length]
+}
+function tagRows(kind){let map=new Map();for(let v of Object.values(S[kind]))for(let tag of (v.tags||'').split(',').map(x=>x.trim()).filter(Boolean))map.set(tag,(map.get(tag)||0)+1);return [...map].sort((a,b)=>b[1]-a[1])}
+const reports=[
+ ['Vocabulary with no saved meaning',wordHeaders,()=>wordReport((k,v)=>!v.m)],
+ ['Vocabulary without examples',wordHeaders,()=>wordReport((k,v)=>!v.example)],
+ ['Vocabulary without tags',wordHeaders,()=>wordReport((k,v)=>!v.tags)],
+ ['Exact-text vocabulary',wordHeaders,()=>wordReport(k=>term(k).literal)],
+ ['Multiword expressions',wordHeaders,()=>wordReport(k=>/\s/u.test(term(k).w))],
+ ['Single-grapheme entries',wordHeaders,()=>wordReport(k=>[...segment(term(k).l,'grapheme').segment(term(k).w)].length===1)],
+ ['Entries containing digits',wordHeaders,()=>wordReport(k=>/\p{N}/u.test(term(k).w))],
+ ['Entries containing punctuation',wordHeaders,()=>wordReport(k=>/\p{P}/u.test(term(k).w))],
+ ['Long saved expressions',wordHeaders,()=>wordReport(k=>term(k).w.length>=20)],
+ ['Terms never manually revised',wordHeaders,()=>wordReport((k,v)=>!v.reviews)],
+ ['Terms manually revised 5+ times',wordHeaders,()=>wordReport((k,v)=>v.reviews>=5)],
+ ['Terms with multiple meaning lines',wordHeaders,()=>wordReport((k,v)=>/\n/.test(v.m||''))],
+ ['Terms saved in the last 24 hours',wordHeaders,()=>wordReport((k,v)=>Date.now()-(v.updated||0)<86400000)],
+ ['Terms saved in the last 7 days',wordHeaders,()=>wordReport((k,v)=>Date.now()-(v.updated||0)<604800000)],
+ ['Vocabulary used in multiple documents',wordHeaders,()=>{let map=new Map();for(let r of rows)for(let p of r.words){if(!map.has(p.k))map.set(p.k,new Set());map.get(p.k).add(r.d.id)}return wordReport(k=>(map.get(k)?.size||0)>1)}],
+ ['Vocabulary with identical source and meaning',wordHeaders,()=>wordReport((k,v)=>term(k).w.trim()===v.m?.trim())],
+ ['Same spelling across language pairs',['Spelling','Pairs','Meanings'],()=>{let map=new Map();for(let [k,v] of Object.entries(S.words)){let w=term(k).w;if(!map.has(w))map.set(w,[]);map.get(w).push([pairOf(k),v.m])}return [...map].filter(([,a])=>new Set(a.map(x=>x[0])).size>1).map(([w,a])=>[w,a.map(x=>x[0]).join(', '),a.map(x=>x[1]).join(' / ')])}],
+ ['Same meaning for different words',['Meaning','Terms','Pair'],()=>{let m=new Map();for(let [k,v] of Object.entries(S.words)){if(!v.m)continue;let id=JSON.stringify([pairOf(k),v.m.trim()]);if(!m.has(id))m.set(id,new Set());m.get(id).add(term(k).w)}return [...m].filter(([,v])=>v.size>1).map(([k,v])=>{let [p,m]=JSON.parse(k);return [m,[...v].join(' / '),pairLabel(p)]})}],
+ ['Vocabulary tag inventory',['Tag','Entries'],()=>tagRows('words')],
+ ['Notebook tag inventory',['Tag','Entries'],()=>tagRows('notes')],
+ ['Notes without tags',noteHeaders,()=>noteReport((k,v)=>!v.tags)],
+ ['Long notes (500+ characters)',noteHeaders,()=>noteReport((k,v)=>(v.note||'').length>=500)],
+ ['Notes changed in the last week',noteHeaders,()=>noteReport((k,v)=>Date.now()-(v.updated||0)<604800000)],
+ ['Notes containing both translation and commentary',noteHeaders,()=>noteReport((k,v)=>!!v.tr&&!!v.note)],
+ ['Notebook history audit',noteHeaders,()=>noteReport((k,v)=>v.history?.length>0)],
+ ['Document coverage summary',['Document','Language','Lines','Read','Bookmarks','Translated','Notes','Terms','Explained'],()=>[...new Set(rows.map(r=>r.d))].map(documentMetrics)],
+ ['Language-pair learning percentages',['Pair','Terms','Learnt','Unlearnt','Learnt %'],()=>pairs().map(p=>[pairLabel(p.pair),p.words,p.known,p.words-p.known,Math.round(p.known/(p.words||1)*100)])],
+ ['Repeated sentence inventory',rowHeaders,()=>{repeatCache=null;return reportRows(rows.filter(r=>studyRepeated().has(r.memoKey)))}],
+ ['Top 100 frequent unexplained terms',['Term','Language','Occurrences'],()=>[...wordCounts()].filter(([k])=>!meaning(k)).sort((a,b)=>b[1]-a[1]).slice(0,100).map(([k,n])=>[term(k).w,nameOf(term(k).l),n])],
+ ['Rare terms (one occurrence)',['Term','Meaning','Language'],()=>[...wordCounts()].filter(([,n])=>n===1).map(([k])=>[term(k).w,meaning(k),nameOf(term(k).l)])],
+ ['Longest 100 source sentences',rowHeaders,()=>reportRows(rows.slice().sort((a,b)=>b.line.s.length-a.line.s.length).slice(0,100))],
+ ['Reading pace estimate by document',['Document','Words','Minutes at 100 wpm','Minutes at 150 wpm','Minutes at 250 wpm'],()=>[...new Set(rows.map(r=>r.d))].map(d=>{let n=rows.filter(r=>r.d===d).reduce((a,r)=>a+r.tokens.filter(t=>t.k).length,0);return [d.name,n,Math.ceil(n/100),Math.ceil(n/150),Math.ceil(n/250)]})],
+ ['Bible language coverage',['Language','Verses with text','Bookmarked','Read'],()=>{let m=new Map();for(let [k,v] of Object.entries(S.verses)){let l=term(k).l;if(!m.has(l))m.set(l,[nameOf(l),0,0,0]);let a=m.get(l);a[1]+=!!v.s;a[2]+=!!v.star;a[3]+=!!v.read}return [...m.values()]}],
+ ['Bible chapter coverage',['Language','Book / chapter','Pasted verses'],()=>{let m=new Map();for(let [k,v] of Object.entries(S.verses)){if(!v.s)continue;let a=term(k),ref=a.w.replace(/:\d+$/,''),id=JSON.stringify([a.l,ref]);m.set(id,(m.get(id)||0)+1)}return [...m].map(([k,n])=>[...JSON.parse(k),n])}],
+ ['Bible cross-language gaps',['Reference','Present languages','Missing languages'],()=>{let codes=bibleCodes(),m=new Map();for(let [k,v] of Object.entries(S.verses)){let a=term(k);if(v.s&&codes.includes(a.l)){if(!m.has(a.w))m.set(a.w,new Set());m.get(a.w).add(a.l)}}return [...m].filter(([,v])=>v.size<codes.length).map(([k,v])=>[k,[...v].join(', '),codes.filter(x=>!v.has(x)).join(', ')])}],
+ ['Bible notes without verse text',noteHeaders,()=>noteReport(k=>term(k).verse&&!S.verses[verseKey(term(k).l,term(k).w)]?.s)],
+ ['Language code inventory',['Code','Name','Documents','Saved terms'],()=>{let codes=new Set([...S.docs.map(d=>d.lang),...Object.keys(S.words).map(k=>term(k).l),...(S.editions||[])]);return [...codes].sort().map(l=>[l,nameOf(l),S.docs.filter(d=>d.lang===l).length,Object.keys(S.words).filter(k=>term(k).l===l).length])}]
+]
+function studyReport(i){
+ let [title,headers,make]=reports[i],data=make(),limit=100,filtered=data
+ modal(title,'<div class="flex"><button onclick="studyCentre()">← Study Centre</button><input id="reportQuery" class="grow" placeholder="Filter report"></div><p id="reportCount"></p><div class="toolTableWrap"><table class="toolTable" id="reportTable"></table></div><div class="flex"><button id="reportMore">Show more</button><button id="reportTSV">Export TSV</button><button id="reportJSON">Export JSON</button></div>')
+ function refresh(){
+  let q=$('reportQuery').value.toLocaleLowerCase()
+  filtered=data.filter(row=>row.some(x=>String(x).toLocaleLowerCase().includes(q)))
+  $('reportCount').textContent=filtered.length+' results · '+Math.min(limit,filtered.length)+' shown'
+  $('reportTable').innerHTML='<thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+filtered.slice(0,limit).map(row=>'<tr>'+row.map(x=>'<td dir="auto">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+  $('reportMore').hidden=filtered.length<=limit
+ }
+ $('reportQuery').oninput=()=>{limit=100;refresh()}
+ $('reportMore').onclick=()=>{limit+=100;refresh()}
+ $('reportTSV').onclick=()=>tsv('Trans-T-'+title,[headers,...filtered])
+ $('reportJSON').onclick=()=>download('Trans-T-report.json',JSON.stringify(filtered.map(row=>Object.fromEntries(headers.map((k,i)=>[k,row[i]]))),null,2),'application/json')
+ refresh()
+}
+const exportPresets=[
+ ['Source text only',()=>visible.map(r=>r.line.s).join('\n')],
+ ['Translations only',()=>visible.map(r=>r.memo.tr).filter(Boolean).join('\n')],
+ ['Notes only',()=>visible.map(r=>r.memo.note).filter(Boolean).join('\n\n')],
+ ['Source and translation alternating',()=>visible.map(r=>[r.line.s,r.memo.tr||'—'].join('\n')).join('\n\n')],
+ ['Source and notes alternating',()=>visible.map(r=>[r.line.s,r.memo.note||'—'].join('\n')).join('\n\n')],
+ ['Numbered source sentences',()=>visible.map((r,i)=>(i+1)+'. '+r.line.s).join('\n')],
+ ['Source with document headings',()=>[...new Set(visible.map(r=>r.d))].map(d=>d.name+'\n'+visible.filter(r=>r.d===d).map(r=>r.line.s).join('\n')).join('\n\n')],
+ ['Markdown annotated reader',()=>visible.map(r=>'### '+(r.line.ref||r.i+1)+'\n\n'+r.line.s+'\n\n'+r.words.map(p=>'- '+p.w+' — '+(meaning(p.k)||'—')).join('\n')+'\n\n'+(r.memo.tr||'')+'\n\n'+(r.memo.note||'')).join('\n\n')],
+ ['Anki-compatible vocabulary TSV',()=>Object.entries(S.words).filter(([,v])=>v.m).map(([k,v])=>[term(k).w,v.m,pairOf(k),v.tags||''].map(x=>String(x).replace(/[\t\r\n]/g,' ')).join('\t')).join('\n')],
+ ['Reverse flashcard TSV',()=>Object.entries(S.words).filter(([,v])=>v.m).map(([k,v])=>[v.m,term(k).w,pairOf(k)].map(x=>String(x).replace(/[\t\r\n]/g,' ')).join('\t')).join('\n')],
+ ['Visible rows as JSON',()=>JSON.stringify(visible.map(r=>({document:r.d.name,language:r.d.lang,source:r.line.s,translation:r.memo.tr||'',note:r.memo.note||'',words:r.words.map(p=>({text:p.w,meaning:meaning(p.k)}))})),null,2)],
+ ['Bookmarked source excerpts',()=>visible.filter(r=>r.line.star).map(r=>sourceText(r)).join('\n\n')],
+ ['Unread source excerpts',()=>visible.filter(r=>!r.line.read).map(r=>sourceText(r)).join('\n\n')],
+ ['Bible reference and verse pairs',()=>visible.filter(r=>r.d.bible).map(r=>r.line.ref+'\t'+r.d.lang+'\t'+r.line.s.replace(/[\r\n\t]/g,' ')).join('\n')],
+ ['Unexplained terms alphabetically',()=>[...new Set(visible.flatMap(r=>r.words.filter(p=>!meaning(p.k)).map(p=>p.w)))].sort((a,b)=>a.localeCompare(b)).join('\n')],
+ ['Learnt vocabulary only',()=>Object.entries(S.words).filter(([,v])=>v.status==='known').map(([k,v])=>term(k).w+' — '+v.m).join('\n')],
+ ['Unlearnt vocabulary only',()=>Object.entries(S.words).filter(([,v])=>v.status!=='known').map(([k,v])=>term(k).w+' — '+v.m).join('\n')]
+]
+function studyExport(i){
+ let [title,make]=exportPresets[i],value=make()
+ let ext=i===7?'md':i===8||i===9||i===13?'tsv':i===10?'json':'txt'
+ modal(title,'<button onclick="studyCentre()">← Study Centre</button><p class="toolMeta">'+value.length.toLocaleString()+' characters</p><textarea id="exportPreview" rows="10" readonly></textarea><button class="primary" id="exportNow">Save file</button> <button id="copyExport">Copy all</button>')
+ $('exportPreview').value=value.slice(0,15000)
+ $('exportNow').onclick=()=>download('Trans-T-'+title+'.'+ext,value)
+ $('copyExport').onclick=()=>navigator.clipboard.writeText(value).then(()=>toast('Copied')).catch(e=>alert(e.message))
+}
+function studyViewAt(i){
+ let [k,title]=studyViews[i];S.studyViews??={}
+ if(['studioCentre','studioJustify'].includes(k)){let other=k==='studioCentre'?'studioJustify':'studioCentre';S.studyViews[other]=false}
+ if(['studioLtr','studioRtl'].includes(k)){let other=k==='studioLtr'?'studioRtl':'studioLtr';S.studyViews[other]=false}
+ if(['studioWide','studioNarrow'].includes(k)){let other=k==='studioWide'?'studioNarrow':'studioWide';S.studyViews[other]=false}
+ S.studyViews[k]=!S.studyViews[k];save();draw();studyCentre();toast(title+': '+(S.studyViews[k]?'on':'off'))
+}
+function studyNavigate(which){
+ let list=visible,at=list.indexOf(current()),r
+ if(which==='first')r=list[0]
+ else if(which==='last')r=list.at(-1)
+ else if(which==='random')r=list[Math.floor(Math.random()*list.length)]
+ else if(which==='nextDocument')r=list.slice(at+1).find(x=>x.d!==current()?.d)
+ else if(which==='previousDocument')r=list.slice(0,at).reverse().find(x=>x.d!==current()?.d)
+ else {let [kind,dir]=which.split(':');let pred={note:x=>!!x.memo.note,bookmark:x=>x.line.star,missing:x=>x.words.some(p=>!meaning(p.k)),translation:x=>!!x.memo.tr,learnt:x=>x.words.some(p=>S.words[p.k]?.status==='known')}[kind];let a=dir==='back'?list.slice(0,at).reverse():list.slice(at+1);r=a.find(pred)}
+ closeModal();if(r)select(r,true);else toast('No matching line in this direction.')
+}
+function studyBulk(kind){
+ let list=visible.slice()
+ if(!list.length)return toast('Nothing in the current view')
+ let messages={read:'Mark all visible lines read',unread:'Mark all visible lines unread',star:'Bookmark all visible lines',unstar:'Remove bookmarks from all visible lines'}
+ if(!confirm(messages[kind]+' ('+list.length+')? Meanings and notes stay.'))return
+ for(let r of list){if(kind==='read'||kind==='unread')r.line.read=kind==='read';else r.line.star=kind==='star';saveVerseState(r)}
+ save();closeModal();draw()
+}
+function studyTextTool(){
+ modal('Text workbench','<button onclick="studyCentre()">← Study Centre</button><p>Transform a copy of text, not your original book.</p><textarea id="workText" rows="8"></textarea><div id="workActions" class="toolGrid"></div><button id="workCopy">Copy result</button> <button id="workSave">Save TXT</button>')
+ $('workText').value=current()?.line.s||''
+ const operations=[
+ ['NFC Unicode normalization',s=>s.normalize('NFC')],['NFKC compatibility normalization',s=>s.normalize('NFKC')],['Remove extra horizontal spaces',s=>s.replace(/[^\S\r\n]+/g,' ')],
+ ['Remove empty lines',s=>s.split(/\r?\n/).filter(x=>x.trim()).join('\n')],['Trim each line',s=>s.split(/\r?\n/).map(x=>x.trim()).join('\n')],
+ ['Remove duplicate lines',s=>[...new Set(s.split(/\r?\n/))].join('\n')],['Sort lines alphabetically',s=>s.split(/\r?\n/).sort((a,b)=>a.localeCompare(b)).join('\n')],
+ ['Reverse line order',s=>s.split(/\r?\n/).reverse().join('\n')],['Lowercase text',s=>s.toLocaleLowerCase(current()?.d.lang||S.src)],['Uppercase text',s=>s.toLocaleUpperCase(current()?.d.lang||S.src)],
+ ['One sentence per line',s=>[...segment(current()?.d.lang||S.src,'sentence').segment(s)].map(x=>x.segment.trim()).filter(Boolean).join('\n')],
+ ['One word per line',s=>[...segment(current()?.d.lang||S.src,'word').segment(s)].filter(x=>x.isWordLike).map(x=>x.segment).join('\n')],
+ ['Remove leading line numbers',s=>s.replace(/^\s*\p{Nd}+[.)：:\s]+/gmu,'')],['Remove zero-width spaces',s=>s.replace(/\u200b/g,'')]
+ ]
+ $('workActions').innerHTML=operations.map(([name],i)=>'<button data-work="'+i+'">'+esc(name)+'</button>').join('')
+ for(let b of document.querySelectorAll('[data-work]'))b.onclick=()=>{let field=$('workText');field.value=operations[+b.dataset.work][1](field.value)}
+ $('workCopy').onclick=()=>navigator.clipboard.writeText($('workText').value)
+ $('workSave').onclick=()=>download('Trans-T-text.txt',$('workText').value)
+}
+function studyGoal(){
+ let n=Number(S.studyGoal)||20,read=rows.filter(r=>r.line.read).length
+ modal('Reading target','<button onclick="studyCentre()">← Study Centre</button><p>This is a target for the currently loaded collection, not a daily streak.</p><label>Target read lines <input type="number" min="1" max="1000000" id="goalN" value="'+n+'"></label><progress max="'+n+'" value="'+Math.min(read,n)+'"></progress><p>'+read+' / '+n+' lines read</p><button id="goalSave">Save target</button>')
+ $('goalSave').onclick=()=>{S.studyGoal=Math.max(1,Math.min(1000000,Math.floor(Number($('goalN').value)||20)));save();studyGoal()}
+}
+function studyCollections(){
+ S.studyCollections??={}
+ modal('Reading collections','<button onclick="studyCentre()">← Study Centre</button><p>Save the current document order under a name; switching collections keeps all original documents and annotations.</p><input id="collectionName" placeholder="Collection name"><button id="saveCollection">Save current reading order</button><div id="collections"></div>')
+ function refresh(){
+ let list=Object.entries(S.studyCollections)
+ $('collections').innerHTML=list.map(([k,v],i)=>'<div class="entry"><strong>'+esc(k)+'</strong> · '+v.length+' documents <button data-open-collection="'+i+'">Apply order</button> <button data-delete-collection="'+i+'">Delete name</button></div>').join('')
+ for(let b of document.querySelectorAll('[data-open-collection]'))b.onclick=()=>{let order=list[+b.dataset.openCollection][1],rank=new Map(order.map((id,i)=>[id,i]));S.docs.sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity));clearFilter();rebuild();save();closeModal()}
+ for(let b of document.querySelectorAll('[data-delete-collection]'))b.onclick=()=>{let k=list[+b.dataset.deleteCollection][0];if(confirm('Delete this collection name only?')){delete S.studyCollections[k];save();refresh()}}
+ }
+ $('saveCollection').onclick=()=>{let k=$('collectionName').value.trim();if(!k||['__proto__','constructor','prototype'].includes(k))return alert('Choose another name');if(Object.hasOwn(S.studyCollections,k)&&!confirm('Replace this saved order?'))return;S.studyCollections[k]=S.docs.map(d=>d.id);save();refresh()}
+ refresh()
+}
+const navigationTools=[['First visible line','first'],['Last visible line','last'],['Random visible line','random'],['Next document','nextDocument'],['Previous document','previousDocument'],['Next annotated line','note:next'],['Previous annotated line','note:back'],['Next bookmark','bookmark:next'],['Previous bookmark','bookmark:back'],['Next missing meaning','missing:next'],['Previous missing meaning','missing:back'],['Next translated line','translation:next'],['Previous translated line','translation:back'],['Next learnt term','learnt:next'],['Previous learnt term','learnt:back']]
+function studyCentre(){
+ let groups=[
+ ['Reading filters',rowPresets.map(([name],i)=>[name,()=>studyFilterAt(i)])],
+ ['Reports and audits',reports.map(([name],i)=>[name,()=>studyReport(i)])],
+ ['Export presets',exportPresets.map(([name],i)=>[name,()=>studyExport(i)])],
+ ['Appearance and accessibility',studyViews.map(([k,name],i)=>[name+(S.studyViews?.[k]?' ✓':''),()=>studyViewAt(i)])],
+ ['Navigation',navigationTools.map(([name,which])=>[name,()=>studyNavigate(which)])],
+ ['Reading management',[
+ ['Clear advanced filters',studyReset],['Mark visible lines read',()=>studyBulk('read')],['Mark visible lines unread',()=>studyBulk('unread')],['Bookmark visible lines',()=>studyBulk('star')],['Remove visible bookmarks',()=>studyBulk('unstar')],
+ ['Text workbench (14 transformations)',studyTextTool],['Reading target',studyGoal],['Named reading orders',studyCollections],
+ ['Reset appearance preferences',()=>{if(confirm('Reset Study Centre appearance preferences?')){S.studyViews={};save();draw();studyCentre()}}]
+ ]]
+ ]
+ let tools=groups.flatMap(([category,items])=>items.map(([name,run])=>({category,name,run})))
+ modal('Study Centre','<div class="toolsTitle"><img src="branding/logo.jpg" alt="Trans-T"><div>Offline reading tools<br><small>'+tools.length+' controls, plus text transformations</small></div></div><input id="toolSearch" class="wide" placeholder="Find a tool…"><div id="toolResults"></div>')
+ function refresh(){
+  let q=$('toolSearch').value.trim().toLowerCase()
+  $('toolResults').innerHTML=groups.map(([category])=>{let list=tools.map((t,i)=>({...t,i})).filter(t=>t.category===category&&[t.name,category].join(' ').toLowerCase().includes(q));return list.length?'<b class="label">'+esc(category)+'</b><div class="toolGrid">'+list.map(t=>'<button data-tool="'+t.i+'">'+esc(t.name)+'</button>').join('')+'</div>':''}).join('')
+  for(let b of document.querySelectorAll('[data-tool]'))b.onclick=()=>{try{tools[+b.dataset.tool].run()}catch(e){alert(e.message)}}
+ }
+ $('toolSearch').oninput=refresh;refresh()
+}
+
 function localState(state){
   delete state.online
   delete state.rate

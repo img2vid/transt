@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="branding/logo.jpg" alt="Trans-T logo" width="112">
+
 # Trans-T
 
 **Read in one language. Take notes in another. Keep what you learn.**
@@ -88,6 +90,10 @@ Open **Help & backup** to export portable backups. If upgrading from the old bro
 **Restore databases** merges the saved records. It keeps existing meanings and leaves your books in place. On a new computer, restore the database and add your original texts separately. The database file includes the sentences you annotated and examples you saved. Keep it private if your notes contain personal information.
 
 Desktop data is stored in `%LOCALAPPDATA%\Trans-T\Data\study.sqlite3`, separate from the WebView profile. Installed and standalone desktop editions share it. SQLite transactions use full synchronous durability and daily snapshots are stored in `Data\Backups` (seven retained; Help & backup can create an extra snapshot). Clearing browser cookies or reinstalling the reader does not remove the data folder. Uninstall leaves it intact. Keep portable backups on another drive too. The optional browser-only edition still uses IndexedDB. There is no cloud sync.
+
+## Study Centre
+
+Open **Study Centre** from the sidebar to search over 100 additional tools and controls: reading filters, vocabulary and notebook audits, Bible coverage reports, export presets, accessibility options, navigation commands, batch reading markers, named reading orders and a text workbench. Reports can be filtered and exported as TSV or JSON. Changes to the original study records require explicit actions; workbench transformations only edit a copy.
 
 ## More ways to study
 

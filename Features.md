@@ -11,7 +11,7 @@ The following functions are in the new reading interface and its desktop bridges
 7. EPUB reading order from the spine
 8. HTML to plain text
 9. Subtitle timestamp removal
-10. Text PDF extraction through the Java launcher
+10. Direct text PDF extraction in the Windows desktop edition
 11. OmegaT project source and translation handoff
 12. Continuous multi-file reading
 13. Manual document ordering
@@ -132,3 +132,8 @@ The following functions are in the new reading interface and its desktop bridges
 122. Right-to-left and mixed-script labels with automatic direction
 123. Study sheets with book, chapter, verse and language labels
 124. Preserve the last passage and language order when reopening
+
+
+## Study Centre expansion
+
+24 advanced reading filters, 37 data audits, 17 export presets, 24 appearance/accessibility controls, 15 navigation commands, batch reading/bookmark updates, a reading target, named reading orders and a copy-only text workbench with 14 Unicode/text transformations. Reports have searchable tables, TSV and JSON output. All are available from the searchable Study Centre, without external services.
