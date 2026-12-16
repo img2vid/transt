@@ -43,7 +43,7 @@ Click a whole word or drag over **any characters**. On a touch screen, adjust th
 | understanding | `stand` within a longer word |
 | alphabet soup | `bet so` across a space |
 
-Whole words ignore capitalisation. Dragged selections preserve case, punctuation and spaces. Click an overlap and choose **Also here** to switch entries. You can add an example, a favourite star and tags such as *travel* or *grammar*.
+Whole words ignore capitalisation. Dragged selections preserve case, punctuation and spaces. Hover over any component of an overlapping expression to see all saved component and full-expression meanings. The reading glosses, word-meaning interlinear view and exported reading copies also retain them. Click an overlap and choose **Also here** to switch entries. You can add an example, a favourite star and tags such as *travel* or *grammar*.
 
 ## Read the Catholic Bible in several languages
 
@@ -53,7 +53,7 @@ The reader includes the reference list. **You paste your own Bible texts.** Each
 
 1. Open **Bible mode** and choose a passage. Select **Paste verses** and set the Bible language.
 2. Choose the format that matches your text. You can paste numbered verses, a chapter, a book or a whole Bible. Preview the first and last references before saving. Existing verses are kept unless you choose to replace them.
-3. Repeat with another language. Open **Interlinear Bibles**, tick the languages, move them into the order you want and choose **Stack verses**.
+3. Repeat with another language. Open **Interlinear Bibles**, tick the languages, move them into the order you want and choose **Stack verses**. Remove an unwanted language from the list and apply the change; its verse text, vocabulary and notes remain available when you add it again.
 4. Select a word in any language to save a meaning. The selected line determines the source language. Choose the language for your meanings from the language-pair button.
 
 | View | What appears on the page |
@@ -91,8 +91,8 @@ Data is local to the browser profile. Use the same browser and reader location b
 
 ## More ways to study
 
-- **My languages** shows your vocabulary, notes and cards due for review in each pair.
-- **Flashcards** can show the meaning first. Practise favourites, new words or terms in your reading room. Choose **Again**, **Got it** or **Known** as you learn.
+- **My languages** shows vocabulary, notes and unlearnt cards for each pair. Back up or permanently delete a pair with an explicit confirmation; book text and other pairs are retained.
+- **Flashcards** are manually revised, grouped by language pair, with no spaced repetition or due dates. Revise all cards, learnt cards, unlearnt cards or favourites, move backward or forward, and mark individual cards learnt or unlearnt. Reset an entire pair or all pairs after confirmation without deleting meanings.
 - **Notebook** lets you search tags, find notes from removed books and recover earlier versions. **Vocabulary** lets you sort by frequency and export matching entries.
 - **Export** produces printable sheets, Word documents, HTML, plain text and bilingual spreadsheets. To make a PDF, choose **PDF / Print** and select **Save as PDF**.
 - **Local glossaries** can supply meanings you already have. Import a UTF-8 file with one term, a tab and a meaning on each line. See [Examples](Examples). The reader includes small starter lists. It does not fetch definitions or generate translations.

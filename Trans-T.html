@@ -158,7 +158,7 @@ function pairOf(k){let {l,t}=term(k);return l+'|'+t}
 function pairLabel(pair){return pair.split('|').map(nameOf).join(' → ')}
 function studyChange(kind,k,value){
   let id=[pairOf(k),kind,k]
-  if(value)S[kind][k]=value
+  if(value){S[kind][k]=value;if(kind!=='verses'&&S.deletedPairs)S.deletedPairs=S.deletedPairs.filter(p=>p!==id[0])}
   else delete S[kind][k]
   pending.set(kind+':'+k,{id,kind,k,value})
 }
@@ -277,9 +277,9 @@ function selectionTrees(){
   let trees=new Map()
   for(let k of Object.keys(S.words)){
     let {l,t,literal,w}=term(k)
-    if(!literal||t!==S.target)continue
-    if(!trees.has(l))trees.set(l,new Map())
-    let node=trees.get(l)
+    if(t!==S.target)continue
+    if(!trees.has(l))trees.set(l,{exact:new Map(),folded:new Map()})
+    let node=trees.get(l)[literal?'exact':'folded']
     for(let i=0;i<w.length;i++){
       if(!node.has(w[i]))node.set(w[i],new Map())
       node=node.get(w[i])
@@ -293,58 +293,101 @@ function indexSelections(){
   let trees=selectionTrees()
   for(let [d,{text,lines}] of sources){
     for(let r of lines)r.hits=[]
-    let root=trees.get(d.lang)
-    if(root){
-      let line=0
-      for(let start=0;start<text.length;start++){
-        while(line+1<lines.length && lines[line+1].start<=start)line++
+    let roots=trees.get(d.lang),hits=[]
+    function scan(root,source,starts,ends){
+      if(!root?.size)return
+      for(let start=0;start<source.length;start++){
+        if(starts&&start&&starts[start]===starts[start-1])continue
         let node=root
-        for(let i=start;i<text.length;i++){
-          node=node.get(text[i])
+        for(let i=start;i<source.length;i++){
+          node=node.get(source[i])
           if(!node)break
-          if(!node.entry)continue
-          let hit={...node.entry,start,end:i+1}
-          for(let j=line;j<lines.length && lines[j].start<hit.end;j++)lines[j].hits.push(hit)
+          if(node.entry&&(!ends||i+1===source.length||ends[i]!==ends[i+1])){
+            let a=starts?starts[start]:start,b=ends?ends[i]:i+1
+            hits.push({...node.entry,w:text.slice(a,b),start:a,end:b})
+          }
         }
+      }
+    }
+    if(roots){
+      scan(roots.exact,text)
+      if(roots.folded.size){
+        let folded='',starts=[],ends=[]
+        for(let {segment:g,index} of segment(d.lang,'grapheme').segment(text)){
+          let f=g.normalize('NFC').toLocaleLowerCase(d.lang)
+          folded+=f
+          for(let i=0;i<f.length;i++){starts.push(index);ends.push(index+g.length)}
+        }
+        scan(roots.folded,folded,starts,ends)
+      }
+      hits.sort((a,b)=>a.start-b.start||b.end-a.end)
+      let line=0
+      for(let hit of hits){
+        while(line+1<lines.length&&lines[line+1].start<=hit.start)line++
+        for(let j=line;j<lines.length&&lines[j].start<hit.end;j++)lines[j].hits.push(hit)
       }
     }
     for(let r of lines)layoutTerms(r)
   }
 }
-
-// Split only the display at selection boundaries. Keep complete terms for
-// glosses and exports, never artificial words made from leftover fragments.
+// Retain complete terms even when covered by a longer saved expression.
 function layoutTerms(r){
-  r.words=r.tokens.filter(p=>p.k)
-  if(!r.hits.length){r.parts=r.tokens;return}
+  let tokens=r.tokens.filter(p=>p.k)
+  let identity=p=>JSON.stringify([p.k,p.start,p.end])
+  let distinct=list=>[...new Map(list.map(p=>[identity(p),p])).values()]
+  let tokenIds=new Set(tokens.map(identity))
+  let hits=r.hits.filter(h=>!tokenIds.has(identity(h)))
   r.parts=[]
   let active=[],i=0
   for(let token of r.tokens){
     let pos=token.start
     while(pos<token.end){
       active=active.filter(h=>h.end>pos)
-      while(i<r.hits.length && r.hits[i].start<=pos){
-        active.push(r.hits[i++])
+      while(i<hits.length&&hits[i].start<=pos){
+        if(hits[i].end>pos)active.push(hits[i])
+        i++
       }
-      let end=Math.min(token.end,r.hits[i]?.start??Infinity)
+      let end=Math.min(token.end,hits[i]?.start??Infinity)
       for(let h of active)end=Math.min(end,h.end)
-      let text=r.line.s.slice(pos-r.start,end-r.start)
-      let prev=r.parts.at(-1)
+      let text=r.line.s.slice(pos-r.start,end-r.start),prev=r.parts.at(-1)
       if(active.length){
         let choices=active.slice().sort((a,b)=>b.w.length-a.w.length)
-        if(prev?.choices?.length===choices.length && choices.every((h,j)=>h===prev.choices[j]))prev.text+=text
-        else r.parts.push({...choices[0],text,choices})
-      }else r.parts.push({...token,text})
+        if(prev?.choices?.length===choices.length&&choices.every((h,j)=>h===prev.choices[j])){
+          prev.text+=text;prev.displayEnd=end
+        }else r.parts.push({...choices[0],text,choices,displayStart:pos,displayEnd:end})
+      }else r.parts.push({...token,text,displayStart:pos,displayEnd:end})
       pos=end
     }
   }
-  // A multi-sentence selection counts once, where it starts. Keep partially
-  // covered words available and avoid duplicating fully replaced words.
+  // Show every saved member of the overlapping group on all its components.
+  let entries=distinct([...hits,...tokens.filter(p=>meaning(p.k))])
+    .sort((a,b)=>a.start-b.start||b.end-a.end)
+  let groups=[]
+  for(let p of entries){
+    let g=groups.at(-1)
+    if(g&&p.start<g.end){g.end=Math.max(g.end,p.end);g.entries.push(p)}
+    else groups.push({start:p.start,end:p.end,entries:[p]})
+  }
+  let g=0
+  for(let p of r.parts){
+    while(g<groups.length&&groups[g].end<=p.displayStart)g++
+    let candidates=[]
+    for(let j=g;j<groups.length&&groups[j].start<p.displayEnd;j++)candidates.push(...groups[j].entries)
+    if(candidates.length){
+      p.choices=[...new Map(candidates.sort((a,b)=>b.w.length-a.w.length||a.start-b.start).map(x=>[x.k,x])).values()]
+      if(!p.k)p.k=p.choices[0].k
+    }
+  }
   let n=0,coveredUntil=r.start
-  r.words=r.words.filter(p=>{
-    while(n<r.hits.length && r.hits[n].start<=p.start)coveredUntil=Math.max(coveredUntil,r.hits[n++].end)
-    return p.end>coveredUntil
-  }).concat(r.hits.filter(h=>h.start>=r.start)).sort((a,b)=>a.start-b.start)
+  r.words=distinct(tokens.filter(p=>{
+    while(n<hits.length&&hits[n].start<=p.start)coveredUntil=Math.max(coveredUntil,hits[n++].end)
+    return p.end>coveredUntil||!!meaning(p.k)||!!S.words[p.k]
+  }).concat(hits.filter(h=>h.start>=r.start))).sort((a,b)=>a.start-b.start||b.end-a.end)
+}
+function partGloss(p){
+  let entries=(p.choices||[p]).filter(h=>meaning(h.k))
+  if(!entries.length)return '—'
+  return [...new Set(entries.map(h=>entries.length>1||p.text!==h.w?h.w+' · '+meaning(h.k):meaning(h.k)))].join('\n')
 }
 // Catholic book order and chapter end numbers only, no verse text.
 // Reference convention and sources are documented in README.md.
@@ -584,14 +627,21 @@ function interlinear(){
     '<div id="arrange"></div><div class="flex"><label>Language '+language('newLang','')+'</label><button id="addEdition">Add language</button></div>'+
     '<label>Show meanings in '+language('meaningLang',S.target)+'</label>'+
     '<div class="flex"><button class="primary" id="showStack">Stack verses</button><button id="solo">Show one language</button></div>'+
-    '<p class="muted">Word meanings can be turned on separately. Matching uses the book, chapter and verse numbers, even if wording differs between editions.</p>')
+    '<p class="muted">Removing languages only changes the list after you apply Stack verses or Show one language; saved verse text and study data remain. Word meanings can be turned on separately. Matching uses the book, chapter and verse numbers, even if wording differs between editions.</p>')
   function refreshList(){
     $('arrange').innerHTML=order.map((l,i)=>'<div class="flex orderItem"><label class="grow"><input data-edition="'+i+'" type="checkbox" '+(enabled.has(l)?'checked':'')+'> '+esc(codeName(l))+'</label>'+
-      '<button data-shift="'+i+'" data-step="-1" aria-label="Move '+esc(l)+' up" '+(!i?'disabled':'')+'>↑</button><button data-shift="'+i+'" data-step="1" aria-label="Move '+esc(l)+' down" '+(i===order.length-1?'disabled':'')+'>↓</button></div>').join('')
+      '<button data-shift="'+i+'" data-step="-1" aria-label="Move '+esc(l)+' up" '+(!i?'disabled':'')+'>↑</button><button data-shift="'+i+'" data-step="1" aria-label="Move '+esc(l)+' down" '+(i===order.length-1?'disabled':'')+'>↓</button><button class="danger" data-remove-edition="'+i+'">Remove</button></div>').join('')
     for(let box of document.querySelectorAll('[data-edition]'))box.onchange=()=>{
       let l=order[+box.dataset.edition]
       if(box.checked)enabled.add(l)
       else enabled.delete(l)
+    }
+    for(let b of document.querySelectorAll('[data-remove-edition]'))b.onclick=()=>{
+      let l=order[+b.dataset.removeEdition]
+      if(order.length===1)return alert('Keep at least one Bible language in the list.')
+      if(!confirm('Remove '+codeName(l)+' from the Bible language list? Verse text, meanings and notes will be kept.'))return
+      order=order.filter(x=>x!==l);enabled.delete(l)
+      if(!enabled.size)enabled.add(order[0]);refreshList()
     }
     for(let b of document.querySelectorAll('[data-shift]'))b.onclick=()=>{
       let i=+b.dataset.shift,j=i+Number(b.dataset.step)
@@ -610,7 +660,7 @@ function interlinear(){
   function apply(stack){
     let codes=order.filter(l=>enabled.has(l)),target=lang($('meaningLang').value)
     if(!codes.length||stack&&codes.length<2)return alert(stack?'Choose at least two languages.':'Choose a language.')
-    order.forEach(registerBible)
+    S.editions=order.slice()
     S.stackOrder=codes
     S.stack=stack
     openBible(p,codes[0],target)
@@ -678,6 +728,7 @@ function editVerse(){
   $('verseInput').value=S.verses[k]?.s||''
   $('apply').onclick=()=>{
     let v={...S.verses[k],s:$('verseInput').value.trim()}
+    if(S.verses[k]?.s&&!v.s&&!confirm('Clear this verse text? Its meanings and notes will remain.'))return
     studyChange('verses',k,v.s||v.read||v.star?v:null)
     openBible(p)
   }
@@ -894,13 +945,13 @@ function renderSource(r,interactive=true){
     let text=esc(p.text??p.w)
     if(!p.k)return text
     let chosen=p.choices?.find(h=>h.k===pick)||p,k=chosen.k
-    let state=S.words[k]?.status,gloss=meaning(k)
+    let state=S.words[k]?.status,gloss=(p.choices||[p]).some(h=>meaning(h.k))
     let style=(state==='saved'||state==='known'?state:'')+(interactive&&k===pick?' picked':'')+(S.missing&&!gloss?' unknown':'')
     let attrs=interactive?' tabindex="0" data-i="'+i+'"':''
     if(S.wordView){
       // The base word can remain available on either side of a saved
       // selection. Identify it so a fragment never gets a misleading gloss.
-      let label=gloss&&p.text!=null&&p.text!==chosen.w?chosen.w+' · '+gloss:gloss||'—'
+      let label=partGloss(p)
       text='<span class="base">'+text+'</span><span class="under" lang="'+esc(S.target)+'" dir="auto">'+esc(label)+'</span>'
       style+=' aligned'
     }
@@ -1135,16 +1186,17 @@ function pairs(){
     return index.get(p)
   }
   addPair(S.src+'|'+S.target)
+  for(let p of Object.keys(S.packs||{}))addPair(p)
   for(let d of S.docs)addPair(d.lang+'|'+S.target).docs++
   for(let l of S.editions||[])addPair(l+'|'+S.target)
   for(let [k,v] of Object.entries(S.words)){
     let item=addPair(pairOf(k))
     item.words++
     if(v.status==='known')item.known++
-    else if(meaning(k)&&isDue(v))item.due++
+    else if(meaning(k))item.due++
   }
   for(let k of Object.keys(S.notes))addPair(pairOf(k)).notes++
-  return [...index.values()]
+  return [...index.values()].filter(x=>!S.deletedPairs?.includes(x.pair)||x.words||x.notes||S.packs[x.pair])
 }
 function pairPicker(id,selectedPair=''){
   return '<select id="'+id+'" aria-label="Language pair"><option value="">All language pairs</option>'+
@@ -1156,8 +1208,8 @@ function dashboard(){
     list.map((x,i)=>'<div class="entry"><strong>'+esc(pairLabel(x.pair))+'</strong><br>'+
       '<small>'+x.docs+' open documents · '+x.words+' terms · '+x.known+' known · '+x.notes+' notes</small>'+
       '<div class="flex"><button data-act="words" data-i="'+i+'">Vocabulary</button><button data-act="notes" data-i="'+i+'">Notebook</button>'+
-      '<button data-act="cards" data-i="'+i+'">Review ('+x.due+' due)</button></div>'+
-      '<div class="flex"><button data-act="use" data-i="'+i+'">Use this pair</button><button data-act="export" data-i="'+i+'">Back up pair</button></div></div>').join('')+
+      '<button data-act="cards" data-i="'+i+'">Review ('+x.due+' unlearnt)</button></div>'+
+      '<div class="flex"><button data-act="use" data-i="'+i+'">Use this pair</button><button data-act="export" data-i="'+i+'">Back up pair</button><button class="danger" data-act="delete" data-i="'+i+'">Delete pair</button></div></div>').join('')+
     '<p class="muted">Use this pair sets the source for new documents and the meaning language for the whole reading room. Existing source languages stay unchanged.</p>'+
     '<button onclick="packs()">Languages &amp; glossaries</button> <button onclick="help()">Import backup</button>')
   for(let b of document.querySelectorAll('[data-act]'))b.onclick=()=>{
@@ -1167,6 +1219,7 @@ function dashboard(){
       case 'words':return vocab(pair)
       case 'cards':return review(pair)
       case 'export':return exportStudy(pair)
+      case 'delete':return deletePair(pair)
       case 'use':{
         let [l,t]=pair.split('|')
         S.src=l
@@ -1182,10 +1235,25 @@ function dashboard(){
     }
   }
 }
+async function deletePair(pair){
+  let words=Object.keys(S.words).filter(k=>pairOf(k)===pair),notes=Object.keys(S.notes).filter(k=>pairOf(k)===pair)
+  if(!confirm('Permanently delete '+pairLabel(pair)+'? This removes '+words.length+' vocabulary entries (including flashcards), '+notes.length+' sentence/verse notes and any imported glossary for this pair. Book text and other pairs stay. Back up the pair first if needed.'))return false
+  if(S.packs[pair]){
+    try{await transaction('dict','readwrite',s=>s.delete(IDBKeyRange.bound(pair+'|',pair+'|\uffff')))}
+    catch{alert('Could not delete the glossary. Personal entries have not been deleted.');return false}
+    delete S.packs[pair]
+  }
+  for(let k of words)studyChange('words',k,null)
+  for(let k of notes)studyChange('notes',k,null)
+  S.deletedPairs=[...new Set([...(S.deletedPairs||[]),pair])]
+  for(let k of cache.keys())if(pairOf(k)===pair)cache.delete(k)
+  if(!await save()){alert('Could not save the deletion. Keep this tab open and export a backup.');return false}
+  rebuild();dashboard();return true
+}
 function browseStudy(kind,opts={}){
   let notes=kind==='notes'
   let filters=notes?['All entries','Favourites','In reading room','Outside reading room','With translation','Earlier versions','Bible notes']:
-    ['All entries','Favourites','In reading room','Outside reading room','Learning','Known','Exact selections','Due for review']
+    ['All entries','Favourites','In reading room','Outside reading room','Learning','Known','Exact selections','Unlearnt with meanings']
   modal(notes?'Notebook':'Vocabulary','<div class="flex">'+pairPicker('pairFilter',opts.pair)+
     '<select id="studyFilter" aria-label="Show entries">'+filters.map(f=>'<option>'+f+'</option>').join('')+'</select>'+
     '<select id="studySort" aria-label="Sort entries"><option>Recent first</option><option>A–Z</option><option>Most matches</option></select></div>'+
@@ -1213,7 +1281,7 @@ function browseStudy(kind,opts={}){
       if(filter===2)return counts.has(k)
       if(filter===3)return !counts.has(k)
       if(notes)return !filter||[!!v.tr,!!v.history?.length,term(k).verse][filter-4]
-      return !filter||[v.status==='saved',v.status==='known',term(k).literal,v.status==='saved'&&meaning(k)&&isDue(v)][filter-4]
+      return !filter||[v.status==='saved',v.status==='known',term(k).literal,v.status==='saved'&&meaning(k)][filter-4]
     })
     results.sort(([a,x],[b,y])=>sort===1?term(a).w.localeCompare(term(b).w):sort===2?(counts.get(b)||0)-(counts.get(a)||0):(y.updated||0)-(x.updated||0))
     $('resultCount').textContent=results.length+(results.length===1?' entry · ':' entries · ')+Math.min(results.length,limit)+' shown'
@@ -1371,7 +1439,7 @@ $('page').onpointerout=$('page').onscroll=()=>$('tip').hidden=true
 function usesOf(k){
   let {l,t,w,literal}=term(k)
   if(t!==S.target)return []
-  if(!literal)return rows.filter(r=>r.tokens.some(p=>p.k===k))
+  if(!literal)return rows.filter(r=>r.tokens.some(p=>p.k===k)||r.hits.some(p=>p.k===k))
   let uses=[]
   for(let [d,{text,lines}] of sources){
     if(l!==d.lang)continue
@@ -1437,10 +1505,10 @@ function learn(status){
   if(status){
     let v=S.words[pick]||{},m=$('meaning').value.trim()
     let entry={...v,status,m,pinned:$('favourite').checked,example:$('example').value,tags:$('termTags').value.trim(),updated:Date.now()}
-    if(v.m!==m||v.status!==status){entry.due=0;entry.step=0}
+    delete entry.due;delete entry.step
     studyChange('words',pick,entry)
-  }else studyChange('words',pick,null)
-  if(changed&&term(pick).literal)indexSelections()
+  }else{if(S.words[pick]&&!confirm('Delete this saved meaning and flashcard for every document in this language pair?'))return;studyChange('words',pick,null)}
+  indexSelections()
   save()
   draw()
   side()
@@ -1597,70 +1665,64 @@ function stats(){
     '<hr><button id="missingList">Study missing meanings</button> <button onclick="bilingual()">Export bilingual TSV</button>')
   $('missingList').onclick=()=>{$('filter').selectedIndex=5;draw();closeModal();hideNav()}
 }
-const reviewDays=[1,3,7,14,30,60]
-function isDue(v){return !v.due||v.due<=Date.now()}
 function grade(k,result){
-  let v=S.words[k],step=v.step||0,now=Date.now()
-  let entry={...v,reviews:(v.reviews||0)+1,lastReview:now}
-  if(result==='known')entry.status='known'
-  else if(result==='again'){entry.step=0;entry.due=now}
-  else{
-    entry.due=now+reviewDays[Math.min(step,reviewDays.length-1)]*86400000
-    entry.step=Math.min(step+1,reviewDays.length-1)
-  }
+  let v=S.words[k]
+  if(!v)return
+  let entry={...v,status:result==='known'?'known':'saved',reviews:(v.reviews||0)+1,lastReview:Date.now()}
+  delete entry.due;delete entry.step
   studyChange('words',k,entry)
   save()
 }
+function resetCards(pair=''){
+  let keys=Object.keys(S.words).filter(k=>!pair||pairOf(k)===pair)
+  if(!confirm('Mark all '+keys.length+' cards in '+(pair?pairLabel(pair):'ALL language pairs')+' as unlearnt? Meanings, examples and notes will stay.'))return false
+  for(let k of keys){
+    let v={...S.words[k],status:'saved'}
+    delete v.due;delete v.step;delete v.lastReview;v.reviews=0
+    studyChange('words',k,v)
+  }
+  save();draw();return true
+}
 function review(pair=''){
-  modal('Flashcards','<label>Practise '+pairPicker('cardPair',pair)+'</label>'+
-    '<label>Include <select id="deck"><option>Due and new</option><option>All learning terms</option><option>Favourites</option><option>In reading room</option></select></label>'+
+  modal('Flashcards · Manual revision','<label>Language pair '+pairPicker('cardPair',pair)+'</label>'+
+    '<label>Include <select id="deck"><option>All cards</option><option>Unlearnt</option><option>Learnt</option><option>Favourites</option><option>In reading room</option></select></label>'+
     '<label>Show first <select id="direction"><option>Original text</option><option>Meaning</option></select></label>'+
-    '<label>Session size <select id="cardLimit"><option>10</option><option>20</option><option>50</option><option>All</option></select></label>'+
-    '<p id="cardCount" class="box"></p><button id="startReview" class="primary">Start practice</button> <button onclick="vocab()">Vocabulary</button>'+
-    '<p class="muted">Got it schedules another review in 1, 3, 7, 14, 30 and then 60 days. Again brings a card back this session. Known retires it until you save it again.</p>')
+    '<p id="cardCount" class="box"></p><button id="startReview" class="primary">Revise cards</button> <button onclick="vocab()">Vocabulary</button>'+
+    '<hr><button id="resetCards" class="danger">Mark all cards in selection unlearnt</button>'+
+    '<p class="muted">No schedules or spaced repetition. Review any or all cards whenever you want. Learnt and unlearnt are manual labels.</p>')
   let inRoom=new Set(rows.flatMap(r=>[...r.tokens,...r.hits].map(p=>p.k)))
   function eligible(){
     let filter=$('deck').selectedIndex,pair=$('cardPair').value
     return Object.keys(S.words).filter(k=>{
       let v=S.words[k]
-      return v.status==='saved'&&meaning(k)&&(!pair||pairOf(k)===pair)&&[isDue(v),true,v.pinned,inRoom.has(k)][filter]
-    })
+      return meaning(k)&&(!pair||pairOf(k)===pair)&&[true,v.status!=='known',v.status==='known',v.pinned,inRoom.has(k)][filter]
+    }).sort((a,b)=>pairOf(a).localeCompare(pairOf(b))||term(a).w.localeCompare(term(b).w))
   }
   function update(){
-    let count=eligible().length
+    let cards=eligible(),count=cards.length
     $('startReview').disabled=!count
-    $('cardCount').textContent=count?count+' cards available.':'No matching cards. Save more terms or try a different filter.'
+    $('cardCount').textContent=count+' cards · '+cards.filter(k=>S.words[k].status==='known').length+' learnt'
   }
   $('cardPair').onchange=$('deck').onchange=update
+  $('resetCards').onclick=()=>{if(resetCards($('cardPair').value))update()}
   update()
   $('startReview').onclick=()=>{
-    let cards=eligible(),reverse=$('direction').selectedIndex===1,chosen=$('cardPair').value
-    for(let i=cards.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
-    cards=cards.slice(0,Number($('cardLimit').value)||cards.length)
-    let total=cards.length,again=0,known=0,done=0
-    function finish(){
-      draw()
-      modal('Practice summary','<div class="box">'+done+' of '+total+' completed · '+again+' retries · '+known+' marked known</div><button class="primary" id="another">Choose cards</button>')
-      $('another').onclick=()=>review(chosen)
-    }
-    function next(){
-      let k=cards.shift()
-      if(!k)return finish()
-      let {w}=term(k),v=S.words[k]
-      modal('Flashcards','<small>'+esc(pairLabel(pairOf(k)))+' · '+done+' of '+total+' completed</small>'+
-        '<progress value="'+done+'" max="'+total+'"></progress><div class="box"><h2 dir="auto" class="term">'+esc(reverse?meaning(k):w)+'</h2>'+
-        '<div hidden id="answer"><div class="term" dir="auto">'+esc(reverse?w:meaning(k))+'</div>'+noteBody({note:v.example,tags:v.tags})+'</div></div>'+
-        '<button id="reveal" class="primary">Reveal</button><div class="flex" id="grade" hidden><button id="again">Again</button><button id="got" class="primary">Got it</button><button id="known">Known</button></div><button id="finish">Finish</button>')
-      $('reveal').onclick=()=>{$('answer').hidden=$('grade').hidden=false;$('reveal').hidden=true}
+    let cards=eligible(),reverse=$('direction').selectedIndex===1,chosen=$('cardPair').value,index=0
+    function finish(){draw();review(chosen)}
+    function show(revealed=false){
+      let k=cards[index],v=S.words[k],{w}=term(k)
+      modal('Flashcards','<small>'+esc(pairLabel(pairOf(k)))+' · Card '+(index+1)+' of '+cards.length+' · '+(v.status==='known'?'Learnt':'Unlearnt')+'</small>'+
+        '<progress value="'+(index+1)+'" max="'+cards.length+'"></progress><div class="box"><h2 dir="auto" class="term">'+esc(reverse?meaning(k):w)+'</h2>'+
+        '<div '+(revealed?'':'hidden')+' id="answer"><div class="term" dir="auto">'+esc(reverse?w:meaning(k))+'</div>'+noteBody({note:v.example,tags:v.tags})+'</div></div>'+
+        '<button id="reveal" class="primary" '+(revealed?'hidden':'')+'>Reveal</button><div class="flex" id="grade" '+(revealed?'':'hidden')+'><button id="again">Mark unlearnt</button><button id="known" class="primary">Mark learnt</button></div>'+
+        '<div class="flex"><button id="prevCard" '+(index?'':'disabled')+'>Previous</button><button id="nextCard" '+(index+1<cards.length?'':'disabled')+'>Next</button><button id="finish">Finish</button></div>')
+      $('reveal').onclick=()=>show(true)
+      $('prevCard').onclick=()=>{if(index>0){index--;show()}}
+      $('nextCard').onclick=()=>{if(index+1<cards.length){index++;show()}}
       $('finish').onclick=finish
-      for(let id of ['again','got','known'])$(id).onclick=()=>{
-        grade(k,id)
-        if(id==='again'){cards.push(k);again++}
-        else {done++;if(id==='known')known++}
-        next()
-      }
+      for(let id of ['again','known'])$(id).onclick=()=>{grade(k,id);show(true)}
     }
-    next()
+    show()
   }
 }
 function studyData(pair=''){
