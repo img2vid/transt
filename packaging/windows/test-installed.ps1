@@ -22,7 +22,12 @@ try {
 }
 Invoke-TestProcess "$install\Trans-T.exe" '--self-test'
 if ((Get-FileHash "$install\Trans-T.html").Hash -ne (Get-FileHash 'Trans-T.html').Hash) { throw 'Legacy migration reader changed.' }
-if (Test-Path "$install\runtime\bin\javaw.exe") { throw 'Legacy Java runtime was bundled.' }
+foreach ($name in 'runtime','classes','lib','docs','scripts','Studio.bat','PDF.bat','Plugins.properties') {
+    if (Test-Path -LiteralPath (Join-Path $install $name)) { throw "Obsolete component was bundled: $name" }
+}
+foreach ($name in 'Trans-T.exe','Trans-T.html','branding\logo.jpg','OmegaT-license.txt','ISO-CODES-NOTICE.txt','LGPL-2.1.txt','ThirdPartyNotices.txt') {
+    if (!(Test-Path -LiteralPath (Join-Path $install $name))) { throw "Required component missing: $name" }
+}
 $programs = [Environment]::GetFolderPath('Programs')
 if (!(Test-Path -LiteralPath "$programs\Trans-T\Trans-T.lnk")) { throw 'Missing Start menu shortcut.' }
 & node "$PSScriptRoot\check-reader.cjs" "$install\Trans-T.html"

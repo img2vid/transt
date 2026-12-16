@@ -108,20 +108,18 @@ Open **Study Centre** from the sidebar to search over 100 additional tools and c
 [Explore the full feature list](Features.md)
 
 <details>
-<summary><strong>Other platforms, Studio and PDF</strong></summary>
+<summary><strong>Other platforms and legacy migration</strong></summary>
 
 To use the reader on another system, extract the [source archive](https://github.com/img2vid/transt/archive/refs/heads/main.zip) and open **Trans-T.html** in a current Chrome or Edge browser. Keep the file in a stable location. The reader needs no Java installation.
 
-The desktop installer no longer includes the legacy OmegaT Studio or Java runtime. The reader imports existing `.trans` files and PDFs containing selectable text directly; scanned pages need OCR first. The old Studio and PDF utilities remain in the source archive for users who need them.
-
-For the source archive, Studio and PDF require 64-bit desktop Java 21. Run `Studio.bat` or `PDF.bat` on Windows, or `sh Studio.sh` or `sh PDF.sh` on Linux or macOS. The precompiled classes and dependency jars are included.
+The desktop reader imports existing `.trans` files and PDFs containing selectable text directly; scanned pages need OCR first. The old Java-based Studio, its dependencies and duplicate documentation are no longer part of the active source tree or the installer. For historical source and older utilities, see the [legacy source snapshot](https://github.com/img2vid/transt/tree/573559998266095b5dd706015450b31a9573a72f) and [previous releases](https://github.com/img2vid/transt/releases). If upgrading an old installation, back up both the workspace and databases before uninstalling it, then install the new reader and restore the backups. The SQLite data folder is separate from the installation directory.
 
 </details>
 
 <details>
 <summary><strong>Build, tests and credits</strong></summary>
 
-The reader is self-contained in `Trans-T.html`. Run `node check.cjs` using Node 24. An optional output path writes a sample DOCX. With JDK 21, rebuild Studio using `build.sh` or `build.bat`. The original Gradle configuration is retained for reference.
+The reader lives in `Trans-T.html` with its logo in `branding/`. Run `node check.cjs` using Node 24. An optional output path writes a sample DOCX. The active repository contains the reader, Windows desktop host, installer, tests, examples and licence notices; no precompiled Java classes or bundled dependency jars are tracked.
 
 On Windows x64, use PowerShell 7, .NET 10 SDK, WebView2 Runtime and Inno Setup 6. The native desktop host uses WebView2, Microsoft.Data.Sqlite and PdfPig. Package notices are generated during the build.
 
@@ -131,7 +129,7 @@ On Windows x64, use PowerShell 7, .NET 10 SDK, WebView2 Runtime and Inno Setup 6
 
 [GitHub Actions](https://github.com/img2vid/transt/actions/workflows/windows-release.yml) builds, installs, tests and uninstalls the applications before publishing both executables and verifying their checksums.
 
-Trans-T is an independent modification of OmegaT 5.8.0 Beta, distributed under [GPL v3 or later](release/OmegaT-license.txt) without warranty. See [contributors](release/contributors.txt), [library licences](lib/licenses) and [the original documentation](OmegaT-README.md). Language names are adapted from Debian iso-codes under LGPL 2.1 or later. See [ISO-CODES-NOTICE.txt](ISO-CODES-NOTICE.txt) and [LGPL-2.1.txt](LGPL-2.1.txt).
+Trans-T originated as an independent modification of OmegaT 5.8.0 Beta and is distributed under [GPL v3 or later](release/OmegaT-license.txt) without warranty. See [historical contributors](release/contributors.txt) and the [legacy source and third-party licence notices](https://github.com/img2vid/transt/tree/573559998266095b5dd706015450b31a9573a72f/lib/licenses). Current desktop dependency notices are generated at build time and shipped with the release. Language names are adapted from Debian iso-codes under LGPL 2.1 or later. See [ISO-CODES-NOTICE.txt](ISO-CODES-NOTICE.txt) and [LGPL-2.1.txt](LGPL-2.1.txt).
 
 Bible titles follow the [USCCB book list](https://bible.usccb.org/bible). Chapter limits were checked against Felix Just, S.J.’s [Old Testament](https://liturgy.catholic-resources.org/Bible/OT-Statistics-NABRE.htm) and [New Testament](https://catholic-resources.org/Bible/NT-Statistics-Greek.htm) statistics, including the NAB differences. The index uses the highest reference number, so some editions skip individual numbers. No Bible translation is bundled.
 

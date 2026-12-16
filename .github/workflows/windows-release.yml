@@ -92,7 +92,7 @@ jobs:
 
           **Trans-T.exe** is the same desktop reader without installation. Both editions use the same local SQLite database in %LOCALAPPDATA%\Trans-T\Data. Browser history and cookie clearing do not delete it. Export both a workspace JSON and a .ttdb database backup from the old browser reader and restore them in the desktop edition.
 
-          Both downloads are unsigned. See **SHA256SUMS.txt** for checksums. The source archives below include the reader, modified OmegaT sources, licence notices and build scripts.
+          Both downloads are unsigned. See **SHA256SUMS.txt** for checksums. The source archives include the desktop reader, its source, licence notices, branding, tests and build scripts. Legacy Java source remains available in earlier repository history.
           NOTES
           gh release create "$tag" Trans-T-Setup-x64.exe Trans-T.exe ThirdPartyNotices.txt SHA256SUMS.txt \
             --target "$GITHUB_SHA" --title "Trans-T for Windows x64 · Build $GITHUB_RUN_NUMBER" \

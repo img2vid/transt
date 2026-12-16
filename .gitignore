@@ -1,9 +1,10 @@
 /build/
 /dist/
-/.gradle/
 
 /node_modules/
 
 /packaging/windows/Desktop/bin/
 /packaging/windows/Desktop/obj/
 /packaging/windows/Desktop/ThirdPartyNotices.txt
+
+/packaging/windows/Desktop/Trans-T.ico

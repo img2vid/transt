@@ -12,7 +12,7 @@ The following functions are in the new reading interface and its desktop bridges
 8. HTML to plain text
 9. Subtitle timestamp removal
 10. Direct text PDF extraction in the Windows desktop edition
-11. OmegaT project source and translation handoff
+11. Import existing .trans reading-copy files
 12. Continuous multi-file reading
 13. Manual document ordering
 14. Natural filename sorting
@@ -56,9 +56,9 @@ The following functions are in the new reading interface and its desktop bridges
 52. Case-sensitive matching of saved character sequences
 53. Selections across adjacent sentences in a document
 54. Searchable vocabulary notebook
-55. Shuffled flashcards with reveal
-56. Requeue difficult cards
-57. Retire learned cards
+55. Manual flashcard review with reveal
+56. Previous and next flashcard navigation
+57. Mark cards learnt or unlearnt
 58. Term frequency report
 59. Local meaning coverage calculation
 60. Estimated reading time
@@ -100,8 +100,8 @@ The following functions are in the new reading interface and its desktop bridges
 93. Filters for translated, untranslated, favourite and completed sentences
 94. Bilingual TSV and filtered notebook exports
 95. Forward and reverse flashcards
-96. Due dates and spaced review
-97. Practice session size and results
+96. Manual revision without schedules
+97. Review all cards and reset learning status after confirmation
 98. Review by language pair, favourite or reading material
 99. Back up and merge a single language pair
 100. Database backup with local glossaries and progress, excluding book text

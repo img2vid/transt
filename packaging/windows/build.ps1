@@ -51,7 +51,9 @@ if (!(Test-Path "$app\Trans-T.exe")) { throw 'Desktop publish failed.' }
 Copy-Item "$app\Trans-T.exe" "$dist\Trans-T.exe" -Force
 # Keep the legacy HTML at its old installed location so old users can export
 # IndexedDB backups. It is not the desktop data store.
-Copy-Item -Path Trans-T.html,README.md,Features.md,ISO-CODES-NOTICE.txt,LGPL-2.1.txt,release\OmegaT-license.txt,$notices -Destination $app
+Copy-Item -Path Trans-T.html,README.md,Features.md,ISO-CODES-NOTICE.txt,LGPL-2.1.txt,release\OmegaT-license.txt,release\contributors.txt,$notices -Destination $app
+# Keep only the published single-file executable plus required migration and licence files.
+Get-ChildItem -LiteralPath $app -File -Filter *.pdb | Remove-Item -Force
 Copy-Item -Path branding -Destination $app -Recurse -Force
 Copy-Item $notices "$dist\ThirdPartyNotices.txt" -Force
 & $iscc /Qp "/DBuildNumber=$BuildNumber" "$PSScriptRoot\Trans-T.iss"
