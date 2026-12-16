@@ -2,9 +2,11 @@
 
 <img src="branding/logo.jpg" alt="Trans-T logo" width="112">
 
-# Trans-T
+# Trans-T Suite
 
 **Read in one language. Take notes in another. Keep what you learn.**
+
+Now a full desktop document language suite: **1,169 registered features** across reading, translation, language learning, Bible study, text analysis and printing — still one offline file with no account and no network access. Open the **Feature Centre** in the sidebar to search every feature and run it.
 
 [Download the Windows installer](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe) · [Get the standalone reader](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe) · [All releases](https://github.com/img2vid/transt/releases)
 
@@ -93,7 +95,25 @@ Desktop data is stored in `%LOCALAPPDATA%\Trans-T\Data\study.sqlite3`, separate 
 
 ## Study Centre
 
-Open **Study Centre** from the sidebar to search over 100 additional tools and controls: reading filters, vocabulary and notebook audits, Bible coverage reports, export presets, accessibility options, navigation commands, batch reading markers, named reading orders and a text workbench. Reports can be filtered and exported as TSV or JSON. Changes to the original study records require explicit actions; workbench transformations only edit a copy.
+Open **Study Centre** from the sidebar to search 291 tools and controls: reading filters, vocabulary and notebook audits, Bible coverage reports, export presets, accessibility options, navigation commands, batch reading markers, named reading orders and a text workbench with 100 transformations. Reports can be filtered and exported as TSV or JSON. Changes to the original study records require explicit actions; workbench transformations only edit a copy.
+
+## Feature Centre and language toolkit
+
+The **Feature Centre** (sidebar, or press **Z**) lists every registered feature with a searchable catalogue and one-click Run buttons, and can export the whole index as TSV. The **Language toolkit** gathers the resource tools:
+
+- **Language browser** with 231 languages (native names, scripts, direction) and one-click language switching
+- **Numeral converter** across 19 digit systems, in both directions
+- **Punctuation profiles** for 15 scripts with workbench quote conversion
+- **Intl playground**: segmenter counts, collation order, plural rules, list formatting, calendar names, number/currency/relative-time formats — all offline from the platform database
+- **Script detector**, **direction tester** and per-language profiles with case rules
+
+**Text workbench** (100 transformations, with undo) covers case, Unicode normalisation, whitespace, line surgery, punctuation, transliteration (Russian ISO-9, Greek, Japanese Hepburn, Korean RR, Devanagari, Arabic, Hebrew) and encodings (HTML, URL, Base64, codepoints).
+
+**Bible tools** add 12 reading plans with tick-off progress (whole Bible, chronological, Gospels, Psalms, Proverbs, Advent, Lent, custom pace), a Psalm numbering converter (NABRE ↔ Hebrew), verse comparison between languages, verse-of-the-day, alignment checks and verse statistics.
+
+**Study extras**: 18 flashcard modes (forward, reverse, mixed, multiple choice, typing, cloze, hardest-first, speed round…) with accuracy tracking, 22 vocabulary operations, 16 notebook operations, 12 printable practice generators (word search, bingo, matching, gap-fill, dictation, jumbled words, quiz with key, cut-out cards…), 22 search and concordance tools (KWIC, collocations), 26 document operations, 16 study-data operations, 18 converters and importers (parallel aligner, CSV/JSONL corpus import), 12 print layouts, 15 accessibility tools and 57 keyboard shortcuts (press **?** for the overlay).
+
+**Appearance**: 36 themes (including Nord, Solarized, Dracula, Gruvbox, high-contrast, dyslexia-friendly, large-print and e-ink), 24 typefaces, reading-column width, glossary size and 12 extra reader toggles.
 
 ## More ways to study
 
@@ -103,9 +123,9 @@ Open **Study Centre** from the sidebar to search over 100 additional tools and c
 - **Export** produces printable sheets, Word documents, HTML, plain text and bilingual spreadsheets. To make a PDF, choose **PDF / Print** and select **Save as PDF**.
 - **Local glossaries** can supply meanings you already have. Import a UTF-8 file with one term, a tab and a meaning on each line. See [Examples](Examples). The reader includes small starter lists. It does not fetch definitions or generate translations.
 
-**Keyboard shortcuts** · ↑ and ↓ move through the text · **N** opens notes · **B** bookmarks · **U** finds the next unread line · **I** toggles word meanings · **/** searches
+**Keyboard shortcuts** · ↑ and ↓ move through the text · **N** notes · **B** bookmark · **U** next unread · **I** word meanings · **/** search · **C** copy · **E** export · **S** Study Centre · **Z** Feature Centre · **W** toolkit · **Y** cycle theme · **1–9** jump to line · **+/-** text size · **?** all 57 shortcuts
 
-[Explore the full feature list](Features.md)
+[Explore the full feature list](Features.md) · [Machine-readable feature index (1,169 entries)](FEATURE-INDEX.md)
 
 <details>
 <summary><strong>Other platforms and legacy migration</strong></summary>

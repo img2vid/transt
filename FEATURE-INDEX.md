@@ -1,0 +1,1297 @@
+# Trans-T Suite — full feature index
+
+Total registered features: **1169**
+
+- Language profiles: 231
+- Study Centre (built-in): 102
+- Text workbench: 100
+- Core · reading room: 76
+- Appearance: 67
+- Keyboard shortcuts: 57
+- Data audits: 45
+- Export & data: 43
+- Bible tools: 40
+- Numeral systems: 38
+- Reading filters: 36
+- Document tools: 26
+- Core · shared study data: 24
+- Core · Bible: 24
+- Text analytics: 22
+- Vocabulary tools: 22
+- Search & concordance: 22
+- Flashcards: 19
+- Session & reading: 18
+- Converters: 18
+- Notebook tools: 16
+- Study data: 16
+- Punctuation profiles: 15
+- Accessibility: 15
+- Practice sheets: 13
+- Core · import: 12
+- Core · backup (built-in): 12
+- Print layouts: 12
+- Core · preferences (built-in): 10
+- Language resources: 10
+- Core · export (built-in): 8
+
+## Accessibility
+
+- Quick text size increase — Keyboard + and -
+- Quick text size decrease — Keyboard
+- Increase line spacing — Comfort control
+- Decrease line spacing — Comfort control
+- Screen-reader announcements toggle — aria-live
+- Keyboard shortcut overlay — Press ?
+- High-contrast theme shortcut — Vision support
+- Dyslexia-friendly theme shortcut — Vision support
+- Large-print theme shortcut — Vision support
+- Disable motion and tooltips — Reduced motion
+- Quiet interface toggle — Dim inactive lines
+- Large navigation buttons toggle — Motor support
+- Large reader buttons toggle — Motor support
+- Reading guide border toggle — Focus aid
+- Dim read sentences toggle — Progress clarity
+
+## Appearance
+
+- Theme: Paper — light theme
+- Theme: Sepia — sepia theme
+- Theme: Dark — dark theme
+- Theme: Snow — light theme
+- Theme: Midnight — dark theme
+- Theme: Forest — dark theme
+- Theme: Rose — light theme
+- Theme: Lavender — light theme
+- Theme: Sand — light theme
+- Theme: Olive — light theme
+- Theme: Wine — light theme
+- Theme: Slate — light theme
+- Theme: Coffee — dark theme
+- Theme: Ocean — dark theme
+- Theme: Charcoal — dark theme
+- Theme: Nord — dark theme
+- Theme: Solarized Light — light theme
+- Theme: Solarized Dark — dark theme
+- Theme: Gruvbox Dark — dark theme
+- Theme: Dracula — dark theme
+- Theme: One Dark — dark theme
+- Theme: Monokai — dark theme
+- Theme: High Contrast Light — light theme
+- Theme: High Contrast Dark — dark theme
+- Theme: Large Print — light theme
+- Theme: Dyslexia Friendly — light theme
+- Theme: Blue Light Filter — light theme
+- Theme: E-Ink — light theme
+- Theme: Blueprint — dark theme
+- Theme: Terminal — dark theme
+- Theme: Sunset — light theme
+- Theme: Sakura — light theme
+- Theme: Mint — light theme
+- Theme: Denim — light theme
+- Theme: Terracotta — light theme
+- Theme: Plum — light theme
+- Typeface: Georgia — Reading typeface
+- Typeface: Times New Roman — Reading typeface
+- Typeface: Palatino — Reading typeface
+- Typeface: Baskerville — Reading typeface
+- Typeface: Garamond — Reading typeface
+- Typeface: Charter — Reading typeface
+- Typeface: Cambria — Reading typeface
+- Typeface: Constantia — Reading typeface
+- Typeface: Helvetica / Arial — Reading typeface
+- Typeface: Verdana — Reading typeface
+- Typeface: Trebuchet MS — Reading typeface
+- Typeface: Segoe UI — Reading typeface
+- Typeface: System UI — Reading typeface
+- Typeface: Tahoma — Reading typeface
+- Typeface: Futura / Century Gothic — Reading typeface
+- Typeface: Menlo / Consolas — Reading typeface
+- Typeface: Courier New — Reading typeface
+- Typeface: Noto Serif — Reading typeface
+- Typeface: Noto Sans — Reading typeface
+- Typeface: Chinese Sans — Reading typeface
+- Typeface: Chinese Serif — Reading typeface
+- Typeface: Japanese Serif — Reading typeface
+- Typeface: Indic (Devanagari) — Reading typeface
+- Typeface: Segoe UI Historic — Reading typeface
+- Reading column width control — Slider 420–1400 px
+- Word meaning size control — Slider 10–24 px
+- Screen-reader announcements — aria-live sentence reading
+- Surprise theme picker — Random theme
+- Quick text size keys (+ / -) — Keyboard control
+- Quick theme cycle (Y) — Keyboard control
+- Quick dark toggle (Ctrl+Alt+D) — Keyboard control
+
+## Bible tools
+
+- Bible reading plans (12 built-in) — Whole Bible, Gospels, Psalms, custom
+- Reading plan progress tracking — Tick days, saved progress
+- Reading plan checklist export — TSV of all days
+- Custom chapters-per-day plan — Choose your pace
+- Psalm numbering converter (NABRE ↔ Hebrew) — Septuagint numbering
+- Verse comparison between languages — LCS word diff
+- Verse statistics export — Per-language counts
+- Verse at random — Random pasted verse
+- Verse of the day — Date-seeded
+- Table of contents of pasted verses — Coverage overview
+- Verse alignment checker — Missing references
+- Normalise verse spacing — Cleanup
+- Copy verses between languages — Reference reuse
+- Direct reference lookup prompt — Classic tool retained
+- Classic Bible tools dialog — Pasting, export, numbering
+- Paste verses by chapter — Chapter import
+- Paste a whole book — Book import
+- Paste many books by reference — Reference import
+- Import verse TSV file — Four-column file
+- Export verse text by language — TSV export
+- Edit an individual verse — Verse editor
+- Additional verse numbers — Edition differences
+- Bible bookmarks — Bookmark references
+- Interlinear Bible stacking — Languages in order
+- Bible language shelf management — Add or remove languages
+- Verse grid navigation — Chapter grid
+- Next and previous chapter — Across books
+- Verse notes — Per-verse notes
+- Verse translations — Per-verse translations
+- Bible study sheets — Labelled exports
+- Verse text search across languages — Find text in any Bible
+- Bible coverage report (built-in audit) — Coverage audits in Study Centre
+- Cross-language gap report — Gaps listed
+- Verse text normalisation — Spacing cleanup
+- Verse day-skip navigator — Next verse jump
+- Book intro jump (chapter 1 verse 1) — Start of book
+- Final chapter jump — End of book
+- Esther additions jump (A–F) — Greek additions
+- Daniel 13–14 jump — Deuterocanonical chapters
+- Verse grid with note indicators — Annotated verses marked
+
+## Converters
+
+- Markdown to plain text — Strip markup
+- Wiki markup to plain text — Strip links and emphasis
+- RTF control words stripped — Cleanup
+- LaTeX commands stripped — Cleanup
+- HTML tags stripped — Plain text
+- CSV column extractor — Pick a column
+- TSV column extractor — Pick a column
+- URL extractor — List links
+- Email extractor — List addresses
+- Date normaliser to ISO — dd/mm/yyyy to ISO
+- Subtitle timecode remover — SRT/VTT cleanup
+- CSV parallel import (with translations) — Two-column corpus
+- JSONL text import — text and translation records
+- Parallel sentence aligner — Zip two texts
+- Alternating line pair import — Source/translation pairs
+- Chapter prefix stripper — Heading removal
+- Fountain screenplay cleanup — Light cleanup
+- Glossary TSV import (built-in) — term TAB meaning
+
+## Core · backup (built-in)
+
+- Back up databases (.ttdb) — All pairs without books
+- Restore databases — Merge study data
+- Back up workspace (.json) — Books and study data
+- Restore workspace — Replace and merge
+- Back up study data (.json) — Study only
+- Merge study data — Keep existing meanings
+- Per-pair backup — Single pair export
+- Per-pair restore — Single pair import
+- Per-pair permanent delete — Explicit confirmation
+- SQLite snapshot (desktop) — Daily snapshots
+- Open data folder (desktop) — Find your files
+- Open legacy browser reader (desktop) — Migration helper
+
+## Core · Bible
+
+- All 73 Catholic titles in canonical order — Complete canon
+- Linked book, chapter and verse selectors — Quick navigation
+- Verse grid with note indicators — See what is annotated
+- Direct reference lookup — Type John 3:16
+- Previous and next chapter, including across books — Seamless reading
+- Greek additions to Esther and Daniel — NABRE numbering
+- Additional chapter and verse numbers for other editions — Custom numbering
+- Separate pasted Bibles by language — Any number of languages
+- Edit an individual verse — Correct a verse
+- Paste a chapter, book or whole Bible in order — Flexible import
+- Import numbered verses and multiple books by reference — Reference-based import
+- Accept decimal numerals from different scripts — Arabic-Indic and more
+- Preview new and existing verse references before saving — No surprises
+- Verse text import and export by language in TSV format — Portable verse text
+- Verse notes and translations by language pair — Annotate verses
+- Bible bookmarks that work without verse text — Plan ahead
+- Interlinear Bibles with user-selected languages and order — Stack languages
+- Labelled gaps when a translation is missing — Honest alignment
+- Keep aligned verses together in search results — Verse groups
+- Interlinear word meanings for documents and Bible verses — Word meanings in verses
+- Combined view with meanings beneath each language — Both together
+- Right-to-left and mixed-script labels with automatic direction — Correct display
+- Study sheets with book, chapter, verse and language labels — Print-ready
+- Preserve the last passage and language order when reopening — Continue where you stopped
+
+## Core · export (built-in)
+
+- Reading copy (HTML) — Standalone reader HTML
+- Plain text sheet — TXT
+- Word study sheet — DOCX
+- Vocabulary TSV — TSV
+- Missing terms TSV — TSV
+- Frequency TSV — TSV
+- Notebook TSV — TSV
+- Print / PDF — System print dialog
+
+## Core · import
+
+- Choose documents — File picker
+- Choose encoding for text files — Encoding selection
+- Paste text with a name — Clipboard import
+- Word documents — DOCX
+- OpenDocument text — ODT
+- EPUB books — EPUB
+- HTML pages — HTML
+- Subtitle files — SRT/VTT
+- PDF with selectable text (desktop) — PDF text
+- .trans reading copies — Legacy
+- Multiple files at once — Batch import
+- Assign a language at import — Language choice
+
+## Core · preferences (built-in)
+
+- Colour theme — Paper, sepia, dark and more
+- Typeface — Font selection
+- Text size — Slider 14–44
+- Line spacing — Slider 1.1–2.5
+- Inline meanings toggle — Show terms beneath sentences
+- Hide saved meanings when other terms are hidden — Reading mode control
+- Underline missing meanings — Spot gaps
+- Sentence numbers — Show or hide
+- Focus mode toggle — Minimal interface
+- Search scope: all documents or one — Scoped search
+
+## Core · reading room
+
+- Multi-document file picker — Import several files at once
+- Drag and drop import — Drop files anywhere to import
+- Paste a named passage — Paste text with a title
+- Plain text encoding selection — Choose an encoding when opening text files
+- Word DOCX text extraction — Import .docx documents
+- OpenDocument text extraction — Import .odt documents
+- EPUB reading order from the spine — Import EPUB books
+- HTML to plain text — Import HTML files
+- Subtitle timestamp removal — Import .srt/.vtt subtitles
+- Direct text PDF extraction (desktop) — Import text PDFs in the desktop edition
+- Import existing .trans reading-copy files — Legacy reading copies
+- Continuous multi-file reading — Documents form one continuous flow
+- Manual document ordering — Reorder your reading list
+- Natural filename sorting — Numeric-aware sorting
+- Document renaming — Rename any document
+- Per-document language assignment — Each document carries its own language
+- Language-aware sentence splitting — Intl.Segmenter per language
+- Language-aware word segmentation — Works for CJK and Thai scripts
+- Automatic text direction — RTL and LTR handled automatically
+- Document jump list — Jump between documents
+- Sentence navigation by arrow keys — Move through sentences
+- Resume selected sentence — Where you stopped is remembered
+- Search source, translation and notes — Global search box
+- Sentence bookmarks and bookmark view — Mark important sentences
+- Unread filter — Show only unread lines
+- Filter sentences containing saved vocabulary — Find saved terms in context
+- Find sentences with missing meanings — Locate gaps in your vocabulary
+- Filter annotated sentences — See what you annotated
+- Mark or unmark read and advance — Track reading progress
+- Collection progress bar — Progress across the whole collection
+- Editable sentence translations — Write your own translation
+- Sentence notes — Add notes to any sentence
+- Copy current sentence — One-click copy
+- Hover to see local meanings — Tooltips show saved meanings
+- Click or tap to inspect a whole word — Word inspector panel
+- Concordance with jumps to matching sentences — See every use of a term
+- Custom meanings for any selected text — Even across words or characters
+- Known-word marking — Mark terms as learnt
+- Inline meanings for words and selected text — Word meanings view (I)
+- Missing-word underlining — Spot unknown words at a glance
+- Exact character selection inside words — Literal selections keep case and punctuation
+- Selections spanning parts of adjacent words — Save partial expressions
+- Overlapping entries with individual meanings — Multiple entries for one span
+- Streaming local JSONL glossary import — Import large glossaries
+- Streaming gzip decompression — Read .jsonl.gz directly
+- Local TSV glossary import — Simple term<TAB>meaning files
+- Individual glossary removal — Remove glossaries you no longer need
+- Starter vocabulary export — Export the starter lists
+- Searchable language codes — Language code picker with search
+- Independent target language for meanings — Meanings language is separate from reading language
+- Type or paste an exact term into the vocabulary notebook — Add words without reading a book
+- Case-sensitive matching of saved character sequences — Literal entries are exact
+- Selections across adjacent sentences in a document — Save across sentence boundaries
+- Searchable vocabulary notebook — Find any saved term
+- Manual flashcard review with reveal — Flip cards at your pace
+- Previous and next flashcard navigation — Move back and forward
+- Mark cards learnt or unlearnt — Track learning status
+- Term frequency report — See what appears most
+- Local meaning coverage calculation — How much you can explain
+- Estimated reading time — Minutes per document
+- Font family selection — Choose a typeface
+- Reading size control — Text size slider
+- Line spacing control — Line height slider
+- Paper, sepia and dark themes — Classic themes
+- Focus mode — Hide the interface
+- Sentence number visibility — Show or hide numbers
+- DOCX study sheet export — Word study sheets
+- PDF via print layout — Print to PDF
+- Standalone HTML study sheet — Shareable HTML
+- Plain text study sheet — Simple TXT export
+- Vocabulary TSV export — Spreadsheet-ready
+- Missing term TSV export — Terms with no meaning yet
+- Frequency TSV export — Term counts
+- Export just filtered sentences — Export what you see
+- Local workspace autosave — Everything saves automatically
+- JSON backup and restore — Portable workspace backups
+
+## Core · shared study data
+
+- Independent vocabulary and sentence records for each language pair — Pairs are fully separated
+- Automatic reuse of entries across old and new documents — Your library follows you
+- Notebook access after one document or all documents are removed — Notes survive removals
+- Migration of notes and translations from previous versions — Upgrades keep data
+- Recovery of earlier versions and conflicting imported translations — History is preserved
+- Add notebook sentences without importing a book — Jot sentences directly
+- Language-pair overview and switching — All pairs at a glance
+- Favourite vocabulary and sentence notes — Star what matters
+- Tags for vocabulary and notes — Organise freely
+- Examples copied from the current sentence — Save usage examples
+- Search by meaning, tag, example or translation — Deep notebook search
+- Filters for entries inside or outside the reading room — Linked to your library
+- Sort by recent edits, alphabetical order or number of matches — Flexible sorting
+- Per-document progress, resume and meaning coverage — Document statistics
+- Search within a single document — Scope searches
+- Next unread sentence and keyboard shortcuts — Continue quickly
+- Filters for translated, untranslated, favourite and completed sentences — Fine-grained views
+- Bilingual TSV and filtered notebook exports — Structured exports
+- Forward and reverse flashcards — Study both directions
+- Manual revision without schedules — No due dates unless you want them
+- Review all cards and reset learning status after confirmation — Start fresh any time
+- Review by language pair, favourite or reading material — Focused decks
+- Back up and merge a single language pair — Move pairs between machines
+- Database backup with local glossaries and progress, excluding book text — Compact study backups
+
+## Data audits
+
+- Vocabulary with unbalanced quotes or brackets — Data audit
+- Vocabulary with leading or trailing spaces — Data audit
+- Vocabulary containing export-breaking characters — Data audit
+- Vocabulary with only punctuation or digits — Data audit
+- Vocabulary with mixed scripts in one term — Data audit
+- Case-duplicate terms in the same pair — Data audit
+- Terms differing only by diacritics — Data audit
+- Terms where NFC and NFD forms differ — Data audit
+- Orphan vocabulary not in the current reading room — Data audit
+- Orphan notebook sentences not in the room — Data audit
+- Glossary-sourced meanings not saved by hand — Data audit
+- Vocabulary inventory by first letter — Data audit
+- Vocabulary added by month — Data audit
+- Vocabulary by day of week — Data audit
+- Oldest 30 saved terms — Data audit
+- Newest 30 saved terms — Data audit
+- Pinned notebook entries — Data audit
+- Notebook entry length statistics — Data audit
+- Verses referenced without pasted text — Data audit
+- Duplicate verse text across references — Data audit
+- Documents with zero reading progress — Data audit
+- Reading progress buckets — Data audit
+- Characters read per language — Data audit
+- Script distribution of the corpus — Data audit
+- Grapheme counts per language — Data audit
+- Terms, notes and verses per pair — Data audit
+- Terms used once vs often — Data audit
+- Vocabulary examples coverage per pair — Data audit
+- Flashcard readiness per pair — Data audit
+- Drill accuracy leaderboard — Data audit
+- Entries edited today — Data audit
+- Sentences with both translation and note per document — Data audit
+- Untranslated percentage per document — Data audit
+- Meaning language usage — Data audit
+- Estimated time to finish collection — Data audit
+- Vocabulary sharing across documents — Data audit
+- Longest meanings in the notebook — Data audit
+- Reading sessions logged — Data audit
+- Empty documents — Data audit
+- Books pasted per Bible language — Data audit
+- Same term saved with different meanings — Data audit
+- Glossary packs installed — Data audit
+- Notebook entries with a note but no translation — Data audit
+- Today and this week activity — Data audit
+- Terms whose meaning repeats the term itself — Data audit
+
+## Document tools
+
+- Merge two documents — Document operations
+- Split at line — Document operations
+- Split into chapters — Heading regex
+- Sentences to paragraphs — Join lines
+- Paragraphs to sentences — Resegment
+- Duplicate document — Copy
+- Export document as text — TXT
+- Export document as Markdown — MD
+- Document statistics — Counts and coverage
+- Readability score — Flesch
+- Move document to top — Order
+- Move document to end — Order
+- Set language for several documents — Bulk language
+- Remove documents of a language — Bulk remove
+- Rename with pattern — Find and replace
+- Preview first and last lines — Peek
+- Longest lines list — Outliers
+- Find text across documents — Cross-document search
+- Reading time estimates — All documents
+- Copy whole document — Clipboard
+- Append clipboard as document — Import from clipboard
+- Strip line-number prefixes — Cleanup
+- Mark whole document read — Progress
+- Reset document progress — Progress
+- Document inventory — Per-language totals
+- Reading order management (built-in) — Up, down, rename
+
+## Export & data
+
+- Markdown vocabulary table — Export preset
+- Markdown notebook table — Export preset
+- Anki cloze deletion TSV — Export preset
+- Pleco flash file (TXT) — Export preset
+- Quizlet two-column TSV — Export preset
+- CSV vocabulary (Excel) — Export preset
+- CSV notebook (Excel) — Export preset
+- CSV verse text — Export preset
+- YAML vocabulary — Export preset
+- XML vocabulary — Export preset
+- SQL INSERT statements — Export preset
+- JSON vocabulary with statistics — Export preset
+- JSON notebook with history — Export preset
+- JSONL study records — Export preset
+- LingQ-style two-column TSV — Export preset
+- Glossary TSV (re-importable) — Export preset
+- Examples with sources TSV — Export preset
+- Tags and counts TSV — Export preset
+- Vocabulary by initial letter TSV — Export preset
+- Favourites list — Export preset
+- Learnt vocabulary with dates TSV — Export preset
+- Hardest cards TSV (most errors) — Export preset
+- Card drill statistics JSON — Export preset
+- Frequency per document TSV — Export preset
+- Type-token ratio report TSV — Export preset
+- Sentence length histogram TSV — Export preset
+- Character frequency TSV — Export preset
+- Coverage per document JSON — Export preset
+- Bible book coverage TSV — Export preset
+- Verse text with references (one language) — Export preset
+- Parallel verses TSV — Export preset
+- Bible bookmarks TSV — Export preset
+- Reading plan checklist TSV — Export preset
+- Word meanings concordance HTML — Export preset
+- KWIC concordance (keyword in context) TSV — Export preset
+- Collocations around a word TSV — Export preset
+- Session log TSV — Export preset
+- Clipboard history TSV — Export preset
+- Storage report JSON — Export preset
+- Clipboard history viewer — Recent copies with re-copy buttons
+- Storage report viewer — Counts of everything stored
+- Quick export keys (Ctrl+Alt+1..9) — One-key exports
+- Smart file extensions for exports — Correct type per preset
+
+## Flashcards
+
+- Flashcard mode chooser (18 modes) — Replace the default deck with a mode menu
+- Forward cards: term to meaning — Think of the meaning
+- Reverse cards: meaning to term — Recall the term
+- Mixed direction drill — Both directions
+- Multiple choice (4 options) — Pick the right meaning
+- Typing test with checking — Checked answers
+- Cloze from examples — Gap-fill from examples
+- Unlearnt cards drill — Focus on new material
+- Learnt cards maintenance drill — Keep fresh
+- Favourites drill — Starred terms
+- Hardest first drill — Weak cards
+- Shuffled deck — Random order
+- Alphabetical drill — Ordered drill
+- Frequency-order drill — Most used first
+- Newest-first drill — Recent saves
+- Speed round — Quick passes
+- Drill session summary — Accuracy report
+- Reset drill statistics — Fresh numbers
+- Per-pair drills available in mode chooser — Choose pair first in Vocabulary
+
+## Keyboard shortcuts
+
+- Press c — Copy current sentence — Suite tool
+- Press x — Copy sentence with translation — Suite tool
+- Press g — Copy sentence with word meanings — Suite tool
+- Press e — Open export panel — Suite tool
+- Press s — Open Study Centre — Suite tool
+- Press z — Open Feature Centre — Suite tool
+- Press w — Open language toolkit — Suite tool
+- Press f — Toggle focus mode — Suite tool
+- Press o — Reading order — Suite tool
+- Press l — Notebook — Suite tool
+- Press v — Vocabulary — Suite tool
+- Press k — Search centre and concordance — Suite tool
+- Press p — Languages and glossaries — Suite tool
+- Press h — Help and backup — Suite tool
+- Press a — Add documents — Suite tool
+- Press d — Define selection — Suite tool
+- Press r — Random visible line — Suite tool
+- Press m — Mark current line read — Suite tool
+- Press t — Edit line (translation and note) — Suite tool
+- Press q — Reading statistics — Suite tool
+- Press j — Jump to first visible line — Suite tool
+- Press y — Cycle colour theme — Suite tool
+- Press , — Reading preferences — Suite tool
+- Press ; — Bookmark current line — Suite tool
+- Press [ — Previous document — Suite tool
+- Press ] — Next document — Suite tool
+- Press ? — Keyboard shortcut overlay — Suite tool
+- Press 1 — Go to visible line 1 — Suite tool
+- Press 2 — Go to visible line 2 — Suite tool
+- Press 3 — Go to visible line 3 — Suite tool
+- Press 4 — Go to visible line 4 — Suite tool
+- Press 5 — Go to visible line 5 — Suite tool
+- Press 6 — Go to visible line 6 — Suite tool
+- Press 7 — Go to visible line 7 — Suite tool
+- Press 8 — Go to visible line 8 — Suite tool
+- Press 9 — Go to visible line 9 — Suite tool
+- Press 0 — Go to visible line 10 — Suite tool
+- Press + — Increase text size — Suite tool
+- Press = — Increase text size — Suite tool
+- Press - — Decrease text size — Suite tool
+- Press F2 — Rename current document — Suite tool
+- Press Ctrl+Alt+t — Text workbench — Suite tool
+- Press Ctrl+Alt+e — Export visible lines as TSV — Suite tool
+- Press Ctrl+Alt+b — Back up workspace — Suite tool
+- Press Ctrl+Alt+f — Feature Centre — Suite tool
+- Press Ctrl+Alt+s — Export study data — Suite tool
+- Press Ctrl+Alt+p — Print current view — Suite tool
+- Press Ctrl+Alt+d — Toggle dark or light theme — Suite tool
+- Press Ctrl+Alt+1 — Quick export: source text — Suite tool
+- Press Ctrl+Alt+2 — Quick export: translations — Suite tool
+- Press Ctrl+Alt+3 — Quick export: notes — Suite tool
+- Press Ctrl+Alt+4 — Quick export: Anki vocabulary — Suite tool
+- Press Ctrl+Alt+5 — Quick export: vocabulary TSV — Suite tool
+- Press Ctrl+Alt+6 — Quick export: frequency TSV — Suite tool
+- Press Ctrl+Alt+7 — Quick export: notebook TSV — Suite tool
+- Press Ctrl+Alt+8 — Quick export: view JSON — Suite tool
+- Press Ctrl+Alt+9 — Quick export: Markdown reader — Suite tool
+
+## Language profiles
+
+- Profile: Afar (aa) — Latn · ltr
+- Profile: Abkhaz (ab) — Cyrl · ltr
+- Profile: Acehnese (ace) — Latn · ltr
+- Profile: Acholi (ach) — Latn · ltr
+- Profile: Adyghe (ady) — Cyrl · ltr
+- Profile: Avestan (ae) — Avest · ltr
+- Profile: Afrikaans (af) — Latn · ltr
+- Profile: Akan (ak) — Latn · ltr
+- Profile: Akkadian (akk) — Xsux · ltr
+- Profile: Amharic (am) — Ethi · ltr
+- Profile: Aragonese (an) — Latn · ltr
+- Profile: Old English (ang) — Latn · ltr
+- Profile: Arabic (ar) — Arab · rtl
+- Profile: Biblical Aramaic (arc) — Hebr · rtl
+- Profile: Assamese (as) — Beng · ltr
+- Profile: Asturian (ast) — Latn · ltr
+- Profile: Avar (av) — Cyrl · ltr
+- Profile: Aymara (ay) — Latn · ltr
+- Profile: Azerbaijani (az) — Latn · ltr
+- Profile: Bashkir (ba) — Cyrl · ltr
+- Profile: Balinese (ban) — Latn · ltr
+- Profile: Belarusian (be) — Cyrl · ltr
+- Profile: Bemba (bem) — Latn · ltr
+- Profile: Bulgarian (bg) — Cyrl · ltr
+- Profile: Bhojpuri (bho) — Deva · ltr
+- Profile: Bislama (bi) — Latn · ltr
+- Profile: Bambara (bm) — Latn · ltr
+- Profile: Bengali (bn) — Beng · ltr
+- Profile: Tibetan (bo) — Tibt · ltr
+- Profile: Breton (br) — Latn · ltr
+- Profile: Bosnian (bs) — Latn · ltr
+- Profile: Buginese (bug) — Latn · ltr
+- Profile: Catalan (ca) — Latn · ltr
+- Profile: Chechen (ce) — Cyrl · ltr
+- Profile: Cebuano (ceb) — Latn · ltr
+- Profile: Chamorro (ch) — Latn · ltr
+- Profile: Cherokee (chr) — Cher · ltr
+- Profile: Central Kurdish (ckb) — Arab · rtl
+- Profile: Corsican (co) — Latn · ltr
+- Profile: Coptic (cop) — Copt · ltr
+- Profile: Cree (cr) — Cans · ltr
+- Profile: Crimean Tatar (crh) — Latn · ltr
+- Profile: Czech (cs) — Latn · ltr
+- Profile: Kashubian (csb) — Latn · ltr
+- Profile: Church Slavonic (cu) — Cyrl · ltr
+- Profile: Chuvash (cv) — Cyrl · ltr
+- Profile: Welsh (cy) — Latn · ltr
+- Profile: Danish (da) — Latn · ltr
+- Profile: German (de) — Latn · ltr
+- Profile: Lower Sorbian (dsb) — Latn · ltr
+- Profile: Dhivehi (dv) — Thaa · rtl
+- Profile: Dzongkha (dz) — Tibt · ltr
+- Profile: Ewe (ee) — Latn · ltr
+- Profile: Greek (el) — Grek · ltr
+- Profile: English (en) — Latn · ltr
+- Profile: Esperanto (eo) — Latn · ltr
+- Profile: Spanish (es) — Latn · ltr
+- Profile: Estonian (et) — Latn · ltr
+- Profile: Basque (eu) — Latn · ltr
+- Profile: Persian (fa) — Arab · rtl
+- Profile: Fulah (ff) — Latn · ltr
+- Profile: Finnish (fi) — Latn · ltr
+- Profile: Fijian (fj) — Latn · ltr
+- Profile: Faroese (fo) — Latn · ltr
+- Profile: Fon (fon) — Latn · ltr
+- Profile: French (fr) — Latn · ltr
+- Profile: Middle French (frm) — Latn · ltr
+- Profile: Old French (fro) — Latn · ltr
+- Profile: Western Frisian (fy) — Latn · ltr
+- Profile: Irish (ga) — Latn · ltr
+- Profile: Gan Chinese (gan) — Hans · ltr
+- Profile: Scottish Gaelic (gd) — Latn · ltr
+- Profile: Ge'ez (gez) — Ethi · ltr
+- Profile: Galician (gl) — Latn · ltr
+- Profile: Guarani (gn) — Latn · ltr
+- Profile: Old High German (goh) — Latn · ltr
+- Profile: Gothic (got) — Goth · ltr
+- Profile: Ancient Greek (grc) — Grek · ltr
+- Profile: Swiss German (gsw) — Latn · ltr
+- Profile: Gujarati (gu) — Gujr · ltr
+- Profile: Manx (gv) — Latn · ltr
+- Profile: Hausa (ha) — Latn · ltr
+- Profile: Hakka (hak) — Hans · ltr
+- Profile: Hawaiian (haw) — Latn · ltr
+- Profile: Hebrew (he) — Hebr · rtl
+- Profile: Hindi (hi) — Deva · ltr
+- Profile: Hiligaynon (hil) — Latn · ltr
+- Profile: Croatian (hr) — Latn · ltr
+- Profile: Upper Sorbian (hsb) — Latn · ltr
+- Profile: Haitian Creole (ht) — Latn · ltr
+- Profile: Hungarian (hu) — Latn · ltr
+- Profile: Armenian (hy) — Armn · ltr
+- Profile: Interlingua (ia) — Latn · ltr
+- Profile: Indonesian (id) — Latn · ltr
+- Profile: Interlingue (ie) — Latn · ltr
+- Profile: Igbo (ig) — Latn · ltr
+- Profile: Ilocano (ilo) — Latn · ltr
+- Profile: Ido (io) — Latn · ltr
+- Profile: Icelandic (is) — Latn · ltr
+- Profile: Italian (it) — Latn · ltr
+- Profile: Inuktitut (iu) — Cans · ltr
+- Profile: Japanese (ja) — Jpan · ltr
+- Profile: Javanese (jv) — Latn · ltr
+- Profile: Georgian (ka) — Geor · ltr
+- Profile: Kabyle (kab) — Latn · ltr
+- Profile: Kongo (kg) — Latn · ltr
+- Profile: Kazakh (kk) — Cyrl · ltr
+- Profile: Khmer (km) — Khmr · ltr
+- Profile: Kannada (kn) — Knda · ltr
+- Profile: Korean (ko) — Kore · ltr
+- Profile: Konkani (kok) — Deva · ltr
+- Profile: Krio (kri) — Latn · ltr
+- Profile: Kurdish (ku) — Latn · ltr
+- Profile: Komi (kv) — Cyrl · ltr
+- Profile: Cornish (kw) — Latn · ltr
+- Profile: Kyrgyz (ky) — Cyrl · ltr
+- Profile: Latin (la) — Latn · ltr
+- Profile: Luxembourgish (lb) — Latn · ltr
+- Profile: Ganda (lg) — Latn · ltr
+- Profile: Limburgish (li) — Latn · ltr
+- Profile: Lakota (lkt) — Latn · ltr
+- Profile: Lingala (ln) — Latn · ltr
+- Profile: Lao (lo) — Laoo · ltr
+- Profile: Lithuanian (lt) — Latn · ltr
+- Profile: Mizo (lus) — Latn · ltr
+- Profile: Latvian (lv) — Latn · ltr
+- Profile: Madurese (mad) — Latn · ltr
+- Profile: Maithili (mai) — Deva · ltr
+- Profile: Malagasy (mg) — Latn · ltr
+- Profile: Middle Irish (mga) — Latn · ltr
+- Profile: Maori (mi) — Latn · ltr
+- Profile: Minangkabau (min) — Latn · ltr
+- Profile: Macedonian (mk) — Cyrl · ltr
+- Profile: Malayalam (ml) — Mlym · ltr
+- Profile: Mongolian (mn) — Cyrl · ltr
+- Profile: Marathi (mr) — Deva · ltr
+- Profile: Malay (ms) — Latn · ltr
+- Profile: Maltese (mt) — Latn · ltr
+- Profile: Burmese (my) — Mymr · ltr
+- Profile: Neapolitan (nap) — Latn · ltr
+- Profile: Norwegian Bokmål (nb) — Latn · ltr
+- Profile: Northern Ndebele (nd) — Latn · ltr
+- Profile: Low German (nds) — Latn · ltr
+- Profile: Nepali (ne) — Deva · ltr
+- Profile: Dutch (nl) — Latn · ltr
+- Profile: Norwegian Nynorsk (nn) — Latn · ltr
+- Profile: Norwegian (no) — Latn · ltr
+- Profile: Southern Ndebele (nr) — Latn · ltr
+- Profile: Northern Sotho (nso) — Latn · ltr
+- Profile: Navajo (nv) — Latn · ltr
+- Profile: Chichewa (ny) — Latn · ltr
+- Profile: Occitan (oc) — Latn · ltr
+- Profile: Oromo (om) — Latn · ltr
+- Profile: Odia (or) — Orya · ltr
+- Profile: Ossetian (os) — Cyrl · ltr
+- Profile: Ottoman Turkish (ota) — Arab · rtl
+- Profile: Punjabi (pa) — Guru · ltr
+- Profile: Middle Persian (pal) — Pahl · ltr
+- Profile: Nigerian Pidgin (pcm) — Latn · ltr
+- Profile: Pali (pi) — Deva · ltr
+- Profile: Polish (pl) — Latn · ltr
+- Profile: Pashto (ps) — Arab · rtl
+- Profile: Portuguese (pt) — Latn · ltr
+- Profile: Quechua (qu) — Latn · ltr
+- Profile: Romansh (rm) — Latn · ltr
+- Profile: Kirundi (rn) — Latn · ltr
+- Profile: Romanian (ro) — Latn · ltr
+- Profile: Russian (ru) — Cyrl · ltr
+- Profile: Rusyn (rue) — Cyrl · ltr
+- Profile: Kinyarwanda (rw) — Latn · ltr
+- Profile: Sanskrit (sa) — Deva · ltr
+- Profile: Yakut (sah) — Cyrl · ltr
+- Profile: Santali (sat) — Olck · ltr
+- Profile: Sardinian (sc) — Latn · ltr
+- Profile: Sicilian (scn) — Latn · ltr
+- Profile: Scots (sco) — Latn · ltr
+- Profile: Sindhi (sd) — Arab · rtl
+- Profile: Northern Sami (se) — Latn · ltr
+- Profile: Sango (sg) — Latn · ltr
+- Profile: Old Irish (sga) — Latn · ltr
+- Profile: Sinhala (si) — Sinh · ltr
+- Profile: Slovak (sk) — Latn · ltr
+- Profile: Slovenian (sl) — Latn · ltr
+- Profile: Samoan (sm) — Latn · ltr
+- Profile: Shona (sn) — Latn · ltr
+- Profile: Somali (so) — Latn · ltr
+- Profile: Albanian (sq) — Latn · ltr
+- Profile: Serbian (sr) — Cyrl · ltr
+- Profile: Swati (ss) — Latn · ltr
+- Profile: Sesotho (st) — Latn · ltr
+- Profile: Sundanese (su) — Latn · ltr
+- Profile: Sumerian (sux) — Xsux · ltr
+- Profile: Swedish (sv) — Latn · ltr
+- Profile: Swahili (sw) — Latn · ltr
+- Profile: Classical Syriac (syc) — Syrc · rtl
+- Profile: Tamil (ta) — Taml · ltr
+- Profile: Telugu (te) — Telu · ltr
+- Profile: Tetum (tet) — Latn · ltr
+- Profile: Tajik (tg) — Cyrl · ltr
+- Profile: Thai (th) — Thai · ltr
+- Profile: Tigrinya (ti) — Ethi · ltr
+- Profile: Turkmen (tk) — Latn · ltr
+- Profile: Tagalog (tl) — Latn · ltr
+- Profile: Setswana (tn) — Latn · ltr
+- Profile: Tongan (to) — Latn · ltr
+- Profile: Tok Pisin (tpi) — Latn · ltr
+- Profile: Turkish (tr) — Latn · ltr
+- Profile: Tsonga (ts) — Latn · ltr
+- Profile: Tatar (tt) — Cyrl · ltr
+- Profile: Twi (tw) — Latn · ltr
+- Profile: Udmurt (udm) — Cyrl · ltr
+- Profile: Uyghur (ug) — Arab · rtl
+- Profile: Ukrainian (uk) — Cyrl · ltr
+- Profile: Urdu (ur) — Arab · rtl
+- Profile: Uzbek (uz) — Latn · ltr
+- Profile: Venda (ve) — Latn · ltr
+- Profile: Vietnamese (vi) — Latn · ltr
+- Profile: Volapük (vo) — Latn · ltr
+- Profile: Walloon (wa) — Latn · ltr
+- Profile: Waray (war) — Latn · ltr
+- Profile: Wolof (wo) — Latn · ltr
+- Profile: Kalmyk (xal) — Cyrl · ltr
+- Profile: Classical Armenian (xcl) — Armn · ltr
+- Profile: Xhosa (xh) — Latn · ltr
+- Profile: Yiddish (yi) — Hebr · rtl
+- Profile: Yoruba (yo) — Latn · ltr
+- Profile: Cantonese (yue) — Hant · ltr
+- Profile: Zhuang (za) — Latn · ltr
+- Profile: Chinese (zh) — Hans · ltr
+- Profile: Literary Chinese (zh-lit) — Hant · ltr
+- Profile: Zulu (zu) — Latn · ltr
+
+## Language resources
+
+- Language browser (231 languages) — Search, set languages, copy codes
+- Numeral converter (19 systems, both directions) — Digits in every script
+- Punctuation profiles (15 scripts) — Quotes and sentence marks
+- Intl formatting playground (10 tools) — Segmenter, plural, lists, dates
+- Script detector — Which scripts are in the text
+- Direction tester — RTL/LTR preview
+- Language profile viewer — Case rules, digits, punctuation for a language
+- Locale maximiser — Locale details
+- Plural category checker — Which plural class a number uses
+- Collation comparator — Dictionary order for two words
+
+## Notebook tools
+
+- Tag notes for current document — Notebook operations
+- Convert translations into notes — Notebook operations
+- Convert notes into translations — Notebook operations
+- Extract bracketed terms — Candidate vocabulary
+- Find and replace in notes — Notebook operations
+- Merge duplicate notes — Notebook operations
+- Insert date stamp — Notebook operations
+- Insert note template — Date, language, reference
+- Pin notes by tag — Notebook operations
+- Unpin everything — Notebook operations
+- Markdown journal export — Formatted notes
+- Note calendar view — Grouped by month
+- Import notes from TXT — sentence TAB note
+- Export pinned notes archive — JSON
+- Clear note history — Keep latest only
+- Notebook word count report — Totals
+
+## Numeral systems
+
+- Digits → Western digits — Convert western digits
+- Digits → Arabic-Indic — Convert western digits
+- Digits → Extended Arabic-Indic (Persian) — Convert western digits
+- Digits → Devanagari — Convert western digits
+- Digits → Bengali — Convert western digits
+- Digits → Tamil — Convert western digits
+- Digits → Telugu — Convert western digits
+- Digits → Kannada — Convert western digits
+- Digits → Malayalam — Convert western digits
+- Digits → Gujarati — Convert western digits
+- Digits → Gurmukhi (Punjabi) — Convert western digits
+- Digits → Thai — Convert western digits
+- Digits → Lao — Convert western digits
+- Digits → Khmer — Convert western digits
+- Digits → Myanmar (Burmese) — Convert western digits
+- Digits → Mongolian — Convert western digits
+- Digits → Sinhala — Convert western digits
+- Digits → Tibetan — Convert western digits
+- Digits → Odia — Convert western digits
+- Western digits → western digits — Convert to 0-9
+- Arabic-Indic → western digits — Convert to 0-9
+- Extended Arabic-Indic (Persian) → western digits — Convert to 0-9
+- Devanagari → western digits — Convert to 0-9
+- Bengali → western digits — Convert to 0-9
+- Tamil → western digits — Convert to 0-9
+- Telugu → western digits — Convert to 0-9
+- Kannada → western digits — Convert to 0-9
+- Malayalam → western digits — Convert to 0-9
+- Gujarati → western digits — Convert to 0-9
+- Gurmukhi (Punjabi) → western digits — Convert to 0-9
+- Thai → western digits — Convert to 0-9
+- Lao → western digits — Convert to 0-9
+- Khmer → western digits — Convert to 0-9
+- Myanmar (Burmese) → western digits — Convert to 0-9
+- Mongolian → western digits — Convert to 0-9
+- Sinhala → western digits — Convert to 0-9
+- Tibetan → western digits — Convert to 0-9
+- Odia → western digits — Convert to 0-9
+
+## Practice sheets
+
+- Practice generator (12 worksheets) — Printable from your own data
+- Word search puzzle — Grid hunt
+- Vocabulary bingo — 5 by 5 grid
+- Matching exercise — Two columns
+- Gap-fill worksheet — Every Nth word
+- Jumbled words — Unscramble
+- Dictation sheet — From translations
+- Translation quiz with key — Answers on the key page
+- Vocabulary cards print grid — Cut-out cards
+- Handwriting practice lines — Guide lines
+- Sentence reconstruction sheet — Skeleton sentences
+- Error hunt punctuation practice — Fix the slips
+- Weekly review sheet — Everything on one page
+
+## Print layouts
+
+- Two-column document print — Print preset
+- Interlinear grid print — Source above translation
+- Verse cards print — One verse per row
+- Vocabulary cards print — Cut-out grid
+- Notebook journal print — With writing lines
+- Progress dashboard print — Bars per document
+- Reading plan checklist print — Tick boxes
+- Collection cover page print — Statistics
+- Favourites one-pager print — Starred terms
+- Pinned notes one-pager print — Quick reference
+- Current view print (built-in) — What you see
+- PDF via system print (built-in) — Save as PDF
+
+## Punctuation profiles
+
+- Punctuation profile: Latin / Western European — Quotes, sentence ends, dash rules
+- Punctuation profile: CJK (Chinese/Japanese) — Quotes, sentence ends, dash rules
+- Punctuation profile: Arabic — Quotes, sentence ends, dash rules
+- Punctuation profile: Hebrew — Quotes, sentence ends, dash rules
+- Punctuation profile: Devanagari (Hindi/Nepali) — Quotes, sentence ends, dash rules
+- Punctuation profile: Thai — Quotes, sentence ends, dash rules
+- Punctuation profile: Khmer — Quotes, sentence ends, dash rules
+- Punctuation profile: Tibetan — Quotes, sentence ends, dash rules
+- Punctuation profile: Georgian — Quotes, sentence ends, dash rules
+- Punctuation profile: Armenian — Quotes, sentence ends, dash rules
+- Punctuation profile: Ethiopic — Quotes, sentence ends, dash rules
+- Punctuation profile: Syriac — Quotes, sentence ends, dash rules
+- Punctuation profile: Greek — Quotes, sentence ends, dash rules
+- Punctuation profile: Cyrillic (Russian etc.) — Quotes, sentence ends, dash rules
+- Punctuation profile: Burmese — Quotes, sentence ends, dash rules
+
+## Reading filters
+
+- Sentences over 60 words — Advanced reading filter
+- Sentences over 100 words — Advanced reading filter
+- Sentences with exclamation marks — Advanced reading filter
+- Sentences with dialogue dashes — Advanced reading filter
+- Sentences starting with a lowercase letter — Advanced reading filter
+- Sentences with mid-sentence capitals (proper nouns) — Advanced reading filter
+- Sentences with ALL-CAPS words (3+ letters) — Advanced reading filter
+- Sentences with abbreviations — Advanced reading filter
+- Sentences with parentheses — Advanced reading filter
+- Sentences with quotation marks — Advanced reading filter
+- Sentences with semicolons — Advanced reading filter
+- Sentences with colons — Advanced reading filter
+- Sentences with four or more commas — Advanced reading filter
+- Sentences with hyphenated compounds — Advanced reading filter
+- Sentences with apostrophes — Advanced reading filter
+- CJK-only sentences — Advanced reading filter
+- Sentences ending without terminal punctuation — Advanced reading filter
+- Single-word sentences — Advanced reading filter
+- Sentences with inline verse references — Advanced reading filter
+- Sentences with URLs or emails — Advanced reading filter
+- Sentences with ellipsis — Advanced reading filter
+- Very short sentences (under 20 characters) — Advanced reading filter
+- Very long sentences (over 200 characters) — Advanced reading filter
+- Sentences with rare long words (10+ letters) — Advanced reading filter
+- Sentences with Roman numerals — Advanced reading filter
+- Sentences with date-like patterns — Advanced reading filter
+- Sentences starting with the same word as the previous line — Advanced reading filter
+- Sentences with odd number of quotation marks — Advanced reading filter
+- Sentences with unbalanced brackets — Advanced reading filter
+- Sentences with mixed digits and letters — Advanced reading filter
+- Sentences containing a dash aside — Advanced reading filter
+- Sentences where average word length exceeds 8 — Advanced reading filter
+- Sentences with long vowel-run words — Advanced reading filter
+- Pinned notes — Advanced reading filter
+- Sentences with the longest word in the collection — Advanced reading filter
+- Sentences whose glosses are fully explained — Advanced reading filter
+
+## Search & concordance
+
+- Search centre with structured fields — All words, phrase, exclude
+- Search translations field — Option
+- Search notes field — Option
+- Search saved meanings — Option
+- Case-sensitive search — Option
+- Collocations tool — Word partners export
+- Keyword-in-context list — KWIC table with TSV export
+- Occurrence jump list — Results with Go buttons
+- Global search box (built-in) — Header search
+- Concordance with jumps (built-in) — Original feature
+- Export collocations TSV — Frequency of partners
+- KWIC TSV export — Spreadsheet-ready
+- Scripture reference finder — Find verse refs in text
+- Word frequency (built-in) — Term counts
+- Next unread navigation (built-in) — Continue reading
+- Search within one document (built-in) — Scope control
+- Replace helper via workbench — Find/replace on copies
+- Duplicate line detector — Audit
+- Empty meanings finder (built-in) — Missing meanings filter
+- Saved-term filter (built-in) — Vocabulary lines
+- Bookmark search (built-in) — Bookmark view
+- Translation status filter (built-in) — Translated or not
+
+## Session & reading
+
+- Session overview dialog — Time, lines, terms
+- Reading timer with title clock — Start/stop
+- Session counter reset — Fresh numbers
+- Autoscroll reader — Slow page turn
+- Stop autoscroll — Control
+- Reading pace calculator — Words to minutes
+- Break reminder (pomodoro) — Configurable
+- Session log export — TSV
+- Today focus summary — Quick counts
+- Daily lines-read tracking — Automatic in day log
+- Daily terms-saved tracking — Automatic in day log
+- Weekly activity report — Audit
+- Reading target (built-in) — Goal
+- Named reading orders (built-in) — Collections
+- Reading collections switcher (built-in) — Apply saved orders
+- Session clipboard history — Recent copies
+- Quick copy keys C/X/G — Keyboard
+- Copy with reference — Formatted copy
+
+## Study Centre (built-in)
+
+- Vocabulary with no saved meaning — Data audit
+- Vocabulary without examples — Data audit
+- Vocabulary without tags — Data audit
+- Exact-text vocabulary — Data audit
+- Multiword expressions — Data audit
+- Single-grapheme entries — Data audit
+- Entries containing digits — Data audit
+- Entries containing punctuation — Data audit
+- Long saved expressions — Data audit
+- Terms never manually revised — Data audit
+- Terms manually revised 5+ times — Data audit
+- Terms with multiple meaning lines — Data audit
+- Terms saved in the last 24 hours — Data audit
+- Terms saved in the last 7 days — Data audit
+- Vocabulary used in multiple documents — Data audit
+- Vocabulary with identical source and meaning — Data audit
+- Same spelling across language pairs — Data audit
+- Same meaning for different words — Data audit
+- Vocabulary tag inventory — Data audit
+- Notebook tag inventory — Data audit
+- Notes without tags — Data audit
+- Long notes (500+ characters) — Data audit
+- Notes changed in the last week — Data audit
+- Notes containing both translation and commentary — Data audit
+- Notebook history audit — Data audit
+- Document coverage summary — Data audit
+- Language-pair learning percentages — Data audit
+- Repeated sentence inventory — Data audit
+- Top 100 frequent unexplained terms — Data audit
+- Rare terms (one occurrence) — Data audit
+- Longest 100 source sentences — Data audit
+- Reading pace estimate by document — Data audit
+- Bible language coverage — Data audit
+- Bible chapter coverage — Data audit
+- Bible cross-language gaps — Data audit
+- Bible notes without verse text — Data audit
+- Language code inventory — Data audit
+- Source text only — Export preset
+- Translations only — Export preset
+- Notes only — Export preset
+- Source and translation alternating — Export preset
+- Source and notes alternating — Export preset
+- Numbered source sentences — Export preset
+- Source with document headings — Export preset
+- Markdown annotated reader — Export preset
+- Anki-compatible vocabulary TSV — Export preset
+- Reverse flashcard TSV — Export preset
+- Visible rows as JSON — Export preset
+- Bookmarked source excerpts — Export preset
+- Unread source excerpts — Export preset
+- Bible reference and verse pairs — Export preset
+- Unexplained terms alphabetically — Export preset
+- Learnt vocabulary only — Export preset
+- Unlearnt vocabulary only — Export preset
+- High-contrast reading — Appearance toggle
+- Compact sentence spacing — Appearance toggle
+- Wide reading column — Appearance toggle
+- Narrow reading column — Appearance toggle
+- Hide notes in reader — Appearance toggle
+- Hide translations in reader — Appearance toggle
+- Hide vocabulary highlighting — Appearance toggle
+- Centre source text — Appearance toggle
+- Justify source text — Appearance toggle
+- Force right-to-left source — Appearance toggle
+- Force left-to-right source — Appearance toggle
+- Large word meanings — Appearance toggle
+- Large notes — Appearance toggle
+- Large translations — Appearance toggle
+- Hide all word glosses — Appearance toggle
+- Bold source text — Appearance toggle
+- Extra letter spacing — Appearance toggle
+- Disable motion — Appearance toggle
+- Disable hover tooltips — Appearance toggle
+- Dim inactive sentences — Appearance toggle
+- Hide bookmark controls — Appearance toggle
+- Blue navigation theme — Appearance toggle
+- Large navigation buttons — Appearance toggle
+- Large reader buttons — Appearance toggle
+- First visible line — Navigation command
+- Last visible line — Navigation command
+- Random visible line — Navigation command
+- Next document — Navigation command
+- Previous document — Navigation command
+- Next annotated line — Navigation command
+- Previous annotated line — Navigation command
+- Next bookmark — Navigation command
+- Previous bookmark — Navigation command
+- Next missing meaning — Navigation command
+- Previous missing meaning — Navigation command
+- Next translated line — Navigation command
+- Previous translated line — Navigation command
+- Next learnt term — Navigation command
+- Previous learnt term — Navigation command
+- Clear advanced filters — Reset the view
+- Mark visible lines read — Bulk action
+- Mark visible lines unread — Bulk action
+- Bookmark visible lines — Bulk action
+- Remove visible bookmarks — Bulk action
+- Reading target — Set a goal
+- Named reading orders — Saved orders
+- Reset appearance preferences — Clean slate
+- Reading collections — Named orders
+
+## Study data
+
+- Export study data as JSONL — Line-delimited JSON
+- Import JSONL records — Merge
+- Database counts viewer — Audit
+- Orphaned record finder — Audit
+- Pending writes viewer — Save state
+- Reset reading positions — Privacy
+- Clear demo documents — Cleanup
+- Export settings profile — Theme, font, views
+- Import settings profile — Apply
+- Wipe drill statistics — Reset
+- Wipe day log — Reset
+- Backup reminder interval — Nag setting
+- Storage estimate — Size check
+- Cross-pair term checker — Duplicates across pairs
+- Settings key inventory — Everything stored
+- Factory reset study data — Double-confirmed danger
+
+## Text analytics
+
+- Vocabulary meaning length extremes — Text analysis report
+- Notes with earliest history versions — Text analysis report
+- Repeated word detector (word word) — Text analysis report
+- Sentence opener variety — Text analysis report
+- Word length distribution — Text analysis report
+- Flesch reading ease (Latin-script documents) — Text analysis report
+- Adverb density (-ly words, English documents) — Text analysis report
+- Hapax legomena share per document — Text analysis report
+- Longest words per document — Text analysis report
+- Punctuation density per document — Text analysis report
+- Dialogue share (lines with quotes or dashes) — Text analysis report
+- Question share per document — Text analysis report
+- Type-token ratio across languages — Text analysis report
+- Numerals per document — Text analysis report
+- Capitalised multi-word names — Text analysis report
+- Parenthetical content inventory — Text analysis report
+- Direct speech verbs (English documents) — Text analysis report
+- Conjunction-heavy sentences (3+ connectors) — Text analysis report
+- Initial-letter runs (lines starting with the same letter) — Text analysis report
+- Words-per-line profile (median and P90) — Text analysis report
+- Script transitions within sentences — Text analysis report
+- Alliteration detection (same starting sound, 3+ words) — Text analysis report
+
+## Text workbench
+
+- Lowercase text (Case) — Workbench transformation
+- Uppercase text (Case) — Workbench transformation
+- Capitalise each word (Case) — Workbench transformation
+- Title Case For Words Over 3 Letters (Case) — Workbench transformation
+- Sentence case (first letter of each sentence) (Case) — Workbench transformation
+- Swap case (invert) (Case) — Workbench transformation
+- AlTeRnAtInG case (Case) — Workbench transformation
+- First letter of text only (Case) — Workbench transformation
+- Lowercase first letter of each line (Case) — Workbench transformation
+- Remove ALL CAPITALS inside lines (Case) — Workbench transformation
+- camelCase words joined (Case) — Workbench transformation
+- snake_case words joined (Case) — Workbench transformation
+- kebab-case words joined (Case) — Workbench transformation
+- NFC canonical composition (Unicode) — Workbench transformation
+- NFD canonical decomposition (Unicode) — Workbench transformation
+- NFKC compatibility composition (Unicode) — Workbench transformation
+- NFKD compatibility decomposition (Unicode) — Workbench transformation
+- Remove diacritics (accents) (Unicode) — Workbench transformation
+- Curly quotes to straight quotes (Unicode) — Workbench transformation
+- Straight to punctuation-profile quotes (Unicode) — Workbench transformation
+- Remove directional marks (LRM/RLM) (Unicode) — Workbench transformation
+- Remove bidi isolates (Unicode) — Workbench transformation
+- Remove zero-width characters and BOM (Unicode) — Workbench transformation
+- Normalise all dashes to hyphen (Unicode) — Workbench transformation
+- Normalise ellipsis to three dots (Unicode) — Workbench transformation
+- Three dots to ellipsis character (Unicode) — Workbench transformation
+- Full-width to half-width forms (Unicode) — Workbench transformation
+- Half-width to full-width (Latin) (Unicode) — Workbench transformation
+- Superscripts and subscripts to normal digits (Unicode) — Workbench transformation
+- Remove emoji and symbol characters (Unicode) — Workbench transformation
+- Escape HTML entities (Unicode) — Workbench transformation
+- Unescape HTML entities (Unicode) — Workbench transformation
+- URL-encode text (Unicode) — Workbench transformation
+- URL-decode text (Unicode) — Workbench transformation
+- Base64 encode (Unicode) — Workbench transformation
+- Base64 decode (Unicode) — Workbench transformation
+- Unicode codepoint list (Unicode) — Workbench transformation
+- Collapse repeated spaces (Whitespace) — Workbench transformation
+- Trim each line (Whitespace) — Workbench transformation
+- Trim trailing spaces only (Whitespace) — Workbench transformation
+- Trim leading spaces only (Whitespace) — Workbench transformation
+- Remove empty lines (Whitespace) — Workbench transformation
+- Remove ALL spaces (Whitespace) — Workbench transformation
+- Remove ALL whitespace including newlines (Whitespace) — Workbench transformation
+- Tabs to two spaces (Whitespace) — Workbench transformation
+- Tabs to four spaces (Whitespace) — Workbench transformation
+- Spaces to tabs (Whitespace) — Workbench transformation
+- Windows line endings to Unix (Whitespace) — Workbench transformation
+- Unix line endings to Windows (Whitespace) — Workbench transformation
+- Join all lines (remove line breaks) (Whitespace) — Workbench transformation
+- Single space after sentence punctuation (Whitespace) — Workbench transformation
+- Remove space before punctuation (Whitespace) — Workbench transformation
+- Remove leading line numbers (Whitespace) — Workbench transformation
+- Add line numbers (Whitespace) — Workbench transformation
+- Add padded line numbers (001.) (Whitespace) — Workbench transformation
+- Wrap lines at 72 characters (Whitespace) — Workbench transformation
+- Sort lines alphabetically (Lines) — Workbench transformation
+- Sort lines reverse alphabetically (Lines) — Workbench transformation
+- Sort lines by length (short first) (Lines) — Workbench transformation
+- Sort lines by length (long first) (Lines) — Workbench transformation
+- Reverse line order (Lines) — Workbench transformation
+- Remove duplicate lines (Lines) — Workbench transformation
+- Remove adjacent duplicate lines (Lines) — Workbench transformation
+- Shuffle lines (Lines) — Workbench transformation
+- Interleave lines with blank lines (Lines) — Workbench transformation
+- Indent every line by four spaces (Lines) — Workbench transformation
+- Remove common indentation (Lines) — Workbench transformation
+- Keep lines matching a pattern (Lines) — Workbench transformation
+- Remove lines matching a pattern (Lines) — Workbench transformation
+- Number sentences one per line (Lines) — Workbench transformation
+- One sentence per line (Lines) — Workbench transformation
+- One word per line (Lines) — Workbench transformation
+- One grapheme per line (Lines) — Workbench transformation
+- Word frequency list (top 50) (Lines) — Workbench transformation
+- Character frequency list (Lines) — Workbench transformation
+- Text statistics summary (Lines) — Workbench transformation
+- Remove all punctuation (Punctuation) — Workbench transformation
+- Punctuation to spaces (Punctuation) — Workbench transformation
+- Remove digits (Punctuation) — Workbench transformation
+- Remove Latin letters (Punctuation) — Workbench transformation
+- Keep only letters and spaces (Punctuation) — Workbench transformation
+- Remove terminal sentence punctuation (Punctuation) — Workbench transformation
+- Apply script quotation marks (Punctuation) — Workbench transformation
+- Normalise apostrophes (Punctuation) — Workbench transformation
+- Comma before final and removed (a, and b to a and b) (Punctuation) — Workbench transformation
+- Double spaces after periods removed (Punctuation) — Workbench transformation
+- Space after CJK and Latin boundary (Punctuation) — Workbench transformation
+- Remove spaces inside CJK text (Punctuation) — Workbench transformation
+- Remove combining marks only (Language) — Workbench transformation
+- Transliterate Russian (ISO 9) (Language) — Workbench transformation
+- Transliterate Greek to Latin (Language) — Workbench transformation
+- Transliterate Japanese kana (Hepburn) (Language) — Workbench transformation
+- Korean Hangul to Latin (RR) (Language) — Workbench transformation
+- Devanagari to Latin (basic) (Language) — Workbench transformation
+- Arabic to Latin (basic) (Language) — Workbench transformation
+- Hebrew to Latin (basic) (Language) — Workbench transformation
+- Script inventory of the text (Language) — Workbench transformation
+- Words sorted by language collation (Language) — Workbench transformation
+- Deduplicate words preserving order (Language) — Workbench transformation
+- Unique graphemes inventory (Language) — Workbench transformation
+
+## Vocabulary tools
+
+- Bulk mark explained terms learnt — Vocabulary operations
+- Bulk clear learnt status — Vocabulary operations
+- Mark glossary terms known — Vocabulary operations
+- Bulk tag by filter — Vocabulary operations
+- Find and replace in meanings — Vocabulary operations
+- Swap term and meaning (reverse deck) — Vocabulary operations
+- Merge two terms — Vocabulary operations
+- Delete terms by filter — Vocabulary operations
+- Import bulk terms from paste — term TAB meaning
+- Clone pair to a new pair — Vocabulary operations
+- Move pair to new meaning language — Remap
+- Rename a language everywhere — Remap
+- Normalise all keys to NFC — Unicode hygiene
+- Merge duplicate pairs — Deduplicate
+- Wipe all tags — Vocabulary operations
+- Export single pair JSON — Portable pair
+- Import pair JSON — Merge a pair
+- Copy meanings to another pair — No statuses moved
+- Random unlearnt term picker — Practice helper
+- Pair statistics viewer — Counts and percentages
+- Vocabulary integrity check — Find broken keys
+- Canonical-key deduplication — Case-insensitive merge

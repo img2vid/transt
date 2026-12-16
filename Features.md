@@ -137,3 +137,43 @@ The following functions are in the new reading interface and its desktop bridges
 ## Study Centre expansion
 
 24 advanced reading filters, 37 data audits, 17 export presets, 24 appearance/accessibility controls, 15 navigation commands, batch reading/bookmark updates, a reading target, named reading orders and a copy-only text workbench with 14 Unicode/text transformations. Reports have searchable tables, TSV and JSON output. All are available from the searchable Study Centre, without external services.
+
+---
+
+# Trans-T Suite expansion
+
+The suite keeps the 124 reader features, the shared study data, the Catholic Bible tools and the original Study Centre above, and adds a registered catalogue of **1,169 features** in total. The live, searchable list is in the app's **Feature Centre** (press Z); the machine-readable index is [FEATURE-INDEX.md](FEATURE-INDEX.md). Category counts:
+
+| Category | Count | What it covers |
+| --- | --- | --- |
+| Language profiles | 231 | Per-language profile pages: native name, script, direction, case rules, digits, punctuation |
+| Study Centre (built-in) | 102 | The original filters, reports, exports, views and navigation |
+| Text workbench | 100 | Transformations: case, Unicode, whitespace, lines, punctuation, transliteration, encodings |
+| Core · reading room | 76 | The original reader and import/export features |
+| Appearance | 67 | 36 themes, 24 typefaces, width/gloss size, quick keys, screen-reader option |
+| Keyboard shortcuts | 57 | Copy, export, navigate, themes, workbench, quick exports (Ctrl+Alt+1–9) |
+| Data audits | 45 | Vocabulary, notebook, verse and document integrity reports |
+| Export & data | 43 | Anki/Pleco/Quizlet/LingQ formats, CSV/JSON/YAML/XML/SQL, analytics exports |
+| Bible tools | 40 | Reading plans, numbering converter, verse diff, verse of the day, alignment |
+| Numeral systems | 38 | 19 digit systems, each direction registered as a tool |
+| Reading filters | 36 | Sentence anatomy filters (length, dialogue, quotes, numerals, scripts…) |
+| Document tools | 26 | Merge, split, chapters, resegment, statistics, readability, bulk language |
+| Core · shared study data | 24 | The original pair and notebook features |
+| Core · Bible | 24 | The original Bible reader features |
+| Text analytics | 22 | Repeated words, Flesch scores, TTR, hapax, dialogue share, script transitions |
+| Vocabulary tools | 22 | Bulk statuses, tags, replace, swap, merge, remap pairs, NFC normalise |
+| Search & concordance | 22 | Structured search centre, KWIC, collocations, jumps |
+| Flashcards | 19 | 18 drill modes with accuracy tracking plus the chooser |
+| Session & reading | 18 | Timer, autoscroll, pace, pomodoro, day log, clipboard ring |
+| Converters | 18 | Markdown/wiki/RTF/LaTeX strips, column picks, corpus importers, aligner |
+| Notebook tools | 16 | Bulk tags, conversions, templates, calendar, markdown journal |
+| Study data | 16 | JSONL import/export, orphans, settings profiles, factory reset |
+| Punctuation profiles | 15 | Per-script quotation and sentence punctuation |
+| Accessibility | 15 | Sizes, spacing, themes, announcements, overlays, toggles |
+| Practice sheets | 13 | Word search, bingo, matching, gap-fill, dictation, quiz, cards, review |
+| Print layouts | 12 | Two-column, interlinear, cards, dashboard, plans, cover page |
+| Core · import / preferences / export / backup | 42 | The original import, preference, export and backup features |
+| Language resources | 10 | Browser, converter entry points, Intl playground, script tools |
+| Core · export (built-in) | 8 | The original export formats |
+
+Every entry in the Feature Centre either runs a real tool in the app or marks a built-in behaviour of the reader. No network access is used anywhere; the count is verifiable in the browser console via `TT_REG.length`.
