@@ -31,9 +31,7 @@ Source: "..\..\build\windows\app\*"; DestDir: "{app}"; Flags: ignoreversion recu
 
 [Icons]
 Name: "{group}\Trans-T"; Filename: "{app}\Trans-T.exe"; WorkingDir: "{app}"
-Name: "{group}\Trans-T Studio"; Filename: "{app}\runtime\bin\javaw.exe"; Parameters: "-cp ""classes;lib\provided\*"" org.omegat.Main"; WorkingDir: "{app}"
-Name: "{group}\Trans-T PDF"; Filename: "{app}\runtime\bin\javaw.exe"; Parameters: "-cp ""classes;lib\provided\*"" org.omegat.TransT"; WorkingDir: "{app}"
 Name: "{autodesktop}\Trans-T"; Filename: "{app}\Trans-T.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Trans-T.exe"; Description: "Open Trans-T in your web browser"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\Trans-T.exe"; Description: "Open Trans-T desktop"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent

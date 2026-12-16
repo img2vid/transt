@@ -29,23 +29,9 @@ jobs:
           node check.cjs
           if ($LASTEXITCODE -ne 0) { throw 'Reader checks failed.' }
           npm install --ignore-scripts --no-save --no-package-lock --no-fund --no-audit playwright-core@1.56.1
-      - name: Get the runtime to include with Studio and PDF
-        uses: actions/setup-java@v5
+      - uses: actions/setup-dotnet@v4
         with:
-          distribution: temurin
-          java-version: '21'
-          java-package: jre
-          architecture: x64
-      - name: Save the runtime location
-        shell: pwsh
-        run: '"TRANS_T_JRE=$env:JAVA_HOME" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append'
-      - name: Get the compiler
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '21'
-          java-package: jdk
-          architecture: x64
+          dotnet-version: '10.0.x'
       - name: Check for Inno Setup
         shell: pwsh
         run: |
@@ -56,15 +42,15 @@ jobs:
           }
       - name: Compile the applications and build setup
         shell: pwsh
-        run: ./packaging/windows/build.ps1 -RuntimeHome $env:TRANS_T_JRE -BuildNumber $env:GITHUB_RUN_NUMBER
-      - name: Install, check the reader, Studio and PDF, then uninstall
+        run: ./packaging/windows/build.ps1 -BuildNumber $env:GITHUB_RUN_NUMBER
+      - name: Install, check the desktop and SQLite bridge, then uninstall
         shell: pwsh
         run: ./packaging/windows/test-installed.ps1
       - name: Create checksums
         shell: pwsh
         run: |
           Set-Location dist
-          'Trans-T-Setup-x64.exe', 'Trans-T.exe' | ForEach-Object {
+          'Trans-T-Setup-x64.exe', 'Trans-T.exe', 'ThirdPartyNotices.txt' | ForEach-Object {
             $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $_).Hash.ToLowerInvariant()
             "$hash  $_"
           } | Set-Content -Encoding ascii SHA256SUMS.txt
@@ -74,6 +60,7 @@ jobs:
           path: |
             dist/Trans-T-Setup-x64.exe
             dist/Trans-T.exe
+            dist/ThirdPartyNotices.txt
             dist/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0
@@ -101,13 +88,13 @@ jobs:
           sha256sum --check SHA256SUMS.txt
           tag="build-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           cat > release.md <<'NOTES'
-          **Windows 10/11 x64** — Download **Trans-T-Setup-x64.exe** to install the full application. The Start menu includes the reading room, Trans-T Studio and Trans-T PDF. The installer includes a private Eclipse Temurin 21 runtime for Studio and PDF. No separate Java installation is needed.
+          **Windows 10/11 x64** — Download **Trans-T-Setup-x64.exe** for the desktop reader. No Java or OmegaT Studio is bundled. Microsoft Edge WebView2 Runtime is required (usually already present on Windows 11); the .NET runtime is bundled.
 
-          **Trans-T.exe** opens only the reading room in your default browser. It runs without setup. Keep a JSON backup before changing browsers or switching editions.
+          **Trans-T.exe** is the same desktop reader without installation. Both editions use the same local SQLite database in %LOCALAPPDATA%\Trans-T\Data. Browser history and cookie clearing do not delete it. Export both a workspace JSON and a .ttdb database backup from the old browser reader and restore them in the desktop edition.
 
           Both downloads are unsigned. See **SHA256SUMS.txt** for checksums. The source archives below include the reader, modified OmegaT sources, licence notices and build scripts.
           NOTES
-          gh release create "$tag" Trans-T-Setup-x64.exe Trans-T.exe SHA256SUMS.txt \
+          gh release create "$tag" Trans-T-Setup-x64.exe Trans-T.exe ThirdPartyNotices.txt SHA256SUMS.txt \
             --target "$GITHUB_SHA" --title "Trans-T for Windows x64 · Build $GITHUB_RUN_NUMBER" \
             --notes-file release.md --latest
           gh release download "$tag" --dir downloads

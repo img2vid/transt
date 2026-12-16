@@ -138,8 +138,80 @@ ta:'நான்=I|புத்தகம்=book|வணக்கம்=hello|வ
 const starter=new Map()
 for(let [l,s] of Object.entries(seed))for(let p of s.split('|')){let [w,m]=p.split('=');starter.set(l+'|en|'+w.normalize('NFC'),m)}
 let S={docs:[],src:'es',target:'en',size:23,leading:1.75,face:'Georgia',theme:'paper',words:{},notes:{},verses:{},packs:{},numbers:true},selected='',pick='',rows=[],visible=[],cache=new Map()
-const db=new Promise((resolve,reject)=>{let r=indexedDB.open('TransT',1);r.onupgradeneeded=()=>{r.result.createObjectStore('state');r.result.createObjectStore('dict')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
+const desktop=!!globalThis.chrome?.webview
+let messageId=0
+const desktopPending=new Map()
+if(desktop)chrome.webview.addEventListener('message',e=>{
+  let p=desktopPending.get(e.data.id)
+  if(!p)return
+  desktopPending.delete(e.data.id)
+  if(e.data.error)p.reject(Error(e.data.error));else p.resolve(e.data.result)
+})
+function nativeCall(action,params={}){
+  return new Promise((resolve,reject)=>{
+    let id=++messageId
+    desktopPending.set(id,{resolve,reject})
+    try{chrome.webview.postMessage({id,action,...params})}
+    catch(e){desktopPending.delete(id);reject(e)}
+  })
+}
+let nativeQueue=Promise.resolve()
+function nativeTransaction(store,mode,fn){
+  async function run(){
+    let queue=[]
+    const push=(op,key,value)=>{
+      let req={result:undefined}
+      queue.push({req,op,key,value})
+      return req
+    }
+    let api={
+      get:key=>push('get',key),
+      getAll:()=>push('getAll'),
+      put:(value,key)=>push('put',key,value),
+      delete:key=>push('delete',key?.lower!==undefined?{lower:key.lower,upper:key.upper}:key),
+      openCursor:()=>push('cursor')
+    }
+    let result=fn(api)
+    while(queue.length){
+      let batch=queue.splice(0),regular=[]
+      async function flush(){
+        if(!regular.length)return
+        let items=regular;regular=[]
+        let values=await nativeCall('batch',{store,mode,ops:items.map(({op,key,value})=>({op,key,value}))})
+        for(let [i,item] of items.entries()){
+          item.req.result=values[i]?.found?values[i].value:undefined
+          item.req.onsuccess?.()
+        }
+      }
+      for(let item of batch){
+        if(item.op!=='cursor'){regular.push(item);continue}
+        await flush()
+        let after=null
+        while(true){
+          let page=await nativeCall('cursor',{store,after})
+          if(!page.length){item.req.result=null;item.req.onsuccess?.();break}
+          let proceed=true
+          for(let row of page){
+            proceed=false
+            item.req.result={key:row.key,value:row.value,continue(){proceed=true}}
+            item.req.onsuccess?.()
+            if(!proceed)break
+          }
+          if(!proceed)break
+          after=page.at(-1).key
+        }
+      }
+      await flush()
+    }
+    return result?.result
+  }
+  let task=nativeQueue.then(run)
+  nativeQueue=task.catch(()=>{})
+  return task
+}
+const db=desktop?null:new Promise((resolve,reject)=>{let r=indexedDB.open('TransT',1);r.onupgradeneeded=()=>{r.result.createObjectStore('state');r.result.createObjectStore('dict')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
 async function transaction(store,mode,fn){
+  if(desktop)return nativeTransaction(store,mode,fn)
   let d=await db
   return new Promise((ok,no)=>{
     let t=d.transaction(store,mode),result
@@ -223,7 +295,7 @@ async function loadWorkspace(){
   try{records=await transaction('state','readonly',store=>store.getAll())||[]}
   catch{
     storageUnavailable=true
-    toast('Browser storage is unavailable. Export a backup before closing.')
+    toast('Local storage is unavailable. Export a backup before closing.')
     return false
   }
   let book=records.find(record=>Array.isArray(record.docs))
@@ -1559,13 +1631,20 @@ if(ext==='epub'){let container=xml(await z.get('META-INF/container.xml')()),path
 for(let r of opf.querySelectorAll('spine itemref')){let href=list.get(r.getAttribute('idref')),k=decodeURIComponent(new URL(href,'https://local/'+path).pathname.slice(1));if(z.has(k))parts.push(plain(await z.get(k)()))}s=parts.join('\n')}
 else{let x=xml(await z.get(ext==='docx'?'word/document.xml':'content.xml')());s=[...x.getElementsByTagNameNS('*','p')].map(p=>ext==='odt'?p.textContent:[...p.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('')).join('\n')}
 }else if(ext==='trans'){let a=JSON.parse(await f.text());return a.map(d=>doc(String(d.name),d.text,d.lang||S.src,d.segments,d.translations))}
-else if(ext==='pdf')throw Error('Run PDF.bat or PDF.sh to convert a text PDF, then drop the .trans copy here.')
+else if(ext==='pdf'){
+  if(!desktop)throw Error('Use the desktop reader to import text PDFs, or convert this PDF to TXT first.')
+  if(f.size>100*1024*1024)throw Error('PDF exceeds the 100 MB direct-import limit. Split it first.')
+  let bytes=new Uint8Array(await f.arrayBuffer()),chunks=[]
+  for(let i=0;i<bytes.length;i+=16384)chunks.push(String.fromCharCode(...bytes.subarray(i,i+16384)))
+  s=await nativeCall('pdf',{data:btoa(chunks.join(''))})
+  if(!s.trim())throw Error('No selectable PDF text. OCR the scanned pages first.')
+}
 else if(['html','htm','xhtml'].includes(ext))s=plain(await f.text())
 else if(['txt','md','csv','tsv','srt','vtt','text'].includes(ext)){s=new TextDecoder(S.encoding||'utf-8').decode(await f.arrayBuffer());if(['srt','vtt'].includes(ext))s=plain(s.replace(/^.*-->.*$|^\d+\s*$|^WEBVTT.*$/gm,''))}
 else throw Error('Unsupported document type')
 return [doc(f.name,s)]}
 async function importFiles(files){let docs=[],errors=[];for(let f of files)try{docs.push(...await readFile(f))}catch(e){errors.push(f.name+' — '+e.message)}add(docs);if(errors.length)modal('Could not open',esc(errors.join('\n')))}
-function openFiles(){modal('Add documents','<p>Choose multiple files or drop them in the reading room. The first import replaces the sample.</p><label>Source '+language('l',S.src)+'　Meanings '+language('t',S.target)+'</label><label>Plain text encoding <select id="encoding"><option>utf-8</option><option>utf-16le</option><option>windows-1252</option><option>windows-1251</option><option>shift_jis</option><option>gb18030</option><option>big5</option></select></label><button class="primary" id="apply">Choose files…</button><hr>TXT · MD · DOCX · ODT · EPUB · HTML · CSV · TSV · SRT · VTT · .trans<p class="muted">For text PDFs use the included PDF launcher. For OmegaT projects use Studio → Tools → Trans-T.</p>');$('encoding').value=S.encoding||'utf-8';$('apply').onclick=()=>{let l=lang($('l').value),t=lang($('t').value);S.src=l;S.target=t;S.encoding=$('encoding').value;save();rebuild();closeModal();$('upload').click()}}
+function openFiles(){modal('Add documents','<p>Choose multiple files or drop them in the reading room. The first import replaces the sample.</p><label>Source '+language('l',S.src)+'　Meanings '+language('t',S.target)+'</label><label>Plain text encoding <select id="encoding"><option>utf-8</option><option>utf-16le</option><option>windows-1252</option><option>windows-1251</option><option>shift_jis</option><option>gb18030</option><option>big5</option></select></label><button class="primary" id="apply">Choose files…</button><hr>TXT · MD · DOCX · ODT · EPUB · HTML · CSV · TSV · SRT · VTT · .trans<p class="muted">The desktop reader imports text PDFs directly. Scanned PDFs need OCR first. Existing .trans files remain supported.</p>');$('encoding').value=S.encoding||'utf-8';$('apply').onclick=()=>{let l=lang($('l').value),t=lang($('t').value);S.src=l;S.target=t;S.encoding=$('encoding').value;save();rebuild();closeModal();$('upload').click()}}
 $('upload').onchange=()=>{importFiles([...$('upload').files]);$('upload').value=''}
 document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();if(!$('modal').open)importFiles([...e.dataTransfer.files])}
 function packs(){
@@ -1998,7 +2077,7 @@ function databaseActions(){
 }
 
 function help(){
-  modal('Help & backup','<p>Click a word or drag over characters to save a meaning. Use <b>Notes</b> for a sentence. Your <b>Notebook</b> and <b>Vocabulary</b> work even with an empty reading room.</p>'+
+  modal('Help & backup',(desktop?'<div class="box"><strong>Desktop SQLite storage</strong><p>Data is independent of browser history and cookies. Local daily backups retain seven snapshots. To move data from the old reader, export both workspace and database backups in the original browser, then restore both here.</p><button onclick="nativeCall(\'folder\')">Open data folder</button> <button onclick="nativeCall(\'legacy\')">Open old browser reader</button> <button onclick="nativeCall(\'backup\').then(()=>toast(\'SQLite snapshot saved\')).catch(e=>alert(e.message))">Create SQLite snapshot</button></div>':'')+'<p>Click a word or drag over characters to save a meaning. Use <b>Notes</b> for a sentence. Your <b>Notebook</b> and <b>Vocabulary</b> work even with an empty reading room.</p>'+
     '<div class="box"><strong>All databases without the books</strong><p>Back up every language pair, your meanings, examples, notebook, review history, imported glossaries, Bible bookmarks and reading progress. Your documents and pasted Bible verses stay out of this file.</p>'+
     '<button id="dbSave" class="primary">Back up databases</button> <button id="dbRestore">Restore databases…</button><input type="file" accept=".ttdb" id="dbFile" hidden><div role="status" id="dbStatus"></div></div>'+
     '<p class="muted">Restore merges your data, keeps your current meanings and applies the saved reading preferences. Import your original texts separately. Saved terms, examples and sentences attached to notes are included.</p>'+

@@ -20,10 +20,10 @@ Trans-T works with stories, textbooks, articles, translation projects and the Bi
 
 | Choose a download | What you get |
 | --- | --- |
-| [**Full installer**](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe) | The reader, a translation editor and a PDF text tool. Run the installer and open **Trans-T** from the Start menu. |
-| [**Standalone reader**](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe) | Double-click one file to start reading in your browser. Includes Bible mode and both interlinear views. |
+| [**Full installer**](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe) | The independent desktop reader with SQLite storage and text-PDF import. Run setup and open **Trans-T** from the Start menu. |
+| [**Standalone reader**](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe) | Double-click to open the same desktop reader without installation. Includes Bible mode, flashcards and both interlinear views. |
 
-Both downloads are for **64-bit Windows 10 and 11**. The executables are unsigned. Verify them using the checksums on the [release page](https://github.com/img2vid/transt/releases/latest).
+Both downloads are for **64-bit Windows 10 and 11**. They include .NET and use the Microsoft Edge WebView2 Runtime (usually installed on Windows 11). If missing, install the [official WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). No Java is required. The executables are unsigned. Verify them using the checksums on the [release page](https://github.com/img2vid/transt/releases/latest).
 
 1. Open **Languages & glossaries**. Choose the language you read and the language you want to write meanings in. Try French (`fr`) and Bengali (`bn`).
 2. Choose **Paste text** or **Add documents**. Try a passage, a Word document or an EPUB book. Your first import replaces the sample stories.
@@ -76,7 +76,7 @@ The default numbering follows the New American Bible, Revised Edition. Esther in
 
 ## Take your learning with you
 
-Open **Help & backup** before changing browsers, moving the program or clearing browser data.
+Open **Help & backup** to export portable backups. If upgrading from the old browser reader, export both a workspace `.json` and a database `.ttdb` from your original browser and original `Trans-T.html` location before clearing browser data. In the desktop reader restore the workspace first, then restore databases to include imported glossaries. The old browser data is not automatically read or deleted.
 
 | What you want to keep | Choose |
 | --- | --- |
@@ -87,7 +87,7 @@ Open **Help & backup** before changing browsers, moving the program or clearing 
 
 **Restore databases** merges the saved records. It keeps existing meanings and leaves your books in place. On a new computer, restore the database and add your original texts separately. The database file includes the sentences you annotated and examples you saved. Keep it private if your notes contain personal information.
 
-Data is local to the browser profile. Use the same browser and reader location between sessions. There is no automatic cloud sync.
+Desktop data is stored in `%LOCALAPPDATA%\Trans-T\Data\study.sqlite3`, separate from the WebView profile. Installed and standalone desktop editions share it. SQLite transactions use full synchronous durability and daily snapshots are stored in `Data\Backups` (seven retained; Help & backup can create an extra snapshot). Clearing browser cookies or reinstalling the reader does not remove the data folder. Uninstall leaves it intact. Keep portable backups on another drive too. The optional browser-only edition still uses IndexedDB. There is no cloud sync.
 
 ## More ways to study
 
@@ -106,7 +106,7 @@ Data is local to the browser profile. Use the same browser and reader location b
 
 To use the reader on another system, extract the [source archive](https://github.com/img2vid/transt/archive/refs/heads/main.zip) and open **Trans-T.html** in a current Chrome or Edge browser. Keep the file in a stable location. The reader needs no Java installation.
 
-The Windows installer bundles Java 21 for Studio and PDF. Studio opens local translation projects. Use **Tools → Trans-T • Send project to reader** to create a `.trans` reading copy. For spell checking, select a folder with matching `.aff` and `.dic` files. PDF extracts text from PDFs that already have selectable text. Scanned pages need optical character recognition first.
+The desktop installer no longer includes the legacy OmegaT Studio or Java runtime. The reader imports existing `.trans` files and PDFs containing selectable text directly; scanned pages need OCR first. The old Studio and PDF utilities remain in the source archive for users who need them.
 
 For the source archive, Studio and PDF require 64-bit desktop Java 21. Run `Studio.bat` or `PDF.bat` on Windows, or `sh Studio.sh` or `sh PDF.sh` on Linux or macOS. The precompiled classes and dependency jars are included.
 
@@ -117,10 +117,10 @@ For the source archive, Studio and PDF require 64-bit desktop Java 21. Run `Stud
 
 The reader is self-contained in `Trans-T.html`. Run `node check.cjs` using Node 24. An optional output path writes a sample DOCX. With JDK 21, rebuild Studio using `build.sh` or `build.bat`. The original Gradle configuration is retained for reference.
 
-On Windows x64, use PowerShell 7, a full JDK 21 on PATH, a 64-bit Java 21 runtime, .NET Framework 4.8 and Inno Setup 6.
+On Windows x64, use PowerShell 7, .NET 10 SDK, WebView2 Runtime and Inno Setup 6. The native desktop host uses WebView2, Microsoft.Data.Sqlite and PdfPig. Package notices are generated during the build.
 
 ```powershell
-.\packaging\windows\build.ps1 -RuntimeHome 'C:\path\to\jdk-21-jre'
+.\packaging\windows\build.ps1
 ```
 
 [GitHub Actions](https://github.com/img2vid/transt/actions/workflows/windows-release.yml) builds, installs, tests and uninstalls the applications before publishing both executables and verifying their checksums.
