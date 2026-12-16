@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN" "../../../docbook-xml-4.5/docbookx.dtd"
+[
+<!ENTITY % manualvariables SYSTEM "manualvariables.mod">
+%manualvariables;
+]>
+<book lang="de" id="book.user.manual">
+  <bookinfo>
+    <title id="book.user.manual.title">OmegaT 6.1.0 - Bedienungsanleitung</title>
+
+	<!-- Copyright 2002-2023
+		 - Vincent Bidaux
+		 - Didier Briel
+		 - Jean-Christophe Helary
+		 - Aaron Madlon-Kay
+		 - Maxym Mychalchuk
+		 - Marc Prior
+		 - Vito Smolej
+		 - Kerry Swatridge
+		 - Philippe Tourigny
+	-->
+
+    <!-- <pubdate>@timestamp@</pubdate> -->
+	<!-- TODO automate date insertion -->
+    <abstract>
+      <para>Dieses Dokument ist die offizielle Bedienungsanleitung für OmegaT, dem kostenlosen Tool für computergestützte Übersetzung.</para>
+
+	  <para>Der Hauptzweck von OmegaT besteht darin, Ihnen auf möglichst zuverlässige Weise Zugang zu Ihren Übersetzungsressourcen zu verschaffen, damit Sie eine gute Übersetzung so schnell wie möglich erstellen können.</para>
+
+	  <para>OmegaT wird unter den Bedingungen der <emphasis>GNU General Public License, Version 3.0</emphasis> verteilt. Die Lizenz gewährt Ihnen die folgenden Freiheiten:<itemizedlist id="freedoms.list">
+		<listitem>
+		  <para>Die Freiheit, die Software für beliebige Zwecke zu nutzen.</para>
+		</listitem>
+
+		<listitem>
+		  <para>Die Freiheit, die Funktionsweise von OmegaT zu analysieren und es so zu verändern, dass es nach Ihren Wünschen läuft.</para>
+		</listitem>
+
+		<listitem>
+		  <para>Die Freiheit, Kopien weiterzugeben, damit Sie anderen helfen können.</para>
+		</listitem>
+
+		<listitem>
+		  <para>Die Freiheit, Kopien der von Ihnen geänderten Versionen an andere weiterzugeben.</para>
+		</listitem>
+	  </itemizedlist>
+	  </para>
+    </abstract>
+  </bookinfo>
+
+  
+  <xi:include href="Introduction.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_HowTo.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_EditorsPanes.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_Menus.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_WindowsAndDialogs.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_Preferences.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_ProjectFolder.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+  <xi:include href="OmegaT_Appendices.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+	           
+</book>
