@@ -57,8 +57,16 @@ async function main() {
   try {
     const page = await browser.newPage({viewport: {width: 1366, height: 768}})
     const errors = []
+    let expectedConfirmation = null
+    const confirmations = []
     page.on('pageerror', error => errors.push(error.message))
     page.on('dialog', async dialog => {
+      if (dialog.type() === 'confirm' && expectedConfirmation && dialog.message().startsWith(expectedConfirmation.prefix)) {
+        const expected = expectedConfirmation
+        expectedConfirmation = null
+        confirmations.push(dialog.message())
+        return expected.accept ? dialog.accept() : dialog.dismiss()
+      }
       if (dialog.type() === 'confirm' && dialog.message().startsWith('Remove all documents')) return dialog.accept()
       errors.push(dialog.message())
       await dialog.dismiss()
@@ -112,12 +120,33 @@ async function main() {
     assert.equal(await page.locator('#meaning').inputValue(), 'two word fragments')
     await source.nth(1).locator('.saved').hover()
     assert.match(await page.locator('#tip').textContent(), /across Chinese words/)
+    // All components of an overlapping expression show its saved meanings.
+    for (const text of ['東', '京大', '学']) {
+      await source.nth(2).getByText(text, {exact: true}).hover()
+      const tip = await page.locator('#tip').textContent()
+      assert.match(tip, /University of Tokyo/)
+      assert.match(tip, /middle/)
+    }
     await source.nth(2).getByText('京大', {exact: true}).click()
     assert.equal(await page.locator('#meaning').inputValue(), 'University of Tokyo')
     await page.locator('#side .option').click()
     assert.equal(await page.locator('#meaning').inputValue(), 'middle')
-    await page.getByRole('button', {name: 'Reset', exact: true}).click()
+    // Cancellation must preserve the inner entry. Acceptance deletes only
+    // that entry and lets the remaining complete expression rejoin.
+    const deletionPrompt = 'Delete this saved meaning and flashcard'
+    const reset = page.getByRole('button', {name: 'Reset', exact: true})
+    expectedConfirmation = {prefix: deletionPrompt, accept: false}
+    await reset.click()
+    assert.equal(expectedConfirmation, null, 'Reset must ask for confirmation')
+    assert.equal(await page.locator('#meaning').inputValue(), 'middle')
+    assert.equal(await page.evaluate(() => S.words[literalKey('ja','京大')].m), 'middle')
+    expectedConfirmation = {prefix: deletionPrompt, accept: true}
+    await reset.click()
+    assert.equal(expectedConfirmation, null, 'Confirmed reset must handle the dialog')
+    assert.equal(confirmations.length, 2)
+    assert.equal(await page.evaluate(() => !!S.words[literalKey('ja','京大')]), false)
     assert.equal(await source.nth(2).locator('.saved').first().textContent(), '東京大学')
+    assert.equal(await page.evaluate(() => S.words[literalKey('ja','東京大学')].m), 'University of Tokyo')
     await page.getByRole('button', {name: 'Enter other text'}).click()
     await page.locator('#expression').fill('字|文')
     await page.locator('#apply').click()
