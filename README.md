@@ -1,74 +1,134 @@
+<div align="center">
+
 # Trans-T
 
-Select any characters in a document, add your own meanings and export study sheets. The reading room works offline with saved vocabulary and local glossaries. It makes no online dictionary or pronunciation requests. Use Studio for translation projects and PDF to extract text from PDFs.
+**Read in one language. Take notes in another. Keep what you learn.**
 
-## Download for Windows 10 or 11 (64-bit)
+[Download the Windows installer](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe) · [Get the standalone reader](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe) · [All releases](https://github.com/img2vid/transt/releases)
 
-**[Download the Trans-T installer](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe)**
+Free and open source · Offline reading · No account required
 
-Run **Trans-T-Setup-x64.exe**. Setup creates three shortcuts in the Start menu and offers an optional desktop shortcut.
+</div>
 
-- **Trans-T** opens the reading room in your default browser. Edge or Chrome is recommended.
-- **Trans-T Studio** opens the translation editor.
-- **Trans-T PDF** turns text PDFs into reading copies.
+---
 
-Studio and PDF use their own bundled Java 21 runtime. Setup installs for your Windows account. You can uninstall Trans-T through Windows Settings under Apps.
+Imagine learning the French word **maison** today. You save **house** beside it, finish the story and remove the file. Next week you open a different French book. Trans-T already remembers what *maison* means. Your notes from the first story are still in your notebook too.
 
-For the reader alone, [download Trans-T.exe](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe). Double-click it to open the reader without installing the desktop tools. It stores the reader files under `%LOCALAPPDATA%\Trans-T\Reader`.
+Trans-T works with stories, textbooks, articles, translation projects and the Bible. You supply the texts and decide what each expression means.
 
-The Windows executables are unsigned. [Releases](https://github.com/img2vid/transt/releases/latest) includes SHA-256 checksums. Use **Help & backup** before switching browsers or editions. Keep a copy of imported glossaries separately.
+## Start reading in a minute
 
-## Run the reader from source
+| Choose a download | What you get |
+| --- | --- |
+| [**Full installer**](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe) | The reader, a translation editor and a PDF text tool. Run the installer and open **Trans-T** from the Start menu. |
+| [**Standalone reader**](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe) | Double-click one file to start reading in your browser. Includes Bible mode and both interlinear views. |
 
-Open **Trans-T.html** in a current Chrome or Edge browser. No installation, account or Java is needed for the reader. Extract the ZIP first. Keep the reader in a stable location. Local file storage can depend on the browser, profile and file path.
+Both downloads are for **64-bit Windows 10 and 11**. The executables are unsigned. Verify them using the checksums on the [release page](https://github.com/img2vid/transt/releases/latest).
 
-## Save a meaning
+1. Open **Languages & glossaries**. Choose the language you read and the language you want to write meanings in. Try French (`fr`) and Bengali (`bn`).
+2. Choose **Paste text** or **Add documents**. Try a passage, a Word document or an EPUB book. Your first import replaces the sample stories.
+3. Click a word, type its meaning and choose **Save**. Turn on **Word meanings** to see definitions directly below the words.
+4. Choose **Notes** to add a sentence translation, a reminder or a question. Open **Notebook** to find it again, even after removing the document.
 
-1. Choose **Languages & glossaries**. Set the source language and the language for your meanings. For example, use `zh` for Chinese, `ja` for Japanese, `bn` for Bengali or `en` for English. **Use for new files** changes the default source and the collection's meaning language. **Apply to all files** also changes the source of existing documents.
-2. Choose **Paste text** or **Add documents**. The first import replaces the two Spanish samples. Use **Edit** to change the language of an individual document.
-3. Drag over any characters in the source. On a touch screen, adjust the selection handles and tap **Define selection**. You can also type or paste text using **Vocabulary → Enter text**.
-4. Check the selected text in the **Meaning** panel, type your definition and choose **Save**. Hover over a saved range to see its meaning, or click to edit it. **Reset** removes that entry.
+> **Your notes belong to your library.** Removing one document or clearing the reading room keeps your vocabulary, notes and translations. A matching sentence in the same language pair brings the note back. Change the meaning language and you get a separate set of entries.
 
-| Passage | Selection | What you can save |
-| --- | --- | --- |
-| 我喜**欢学**习中文。 | 欢学 | The end of 喜欢 and the start of 学习 |
-| 東京大学で日本**語**を学ぶ。 | 語 | A single character inside 日本語 |
-| 東京大学 | 東京大学 and 京大 | Two overlapping entries. Click the overlap and choose **Also here** to switch between them. |
-| alpha**bet so**up | `bet so` | Part of each word and the space between them |
+## Choose exactly what to learn
 
-Dragging saves an exact, case-sensitive sequence, including spaces and punctuation. It matches inside longer words throughout documents with the same source and meaning languages. A selection spanning consecutive sentences in one document uses a newline between sentences. Sentence numbers, translations and notes stay out of the selection.
+Click a whole word or drag over **any characters**. On a touch screen, adjust the selection handles and tap **Define selection**.
 
-A single click still selects a whole word. These entries keep the original case-insensitive matching. Existing vocabulary and backups continue to work. Exact selections and whole words can have separate meanings.
+| Text | You can save |
+| --- | --- |
+| 東京大学 | `東京大学`, `京大` and `学` as separate, overlapping entries |
+| 我喜欢学习中文。 | `欢学`, even if the reader splits it between two words |
+| understanding | `stand` within a longer word |
+| alphabet soup | `bet so` across a space |
 
-## Study and back up your work
+Whole words ignore capitalisation. Dragged selections preserve case, punctuation and spaces. Click an overlap and choose **Also here** to switch entries. You can add an example, a favourite star and tags such as *travel* or *grammar*.
 
-- **Languages & glossaries** includes small starter lists and accepts local files. For a UTF-8 TSV glossary, put a term, one tab and its meaning on each line without a header. Keep each language pair in a separate file. Try the files in **Examples**. Local JSONL files with English glosses and gzip-compressed glossaries are also supported.
-- **Aa** can show meanings beneath sentences. **Saved terms** filters the reading room. Use **Notes** to add a sentence translation. The reader extracts plain text. For long books, work in chapters to limit memory use.
-- **Export** follows the current filters. Clear them to include everything. A dash marks a missing meaning. For PDF, use the print dialog and choose **Save as PDF**. Check line breaks and fonts in print preview.
-- **Help & backup** saves a JSON copy of your documents, notes and vocabulary. Back up before moving the reader, clearing data or changing browsers. Restore replaces the collection. Keep original glossary files separately. Avoid editing the same workspace in several tabs.
+## Read the Catholic Bible in several languages
 
-## Studio and PDF
+**Bible mode** has 46 Old Testament and 27 New Testament titles. Choose a book, chapter and verse, or open **Bible tools** and enter a reference such as `John 3:16`. You can bookmark a reference or write notes before adding the text.
 
-On Windows, use the Start menu shortcuts after installation. For the source ZIP, install 64-bit Java 21 with desktop support on your system path. The precompiled classes and original dependency jars are included. On Windows run Studio.bat or PDF.bat. On Linux run sh Studio.sh or sh PDF.sh. On macOS these shell scripts require a suitable Java desktop environment. Launchers use relative paths within the extracted folder.
+The reader includes the reference list. **You paste your own Bible texts.** Each language has the same 73 books. French, Chinese, Tamil and other languages can all be stored together.
 
-Studio opens the modified OmegaT translation editor. For spell checking, choose a local folder with matching .aff and .dic files in Preferences. Studio also supports local project dictionaries. Open a local project and use Tools → Trans-T • Send project to reader. Save a .trans file and drop it into the reader. Each project file retains its segment order and existing translations. Inline tags can remain. This is a one-way reading copy. The reader does not change the original project. Some upstream branding and menus remain. Use a separate copy of important projects and only open trusted files.
+1. Open **Bible mode** and choose a passage. Select **Paste verses** and set the Bible language.
+2. Choose the format that matches your text. You can paste numbered verses, a chapter, a book or a whole Bible. Preview the first and last references before saving. Existing verses are kept unless you choose to replace them.
+3. Repeat with another language. Open **Interlinear Bibles**, tick the languages, move them into the order you want and choose **Stack verses**.
+4. Select a word in any language to save a meaning. The selected line determines the source language. Choose the language for your meanings from the language-pair button.
 
-PDF accepts one or more text PDFs and creates a .trans file. Set the reader's source before dropping it in. No OCR. Some PDF font encodings, especially complex scripts, can return wrong characters even if the page looks correct. Prefer original DOCX, EPUB or UTF-8 text in those cases. Scans require separate OCR.
+| View | What appears on the page |
+| --- | --- |
+| **Interlinear Bibles** | The complete French verse, followed by the Chinese verse, then the Tamil verse, or any other order you choose. A missing verse leaves a labelled gap. |
+| **Word meanings** | Each word or saved selection with its meaning underneath. A dash marks a missing meaning. This also works in ordinary documents. |
+| **Both together** | The same verse in several languages, with your word meanings underneath each line. |
 
-## Source and checks
+<details>
+<summary><strong>How to paste many verses at once</strong></summary>
 
-This is an independent modification of the supplied OmegaT 5.8.0 Beta source distribution dated 16 December 2026 for the Trans-T changes. The reader source is the self-contained HTML. Studio includes the Trans-T project bridge and local dictionary settings. Original reference materials remain in OmegaT-README.md, docs and release. The original Gradle configuration is retained for reference and does not package the reader. Use build.sh with JDK 21 to rebuild the classes, or build.bat on Windows. Run node check.cjs with Node 24 for the reader logic checks. An optional output path writes a sample DOCX.
+- **One chapter** can have one verse per line or a verse number followed by a space and the text.
+- **One book** accepts a chapter and verse such as `3:16` followed by a space and the text. Choose the book first. The text itself can use any script.
+- **Many books** accepts a full reference such as `John 3:16` or `50 3:16` followed by the text. Book numbers run from Genesis (1) to Revelation (73). You can also import a UTF-8 file with four tab-separated columns for book, chapter, verse and text.
+- **In order** assigns one verse to each line. Remove headings and leave blank lines for missing verses. Use references when your edition numbers passages differently.
 
-### Build the Windows installer
+The default numbering follows the New American Bible, Revised Edition. Esther includes A–F and Daniel includes chapters 13 and 14. Use **Bible tools → Additional verse numbers** if your edition has extra references. Stacking uses matching reference numbers. Check passages when editions divide verses differently.
 
-Use PowerShell 7 on Windows x64 with a full JDK 21 on PATH, an x64 Java 21 runtime, .NET Framework 4.8 and Inno Setup 6. Give the build script the path to the runtime folder containing `bin\javaw.exe`.
+</details>
+
+## Take your learning with you
+
+Open **Help & backup** before changing browsers, moving the program or clearing browser data.
+
+| What you want to keep | Choose |
+| --- | --- |
+| All language pairs, meanings, notes and earlier versions, flashcard progress, bookmarks, reading progress, settings and imported glossaries, **without the books** | **Back up databases**. Keep the `.ttdb` file. |
+| A single language pair, including vocabulary and notes | **My languages → Back up pair** |
+| Your documents and pasted Bible verses as well as personal study data | **Back up workspace**. Keep a database backup too for imported glossaries. |
+| Just the Bible text for one language | **Bible tools → Export verse text** |
+
+**Restore databases** merges the saved records. It keeps existing meanings and leaves your books in place. On a new computer, restore the database and add your original texts separately. The database file includes the sentences you annotated and examples you saved. Keep it private if your notes contain personal information.
+
+Data is local to the browser profile. Use the same browser and reader location between sessions. There is no automatic cloud sync.
+
+## More ways to study
+
+- **My languages** shows your vocabulary, notes and cards due for review in each pair.
+- **Flashcards** can show the meaning first. Practise favourites, new words or terms in your reading room. Choose **Again**, **Got it** or **Known** as you learn.
+- **Notebook** lets you search tags, find notes from removed books and recover earlier versions. **Vocabulary** lets you sort by frequency and export matching entries.
+- **Export** produces printable sheets, Word documents, HTML, plain text and bilingual spreadsheets. To make a PDF, choose **PDF / Print** and select **Save as PDF**.
+- **Local glossaries** can supply meanings you already have. Import a UTF-8 file with one term, a tab and a meaning on each line. See [Examples](Examples). The reader includes small starter lists. It does not fetch definitions or generate translations.
+
+**Keyboard shortcuts** · ↑ and ↓ move through the text · **N** opens notes · **B** bookmarks · **U** finds the next unread line · **I** toggles word meanings · **/** searches
+
+[Explore the full feature list](Features.md)
+
+<details>
+<summary><strong>Other platforms, Studio and PDF</strong></summary>
+
+To use the reader on another system, extract the [source archive](https://github.com/img2vid/transt/archive/refs/heads/main.zip) and open **Trans-T.html** in a current Chrome or Edge browser. Keep the file in a stable location. The reader needs no Java installation.
+
+The Windows installer bundles Java 21 for Studio and PDF. Studio opens local translation projects. Use **Tools → Trans-T • Send project to reader** to create a `.trans` reading copy. For spell checking, select a folder with matching `.aff` and `.dic` files. PDF extracts text from PDFs that already have selectable text. Scanned pages need optical character recognition first.
+
+For the source archive, Studio and PDF require 64-bit desktop Java 21. Run `Studio.bat` or `PDF.bat` on Windows, or `sh Studio.sh` or `sh PDF.sh` on Linux or macOS. The precompiled classes and dependency jars are included.
+
+</details>
+
+<details>
+<summary><strong>Build, tests and credits</strong></summary>
+
+The reader is self-contained in `Trans-T.html`. Run `node check.cjs` using Node 24. An optional output path writes a sample DOCX. With JDK 21, rebuild Studio using `build.sh` or `build.bat`. The original Gradle configuration is retained for reference.
+
+On Windows x64, use PowerShell 7, a full JDK 21 on PATH, a 64-bit Java 21 runtime, .NET Framework 4.8 and Inno Setup 6.
 
 ```powershell
 .\packaging\windows\build.ps1 -RuntimeHome 'C:\path\to\jdk-21-jre'
 ```
 
-The two executables appear in `dist`. [GitHub Actions](https://github.com/img2vid/transt/actions/workflows/windows-release.yml) rebuilds the desktop tools from source on pushes to `main`. It checks the reader, installs the package, tests the browser and bundled desktop tools, uninstalls the package and publishes both executables with checksums.
+[GitHub Actions](https://github.com/img2vid/transt/actions/workflows/windows-release.yml) builds, installs, tests and uninstalls the applications before publishing both executables and verifying their checksums.
 
-## Credits
+Trans-T is an independent modification of OmegaT 5.8.0 Beta, distributed under [GPL v3 or later](release/OmegaT-license.txt) without warranty. See [contributors](release/contributors.txt), [library licences](lib/licenses) and [the original documentation](OmegaT-README.md). Language names are adapted from Debian iso-codes under LGPL 2.1 or later. See [ISO-CODES-NOTICE.txt](ISO-CODES-NOTICE.txt) and [LGPL-2.1.txt](LGPL-2.1.txt).
 
-Trans-T code is distributed under GPL v3 or later, without warranty. See release/OmegaT-license.txt, release/contributors.txt and lib/licenses. The ISO language names were adapted from Debian iso-codes under LGPL 2.1 or later. See ISO-CODES-NOTICE.txt and LGPL-2.1.txt. Keep the source and licence information when sharing imported definitions. For material derived from Wiktionary, credit its contributors and the original entries, and retain the [CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
+Bible titles follow the [USCCB book list](https://bible.usccb.org/bible). Chapter limits were checked against Felix Just, S.J.’s [Old Testament](https://liturgy.catholic-resources.org/Bible/OT-Statistics-NABRE.htm) and [New Testament](https://catholic-resources.org/Bible/NT-Statistics-Greek.htm) statistics, including the NAB differences. The index uses the highest reference number, so some editions skip individual numbers. No Bible translation is bundled.
+
+Keep original source and licence details when sharing imported definitions. For material derived from Wiktionary, credit its contributors and the original entries and retain the [CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
+
+</details>

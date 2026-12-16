@@ -78,3 +78,57 @@ The following functions are in the new reading interface and its desktop bridges
 74. Export just filtered sentences
 75. Local workspace autosave
 76. JSON backup and restore
+
+## Shared study data
+
+77. Independent vocabulary and sentence records for each language pair
+78. Automatic reuse of entries across old and new documents
+79. Notebook access after one document or all documents are removed
+80. Migration of notes and translations from previous versions
+81. Recovery of earlier versions and conflicting imported translations
+82. Add notebook sentences without importing a book
+83. Language-pair overview and switching
+84. Favourite vocabulary and sentence notes
+85. Tags for vocabulary and notes
+86. Examples copied from the current sentence
+87. Search by meaning, tag, example or translation
+88. Filters for entries inside or outside the reading room
+89. Sort by recent edits, alphabetical order or number of matches
+90. Per-document progress, resume and meaning coverage
+91. Search within a single document
+92. Next unread sentence and keyboard shortcuts
+93. Filters for translated, untranslated, favourite and completed sentences
+94. Bilingual TSV and filtered notebook exports
+95. Forward and reverse flashcards
+96. Due dates and spaced review
+97. Practice session size and results
+98. Review by language pair, favourite or reading material
+99. Back up and merge a single language pair
+100. Database backup with local glossaries and progress, excluding book text
+
+## Catholic Bible and interlinear reading
+
+101. All 73 Catholic titles in canonical order
+102. Linked book, chapter and verse selectors
+103. Verse grid with note indicators
+104. Direct reference lookup
+105. Previous and next chapter, including across books
+106. Greek additions to Esther and Daniel
+107. Additional chapter and verse numbers for other editions
+108. Separate pasted Bibles by language
+109. Edit an individual verse
+110. Paste a chapter, book or whole Bible in order
+111. Import numbered verses and multiple books by reference
+112. Accept decimal numerals from different scripts
+113. Preview new and existing verse references before saving
+114. Verse text import and export by language in TSV format
+115. Verse notes and translations by language pair
+116. Bible bookmarks that work without verse text
+117. Interlinear Bibles with user-selected languages and order
+118. Labelled gaps when a translation is missing
+119. Keep aligned verses together in search results
+120. Interlinear word meanings for documents and Bible verses
+121. Combined view with meanings beneath each language
+122. Right-to-left and mixed-script labels with automatic direction
+123. Study sheets with book, chapter, verse and language labels
+124. Preserve the last passage and language order when reopening
