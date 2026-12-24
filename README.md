@@ -6,7 +6,7 @@
 
 **Read in one language. Take notes in another. Keep what you learn.**
 
-Now a full desktop document language suite: **1,169 registered features** across reading, translation, language learning, Bible study, text analysis and printing — still one offline file with no account and no network access. Open the **Feature Centre** in the sidebar to search every feature and run it.
+Now a full desktop document language suite: **1,170 registered features** across reading, translation, language learning, Bible study, text analysis and printing — still one offline file with no account and no network access. Open the **Feature Centre** in the sidebar to search every feature and run it.
 
 [Download the Windows installer](https://github.com/img2vid/transt/releases/latest/download/Trans-T-Setup-x64.exe) · [Get the standalone reader](https://github.com/img2vid/transt/releases/latest/download/Trans-T.exe) · [All releases](https://github.com/img2vid/transt/releases)
 
@@ -35,6 +35,60 @@ Both downloads are for **64-bit Windows 10 and 11**. They include .NET and use t
 4. Choose **Notes** to add a sentence translation, a reminder or a question. Open **Notebook** to find it again, even after removing the document.
 
 > **Your notes belong to your library.** Removing one document or clearing the reading room keeps your vocabulary, notes and translations. A matching sentence in the same language pair brings the note back. Change the meaning language and you get a separate set of entries.
+
+## Build a word list for an entire book
+
+Open **Extract book words** in the sidebar or in **Vocabulary**. Choose the word language and your meaning language. For example, choose Spanish (`es`) and Bengali (`bn`) to write Bengali meanings for a Spanish novel.
+
+1. Choose or drop one or more **PDF, DOCX or EPUB** files. TXT, Markdown, ODT and HTML work too. You can also tick complete books already in the reading room. Only books in the selected word language appear. Search and reading filters do not limit a whole-book scan.
+2. Choose **Extract words**. The app reads the book without adding it to the reading room. You can cancel during extraction. Scanning a book does not change your vocabulary.
+3. Review the list. Each word appears once with its total frequency across the selected sources. Sort by frequency, book order or alphabet. **Missing meanings** shows what you still need to define.
+4. Enter meanings beside the words. **Enter** moves to the next word and **Shift+Enter** adds a line. **Fill from glossaries** can supply definitions from your installed glossaries and starter lists. You can also use **Paste or import meanings** to match a dictionary against this book. Matching fills blanks and ignores unrelated words.
+5. Select **Save**. Leave **Also save words that still need a meaning** checked to add the whole list. Clear it to save just the definitions. Saved meanings are shared with other books in the same language pair. Scan the book again whenever you want to continue. Existing personal meanings will appear automatically.
+
+### Fill in meanings using a spreadsheet
+
+Choose **Export missing TSV** or **Export all TSV**. Open the file as UTF-8 tab-separated text. Each row contains the word, its meaning, its frequency, the language codes and how it is matched. Type in the **meaning** column and keep the headings. Save as TSV. In the book list, open **Paste or import meanings**, select the edited file, choose **Match meanings**, review the result and save. You can also paste the two columns directly. If you closed Trans-T, extract the book again or use **Add words in bulk** to import the completed worksheet.
+
+### What counts as a word
+
+The selected language controls word boundaries. Matching normally ignores capitalisation and groups equivalent Unicode spellings. For example, *Casa* and *casa* share one row, while *casas* is separate. Choose **Preserve capitalisation and match exact text** to distinguish case. Punctuation and standalone numbers are skipped by default. Turn on **Include numbers as words** if needed. The coverage count measures distinct words with personal meanings. Glossary suggestions count once you fill them in.
+
+The extractor follows the EPUB reading order, reads text in Word paragraphs and tables, and checks every PDF page for selectable text. **Scans and images need OCR first.** PDF pages without selectable text are flagged. Password-protected files must be unlocked first. Formatting and PDF text quality can affect word boundaries.
+
+Whole-book extraction has no fixed page count or 32 MiB word-list limit. It reads one PDF page or EPUB chapter at a time and skips embedded media in document archives. Available memory matters, especially for large PDFs. Expanded text parts in a DOCX, EPUB or ODT are limited to 256 MiB per archive. Everything runs locally.
+
+
+## Add words in bulk
+
+1. Open **Add words in bulk** in the sidebar or under **Vocabulary**. Choose the language of the words and the language of the meanings. You can also start from a pair under **My languages**. Your reading settings stay the same.
+2. Paste a list, type it, choose several files or drag them into the dialog. You can combine files and pasted entries in one preview. **Use visible text** extracts distinct words from the sentences currently shown in the selected word language.
+3. Start with **Detect automatically**. Choose a layout yourself when spacing or punctuation is ambiguous. Under **More options** you can change the encoding, choose columns by number, skip a header, swap columns, include later meanings, add tags or preserve capitalisation.
+4. Select **Preview words**. Check the language pair and the proposed entries. Use **Edit** to correct a row or uncheck it to leave it out. The **Needs attention** filter shows skipped rows. You can save these as a TSV file for later correction.
+5. Choose how to handle existing vocabulary and select **Import**. Open **View vocabulary** to see the saved pair. Words with personal meanings are ready for flashcards.
+
+Try [the mixed Spanish list](Examples/es-en-mixed.txt), [a Bengali TSV](Examples/bn-en.tsv) or [a quoted CSV](Examples/es-en.csv). A spreadsheet selection copied into the box already has tabs between its columns.
+
+| How the list is written | Layout to choose |
+| --- | --- |
+| `libro` followed by a tab and `book`, or `libro<tab>book` or `libro\tbook` | Detect automatically or Tab / TSV |
+| `libro: book`, `libro = book`, `libro → book`, `libro — book`, `libro (book)` | Detect automatically, including a mixture of these forms |
+| `buenos días,"good morning, hello"` | Comma / CSV. Double quotes also protect embedded line breaks. |
+| `casa house or home` | First space. The rest of the line is the meaning. |
+| One line for a word followed by one line for its meaning | Alternating lines. Blank lines are ignored. |
+| A term, then several lines of explanation, then a blank line | Blank-line blocks |
+| `casa::house@@libro::book` | Custom separators with `::` between fields and `@@` between entries |
+| `The word casa means house.` | Custom pattern with `The word {word} means {meaning}.` |
+| One term per line, including phrases or hyphenated words | Words or phrases only |
+| A paragraph of continuous text | Extract words from text |
+
+**File support.** The importer works offline with plain text, TSV, CSV, Markdown tables, DOCX and ODT paragraphs or tables, XLSX and ODS worksheets, HTML tables and definition lists, JSON, JSON Lines, simple word/meaning XML, TMX and TBX. It also reads gzip-compressed files. The browser and desktop editions read selectable PDF text. Scans need OCR first. Use XLSX or CSV for old XLS workbooks. Spreadsheet formulas are never run. Only stored cell values are read.
+
+JSON may be a dictionary such as `{"casa":"house"}`, an array of pairs such as `[["casa","house"]]`, or records such as `{"word":"casa","meaning":"house"}`. The importer recognises common field names, including `term` and `definition` or `front` and `back`. Explicit language pairs in recognised Trans-T exports are checked against your selection. Use **Help & backup** to restore a complete workspace or study database.
+
+**What gets saved.** Repeated words in the input share one entry with each distinct meaning on a separate line. Matching normally ignores case. Choose **Preserve capitalisation and match exact text** if case matters. Existing personal meanings are kept by default and blank meanings are filled. You can skip existing entries, append distinct meanings or confirm replacement. An empty import never clears a meaning. Existing learning progress, favourites and examples are retained. Unexplained words can be completed later. Built-in and local glossary suggestions may still appear for them.
+
+**Size and encoding for word–meaning lists.** Preview up to 100,000 entries and 32 MiB of input at once. Text defaults to UTF-8 with automatic recognition of UTF-16 byte order marks. Other encodings are available under **More options**. For a large dictionary used only for lookup, choose **Languages & glossaries → Import local file**. That separate streaming loader accepts TSV and English JSONL.
 
 ## Choose exactly what to learn
 
@@ -111,7 +165,7 @@ The **Feature Centre** (sidebar, or press **Z**) lists every registered feature 
 
 **Bible tools** add 12 reading plans with tick-off progress (whole Bible, chronological, Gospels, Psalms, Proverbs, Advent, Lent, custom pace), a Psalm numbering converter (NABRE ↔ Hebrew), verse comparison between languages, verse-of-the-day, alignment checks and verse statistics.
 
-**Study extras**: 18 flashcard modes (forward, reverse, mixed, multiple choice, typing, cloze, hardest-first, speed round…) with accuracy tracking, 22 vocabulary operations, 16 notebook operations, 12 printable practice generators (word search, bingo, matching, gap-fill, dictation, jumbled words, quiz with key, cut-out cards…), 22 search and concordance tools (KWIC, collocations), 26 document operations, 16 study-data operations, 18 converters and importers (parallel aligner, CSV/JSONL corpus import), 12 print layouts, 15 accessibility tools and 57 keyboard shortcuts (press **?** for the overlay).
+**Study extras**: 18 flashcard modes (forward, reverse, mixed, multiple choice, typing, cloze, hardest-first, speed round…) with accuracy tracking, 23 vocabulary operations, 16 notebook operations, 12 printable practice generators (word search, bingo, matching, gap-fill, dictation, jumbled words, quiz with key, cut-out cards…), 22 search and concordance tools (KWIC, collocations), 26 document operations, 16 study-data operations, 18 converters and importers (parallel aligner, CSV/JSONL corpus import), 12 print layouts, 15 accessibility tools and 57 keyboard shortcuts (press **?** for the overlay).
 
 **Appearance**: 36 themes (including Nord, Solarized, Dracula, Gruvbox, high-contrast, dyslexia-friendly, large-print and e-ink), 24 typefaces, reading-column width, glossary size and 12 extra reader toggles.
 
@@ -125,14 +179,14 @@ The **Feature Centre** (sidebar, or press **Z**) lists every registered feature 
 
 **Keyboard shortcuts** · ↑ and ↓ move through the text · **N** notes · **B** bookmark · **U** next unread · **I** word meanings · **/** search · **C** copy · **E** export · **S** Study Centre · **Z** Feature Centre · **W** toolkit · **Y** cycle theme · **1–9** jump to line · **+/-** text size · **?** all 57 shortcuts
 
-[Explore the full feature list](Features.md) · [Machine-readable feature index (1,169 entries)](FEATURE-INDEX.md)
+[Explore the full feature list](Features.md) · [Machine-readable feature index (1,170 entries)](FEATURE-INDEX.md)
 
 <details>
 <summary><strong>Other platforms and legacy migration</strong></summary>
 
 To use the reader on another system, extract the [source archive](https://github.com/img2vid/transt/archive/refs/heads/main.zip) and open **Trans-T.html** in a current Chrome or Edge browser. Keep the file in a stable location. The reader needs no Java installation.
 
-The desktop reader imports existing `.trans` files and PDFs containing selectable text directly; scanned pages need OCR first. The old Java-based Studio, its dependencies and duplicate documentation are no longer part of the active source tree or the installer. For historical source and older utilities, see the [legacy source snapshot](https://github.com/img2vid/transt/tree/573559998266095b5dd706015450b31a9573a72f) and [previous releases](https://github.com/img2vid/transt/releases). If upgrading an old installation, back up both the workspace and databases before uninstalling it, then install the new reader and restore the backups. The SQLite data folder is separate from the installation directory.
+The desktop and browser readers support existing `.trans` files and selectable PDFs. Scanned pages need OCR first. The old Java-based Studio, its dependencies and duplicate documentation are no longer part of the active source tree or the installer. For historical source and older utilities, see the [legacy source snapshot](https://github.com/img2vid/transt/tree/573559998266095b5dd706015450b31a9573a72f) and [previous releases](https://github.com/img2vid/transt/releases). If upgrading an old installation, back up both the workspace and databases before uninstalling it, then install the new reader and restore the backups. The SQLite data folder is separate from the installation directory.
 
 </details>
 
@@ -140,6 +194,8 @@ The desktop reader imports existing `.trans` files and PDFs containing selectabl
 <summary><strong>Build, tests and credits</strong></summary>
 
 The reader lives in `Trans-T.html` with its logo in `branding/`. Run `node check.cjs` using Node 24. An optional output path writes a sample DOCX. The active repository contains the reader, Windows desktop host, installer, tests, examples and licence notices; no precompiled Java classes or bundled dependency jars are tracked.
+
+The reader includes unmodified Mozilla PDF.js 5.6.205 modules from `pdfjs-dist/legacy/build`, compressed and encoded inside the HTML for offline PDF extraction. The Apache 2.0 and bundled core-js notices are included there. To reproduce the offline bundle, install `pdfjs-dist@5.6.205` locally and run `node packaging/embed-pdf.cjs`. The installed browser test covers a 300-page PDF, a 300-page Word document, a 300-section EPUB and a round trip through the meaning worksheet.
 
 On Windows x64, use PowerShell 7, .NET 10 SDK, WebView2 Runtime and Inno Setup 6. The native desktop host uses WebView2, Microsoft.Data.Sqlite and PdfPig. Package notices are generated during the build.
 

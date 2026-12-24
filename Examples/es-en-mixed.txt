@@ -1,0 +1,9 @@
+libro	book
+niña → girl
+ventana: window
+casa = house
+una vez — once
+buenos días (good morning)
+gato | cat
+sol<tab>sun
+casa	home

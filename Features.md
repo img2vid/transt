@@ -11,7 +11,7 @@ The following functions are in the new reading interface and its desktop bridges
 7. EPUB reading order from the spine
 8. HTML to plain text
 9. Subtitle timestamp removal
-10. Direct text PDF extraction in the Windows desktop edition
+10. Offline text PDF extraction in both the desktop and browser editions
 11. Import existing .trans reading-copy files
 12. Continuous multi-file reading
 13. Manual document ordering
@@ -142,7 +142,7 @@ The following functions are in the new reading interface and its desktop bridges
 
 # Trans-T Suite expansion
 
-The suite keeps the 124 reader features, the shared study data, the Catholic Bible tools and the original Study Centre above, and adds a registered catalogue of **1,169 features** in total. The live, searchable list is in the app's **Feature Centre** (press Z); the machine-readable index is [FEATURE-INDEX.md](FEATURE-INDEX.md). Category counts:
+The suite keeps the 124 reader features, the shared study data, the Catholic Bible tools and the original Study Centre above, and adds a registered catalogue of **1,170 features** in total. The live, searchable list is in the app's **Feature Centre** (press Z); the machine-readable index is [FEATURE-INDEX.md](FEATURE-INDEX.md). Category counts:
 
 | Category | Count | What it covers |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ The suite keeps the 124 reader features, the shared study data, the Catholic Bib
 | Core · shared study data | 24 | The original pair and notebook features |
 | Core · Bible | 24 | The original Bible reader features |
 | Text analytics | 22 | Repeated words, Flesch scores, TTR, hapax, dialogue share, script transitions |
-| Vocabulary tools | 22 | Bulk statuses, tags, replace, swap, merge, remap pairs, NFC normalise |
+| Vocabulary tools | 23 | Extract unique words from whole books, count occurrences, fill or export missing meanings, add words in bulk from files, pasted lists or visible text, preview and correct entries, handle duplicates, manage tags and remap pairs |
 | Search & concordance | 22 | Structured search centre, KWIC, collocations, jumps |
 | Flashcards | 19 | 18 drill modes with accuracy tracking plus the chooser |
 | Session & reading | 18 | Timer, autoscroll, pace, pomodoro, day log, clipboard ring |

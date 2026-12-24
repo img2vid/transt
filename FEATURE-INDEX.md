@@ -1,6 +1,6 @@
 # Trans-T Suite — full feature index
 
-Total registered features: **1169**
+Total registered features: **1170**
 
 - Language profiles: 231
 - Study Centre (built-in): 102
@@ -17,7 +17,7 @@ Total registered features: **1169**
 - Core · shared study data: 24
 - Core · Bible: 24
 - Text analytics: 22
-- Vocabulary tools: 22
+- Vocabulary tools: 23
 - Search & concordance: 22
 - Flashcards: 19
 - Session & reading: 18
@@ -1281,7 +1281,8 @@ Total registered features: **1169**
 - Swap term and meaning (reverse deck) — Vocabulary operations
 - Merge two terms — Vocabulary operations
 - Delete terms by filter — Vocabulary operations
-- Import bulk terms from paste — term TAB meaning
+- Extract book words — Whole PDF, DOCX and EPUB vocabulary, word frequencies, missing meanings and TSV worksheet
+- Add words in bulk — Import vocabulary from files, paste, text, CSV, TSV, spreadsheets or a custom format
 - Clone pair to a new pair — Vocabulary operations
 - Move pair to new meaning language — Remap
 - Rename a language everywhere — Remap
